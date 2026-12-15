@@ -1,0 +1,12 @@
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+
+# Vercel local directory
+.vercel
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log
