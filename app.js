@@ -3,64 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==========================================================================
-     1. CURSOR SPOTLIGHT ILLUMINATION ON BUTTONS & SURFACES
+     1. LIGHTWEIGHT SCROLL REVEAL (COMPOSITOR-ONLY, NO SCROLL PARALLAX JANK)
      ========================================================================== */
-  function attachGlowTracking(root = document) {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    root.querySelectorAll('.glow-btn, .spotlight-surface').forEach((el) => {
-      if (el.dataset.glowBound) return;
-      el.dataset.glowBound = '1';
-      el.addEventListener('pointermove', (e) => {
-        const rect = el.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        el.style.setProperty('--mx', `${x.toFixed(1)}%`);
-        el.style.setProperty('--my', `${y.toFixed(1)}%`);
-      });
-    });
-  }
-  attachGlowTracking();
-
-  /* ==========================================================================
-     2. SCROLL PROGRESS BAR, HERO PARALLAX & REVEAL CHOREOGRAPHY
-     ========================================================================== */
-  const progressBar = document.getElementById('scrollProgress');
-  const heroMasthead = document.getElementById('heroMasthead');
-  const heroSubject = document.getElementById('heroSubject');
-
-  function updateScrollEffects() {
-    const scrollTop = window.scrollY || window.pageYOffset;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    if (progressBar && docHeight > 0) {
-      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, scrollTop / docHeight))})`;
-    }
-
-    if (!prefersReduced && scrollTop < 700) {
-      if (heroMasthead) {
-        heroMasthead.style.transform = `translate3d(0, ${(scrollTop * 0.14).toFixed(1)}px, 0)`;
-      }
-      if (heroSubject) {
-        heroSubject.style.transform = `translate3d(0, ${(scrollTop * 0.05).toFixed(1)}px, 0)`;
-      }
-    }
-  }
-
-  let ticking = false;
-  window.addEventListener(
-    'scroll',
-    () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateScrollEffects();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    },
-    { passive: true }
-  );
-  updateScrollEffects();
-
   const revealBlocks = document.querySelectorAll('.reveal-block');
   if ('IntersectionObserver' in window && !prefersReduced) {
     const observer = new IntersectionObserver(
@@ -72,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
     );
     revealBlocks.forEach((b) => observer.observe(b));
   } else {
@@ -80,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     3. 13 EXECUTIVE SERVICES DATA (QUÉ ES • POR QUÉ • PARA QUÉ • PRECIO WA)
+     2. 13 EXECUTIVE SERVICES DATA (QUÉ ES • POR QUÉ • PARA QUÉ • PRECIO WA)
      ========================================================================== */
   const services = [
     {
@@ -257,7 +201,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const trackEl = document.getElementById('cflowTrack');
   const catTabs = document.querySelectorAll('.cat-tab');
   const cflowStage = document.getElementById('cflowStage');
-  const cflowAmbient = document.getElementById('cflowAmbient');
   const cflowPrev = document.getElementById('cflowPrev');
   const cflowNext = document.getElementById('cflowNext');
   const cflowDots = document.getElementById('cflowDots');
@@ -268,19 +211,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const dockWa = document.getElementById('cflowDockWa');
   const flipBtn = document.getElementById('cflowFlipBtn');
 
-  // Build 3D Flip Cards in DOM
   const allCards = services.map((s, idx) => {
     const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(s.waMsg)}`;
     const card = document.createElement('article');
     card.className = 'cflow-card';
     card.dataset.div = s.div;
     card.dataset.idx = String(idx);
-    card.dataset.img = s.img;
     card.dataset.wa = waUrl;
+    const loadingAttr = idx <= 2 || idx >= 11 ? 'eager' : 'lazy';
     card.innerHTML = `
       <div class="cflow-card__inner">
         <div class="cflow-card__face cflow-card__face--front">
-          <img src="${s.img}" alt="${s.title}" width="480" height="270" />
+          <img src="${s.img}" alt="${s.title}" width="380" height="214" loading="${loadingAttr}" decoding="async" />
           <div class="cflow-card__shade"></div>
           <span class="cflow-card__tag">#${s.num} &bull; ${s.divShort}</span>
           <div class="cflow-card__content">
@@ -332,19 +274,12 @@ document.addEventListener('DOMContentLoaded', () => {
     return card;
   });
 
-  attachGlowTracking(trackEl || document);
-
   let activeFilter = 'all';
   let visibleCards = [...allCards];
   let activePos = 0;
 
   function pad2(n) {
     return String(n).padStart(2, '0');
-  }
-
-  function closeAllFlips() {
-    allCards.forEach((c) => c.classList.remove('is-flipped'));
-    syncFlipButtonText();
   }
 
   function syncFlipButtonText() {
@@ -355,6 +290,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (span) {
       span.textContent = flipped ? 'CERRAR FICHA COMPLETA' : 'VER FICHA (QUÉ ES • POR QUÉ)';
     }
+  }
+
+  function closeAllFlips() {
+    allCards.forEach((c) => c.classList.remove('is-flipped'));
+    syncFlipButtonText();
   }
 
   function buildDots() {
@@ -391,13 +331,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activePos < 0) activePos = total - 1;
 
     const isMobile = window.innerWidth <= 640;
-    const stepX = isMobile ? 132 : 215;
+    const stepX = isMobile ? 136 : 220;
 
     allCards.forEach((card) => {
       if (!visibleCards.includes(card)) {
         card.style.opacity = '0';
         card.style.pointerEvents = 'none';
-        card.style.transform = 'translate3d(0, 40px, -400px) scale(0.5)';
+        card.style.visibility = 'hidden';
         card.classList.remove('is-center', 'is-flipped');
       }
     });
@@ -412,34 +352,29 @@ document.addEventListener('DOMContentLoaded', () => {
       if (absOff > 2) {
         card.style.opacity = '0';
         card.style.pointerEvents = 'none';
+        card.style.visibility = 'hidden';
         card.style.zIndex = '0';
         const sign = offset > 0 ? 1 : -1;
-        card.style.transform = `translate3d(${sign * stepX * 2.6}px, 0, -280px) scale(0.58) rotateY(${sign * -26}deg)`;
-        card.style.filter = 'brightness(0.35)';
+        card.style.transform = `translate3d(${sign * stepX * 2.4}px, 0, -240px) scale(0.58)`;
         return;
       }
 
+      card.style.visibility = 'visible';
       const tx = offset * stepX;
-      const tz = offset === 0 ? 30 : -absOff * 115;
-      const scale = offset === 0 ? 1.03 : absOff === 1 ? 0.82 : 0.66;
-      const rotY = offset === 0 ? 0 : offset > 0 ? -15 - absOff * 4 : 15 + absOff * 4;
-      const opacity = offset === 0 ? 1 : absOff === 1 ? 0.8 : 0.45;
-      const brightness = offset === 0 ? 1 : absOff === 1 ? 0.66 : 0.42;
+      const tz = offset === 0 ? 20 : -absOff * 110;
+      const scale = offset === 0 ? 1.04 : absOff === 1 ? 0.8 : 0.64;
+      const rotY = offset === 0 ? 0 : offset > 0 ? -16 : 16;
+      const opacity = offset === 0 ? 1 : absOff === 1 ? 0.62 : 0.34;
 
       card.style.opacity = String(opacity);
       card.style.pointerEvents = 'auto';
       card.style.zIndex = String(10 - absOff);
-      card.style.filter = `brightness(${brightness})`;
       card.style.transform = `translate3d(${tx}px, 0, ${tz}px) scale(${scale}) rotateY(${rotY}deg)`;
     });
 
     const centerCard = visibleCards[activePos];
     const origIdx = Number(centerCard.dataset.idx || 0);
     const s = services[origIdx];
-
-    if (cflowAmbient && s) {
-      cflowAmbient.style.backgroundImage = `url("${s.img}")`;
-    }
 
     if (cflowCounter) {
       cflowCounter.textContent = `${pad2(activePos + 1)} / ${pad2(total)}`;
@@ -448,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (s) {
       if (dockBadge) dockBadge.textContent = s.badge;
       if (dockTitle) dockTitle.textContent = s.title;
-      if (dockDesc) dockDesc.textContent = s.queEs + ' ' + s.paraQue;
+      if (dockDesc) dockDesc.textContent = `${s.queEs} ${s.paraQue}`;
     }
 
     if (dockWa && centerCard.dataset.wa) {
@@ -483,10 +418,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCoverflow();
   }
 
-  // Click flanking card -> bring to center; Click centered card -> flip 180° dossier!
   allCards.forEach((card) => {
     card.addEventListener('click', (e) => {
-      if (e.target.closest('a')) return; // let WhatsApp link work directly
+      if (e.target.closest('a')) return;
 
       const closeBtn = e.target.closest('.dossier-close');
       if (closeBtn) {
@@ -587,8 +521,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  let resizeTimer = null;
   window.addEventListener('resize', () => {
-    renderCoverflow();
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(renderCoverflow, 100);
   });
 
   applyFilter(activeFilter);

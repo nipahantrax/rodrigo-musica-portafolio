@@ -1,5 +1,4 @@
 :root {
-  /* Velvet Burgundy Noir × Champagne Gold × Ultra-Modern Specular UI */
   --bg-outer: #0a0607;
   --bg-frame: #0e0b0c;
   --bg-tile: #161214;
@@ -25,7 +24,6 @@
   --font-mono: 'JetBrains Mono', monospace;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
   --canvas-max: 1120px;
 }
 
@@ -43,100 +41,18 @@ html {
   text-size-adjust: 100%;
 }
 
+/* Lightweight static CSS radial atmosphere — zero fixed blur layers */
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 14.5px;
   line-height: 1.6;
   background:
-    radial-gradient(ellipse 80% 36% at 50% 6%, rgba(88, 16, 28, 0.56) 0%, rgba(24, 8, 12, 0.34) 55%, transparent 85%),
+    radial-gradient(ellipse 75% 420px at 50% 4%, rgba(86, 16, 28, 0.46) 0%, rgba(24, 8, 12, 0.22) 56%, transparent 88%),
     var(--bg-outer);
   color: var(--text-main);
   overflow-x: hidden;
-  position: relative;
   -webkit-font-smoothing: antialiased;
-}
-
-/* Top Scroll Progress Beam */
-.scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 2px;
-  width: 100%;
-  transform-origin: left center;
-  transform: scaleX(0);
-  background: linear-gradient(90deg, var(--rose-script) 0%, var(--champagne) 70%, #ffffff 100%);
-  box-shadow: 0 0 12px rgba(223, 196, 175, 0.65);
-  z-index: 120;
-  pointer-events: none;
-}
-
-/* Tactile Analog Studio Grain */
-.film-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.025;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-}
-
-/* Outer Velvet Atmospheric Margin Blooms */
-.velvet-ambient {
-  position: fixed;
-  pointer-events: none;
-  z-index: 0;
-  border-radius: 50%;
-  filter: blur(85px);
-  opacity: 0.45;
-}
-
-.velvet-ambient--top {
-  width: 680px;
-  height: 340px;
-  top: -90px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, #55111d 0%, transparent 72%);
-}
-
-.velvet-ambient--left {
-  width: 360px;
-  height: 480px;
-  top: 34%;
-  left: -160px;
-  background: radial-gradient(circle, #4b0f1a 0%, transparent 70%);
-}
-
-.velvet-ambient--right {
-  width: 380px;
-  height: 480px;
-  top: 16%;
-  right: -160px;
-  background: radial-gradient(circle, #52101c 0%, transparent 70%);
-}
-
-/* Masculine Concentric Vinyl / Acoustic Margin Motifs (Zero Roses) */
-.margin-vinyl {
-  position: fixed;
-  width: 310px;
-  height: 310px;
-  color: rgba(223, 196, 175, 0.14);
-  pointer-events: none;
-  z-index: 0;
-  animation: slowSpin 64s linear infinite;
-}
-
-.margin-vinyl--right {
-  top: 15%;
-  right: -150px;
-}
-
-.margin-vinyl--left {
-  top: 46%;
-  left: -155px;
-  animation-direction: reverse;
 }
 
 img {
@@ -164,30 +80,57 @@ code {
 
 .editorial-canvas {
   position: relative;
-  z-index: 1;
   width: min(var(--canvas-max), calc(100% - 2.4rem));
   margin-inline: auto;
   padding: 1.5rem 0 3.8rem;
 }
 
+/* Static Masculine Vinyl Margin Rings inside canvas flow (no fixed repaint cost) */
+.margin-vinyl {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  color: rgba(223, 196, 175, 0.12);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.margin-vinyl--right {
+  top: 420px;
+  right: -135px;
+}
+
+.margin-vinyl--left {
+  top: 1180px;
+  left: -135px;
+}
+
 /* ==========================================================================
-   SCROLL REVEAL CHOREOGRAPHY
+   FAST COMPOSITOR-ONLY SCROLL REVEAL (transform + opacity only)
    ========================================================================== */
 .reveal-block {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 540ms var(--ease-out),
-    transform 540ms var(--ease-out);
+    opacity 320ms var(--ease-out),
+    transform 320ms var(--ease-out);
 }
 
 .reveal-block.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Defer offscreen layout/paint for lower sections */
+.split-matrix,
+.endorsements,
+.closing-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 440px;
 }
 
 /* ==========================================================================
-   ILLUMINATED CURSOR-TRACKING BUTTONS & SPECULAR SURFACES
+   BUTTONS WITH GPU SHEEN & LUMINOUS GLOW (ZERO BLUR / ZERO POINTERMOVE LAG)
    ========================================================================== */
 .star {
   font-style: normal;
@@ -199,33 +142,17 @@ code {
 .glow-btn {
   position: relative;
   overflow: hidden;
-  --mx: 50%;
-  --my: 50%;
 }
 
-/* Cursor spotlight glow inside button */
-.glow-btn::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  background: radial-gradient(120px circle at var(--mx) var(--my), rgba(244, 232, 222, 0.34), rgba(223, 196, 175, 0.08) 45%, transparent 72%);
-  opacity: 0;
-  transition: opacity 220ms var(--ease-out);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Specular light-sweep sheen across button */
 .glow-btn::after {
   content: "";
   position: absolute;
-  top: -50%;
-  left: -60%;
-  width: 45%;
-  height: 200%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-  transform: skewX(-22deg);
-  opacity: 0;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-160%) skewX(-20deg);
   pointer-events: none;
   z-index: 0;
 }
@@ -236,45 +163,9 @@ code {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .glow-btn:hover::before {
-    opacity: 1;
-  }
-
   .glow-btn:hover::after {
-    animation: sheenSweep 680ms var(--ease-out) forwards;
-  }
-}
-
-@keyframes sheenSweep {
-  0% {
-    left: -60%;
-    opacity: 0.9;
-  }
-  100% {
-    left: 135%;
-    opacity: 0;
-  }
-}
-
-.spotlight-surface {
-  position: relative;
-  --mx: 50%;
-  --my: 50%;
-}
-
-.spotlight-surface::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(280px circle at var(--mx) var(--my), rgba(223, 196, 175, 0.08), transparent 68%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 260ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight-surface:hover::after {
-    opacity: 1;
+    transform: translateX(260%) skewX(-20deg);
+    transition: transform 520ms var(--ease-out);
   }
 }
 
@@ -287,8 +178,7 @@ code {
   padding: 0.64rem 1.45rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: rgba(24, 14, 17, 0.72);
-  backdrop-filter: blur(10px);
+  background: rgba(24, 14, 17, 0.9);
   color: var(--champagne-bright);
   font-size: 0.71rem;
   font-weight: 500;
@@ -296,30 +186,28 @@ code {
   text-transform: uppercase;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   transition:
-    transform 150ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    box-shadow 220ms var(--ease-out),
-    color 180ms var(--ease-out);
+    transform 130ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out);
 }
 
 .oval-pill--luminous {
-  background: linear-gradient(135deg, rgba(223, 196, 175, 0.18) 0%, rgba(44, 14, 21, 0.85) 100%);
+  background: linear-gradient(135deg, rgba(223, 196, 175, 0.2) 0%, rgba(44, 14, 21, 0.92) 100%);
   border-color: var(--champagne);
-  box-shadow: 0 0 28px rgba(223, 196, 175, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .oval-pill:active,
 .cat-tab:active,
 .cflow-arrow:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .oval-pill:hover {
     border-color: var(--champagne-bright);
-    box-shadow: 0 0 32px rgba(223, 196, 175, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    background-color: rgba(48, 17, 24, 0.95);
     transform: translateY(-1px);
   }
 }
@@ -327,6 +215,11 @@ code {
 /* ==========================================================================
    HERO POSTER STAGE
    ========================================================================== */
+.hero {
+  position: relative;
+  z-index: 1;
+}
+
 .hero__meta {
   display: flex;
   align-items: center;
@@ -350,7 +243,6 @@ code {
   height: 6px;
   border-radius: 50%;
   background: var(--tally-crimson);
-  box-shadow: 0 0 10px var(--tally-crimson);
   display: inline-block;
 }
 
@@ -361,31 +253,13 @@ code {
 }
 
 .hero__nav a {
-  position: relative;
   padding-block: 4px;
-  transition: color 160ms var(--ease-out);
-}
-
-.hero__nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--champagne);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 220ms var(--ease-out);
+  transition: color 150ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hero__nav a:hover {
     color: var(--champagne);
-  }
-
-  .hero__nav a:hover::after {
-    transform: scaleX(1);
   }
 }
 
@@ -404,7 +278,6 @@ code {
   z-index: 1;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
 }
 
 .hero__masthead svg {
@@ -432,40 +305,31 @@ code {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  will-change: transform;
 }
 
+/* Zero-filter lightweight radial spotlight behind Rodrigo */
 .hero__subject::before {
   content: "";
   position: absolute;
-  inset: 12% 6% 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(104, 18, 31, 0.58) 0%, transparent 70%);
-  filter: blur(24px);
+  inset: 8% 4% 4%;
+  background: radial-gradient(circle, rgba(108, 18, 32, 0.48) 0%, transparent 68%);
   z-index: -2;
+  pointer-events: none;
 }
 
 .hero__vinyl-aura {
   position: absolute;
   top: 4%;
-  width: 360px;
-  height: 360px;
-  color: rgba(223, 196, 175, 0.22);
+  width: 350px;
+  height: 350px;
+  color: rgba(223, 196, 175, 0.18);
   z-index: -1;
   pointer-events: none;
-  animation: slowSpin 44s linear infinite;
-}
-
-@keyframes slowSpin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 .hero__subject img {
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.88));
 }
 
 .hero__left {
@@ -546,9 +410,10 @@ code {
    MAIN EDITORIAL FRAME
    ========================================================================== */
 .editorial-frame {
+  position: relative;
+  z-index: 1;
   background: var(--bg-frame);
   border: 1px solid var(--line);
-  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.82);
 }
 
 .frame-header {
@@ -579,13 +444,12 @@ code {
   letter-spacing: 0.14em;
   color: var(--text-soft);
   text-transform: uppercase;
-  transition: color 160ms var(--ease-out), transform 180ms var(--ease-out);
+  transition: color 150ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .frame-link:hover {
     color: var(--champagne);
-    transform: translateX(3px);
   }
 }
 
@@ -650,14 +514,12 @@ code {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: brightness(0.84) contrast(1.06);
-  transition: transform 500ms var(--ease-out), filter 320ms var(--ease-out);
+  transition: transform 360ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .trio-card__preview:hover img {
-    transform: scale(1.05);
-    filter: brightness(0.96) contrast(1.08);
+    transform: scale(1.04);
   }
 }
 
@@ -665,7 +527,7 @@ code {
   position: absolute;
   inset: 0;
   padding: 1.2rem;
-  background: linear-gradient(90deg, rgba(20, 6, 10, 0.84) 0%, rgba(20, 6, 10, 0.24) 68%, transparent 100%);
+  background: linear-gradient(90deg, rgba(20, 6, 10, 0.85) 0%, rgba(20, 6, 10, 0.25) 68%, transparent 100%);
   display: flex;
   align-items: center;
 }
@@ -698,7 +560,7 @@ code {
 }
 
 /* ==========================================================================
-   2. 3D PERSPECTIVE COVERFLOW CAROUSEL (MODELED ON QUECHUA.MP4)
+   2. 3D PERSPECTIVE COVERFLOW CAROUSEL (COMPOSITOR-ONLY 60/120FPS)
    ========================================================================== */
 .cflow-section {
   border-bottom: 1px solid var(--line);
@@ -765,11 +627,10 @@ code {
   cursor: pointer;
   touch-action: manipulation;
   transition:
-    transform 140ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    color 180ms var(--ease-out),
-    box-shadow 200ms var(--ease-out),
-    background-color 180ms var(--ease-out);
+    transform 130ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    background-color 160ms var(--ease-out);
 }
 
 .cat-tab.is-active {
@@ -777,87 +638,52 @@ code {
   border-color: var(--champagne);
   color: #130b0d;
   font-weight: 600;
-  box-shadow: 0 0 20px rgba(223, 196, 175, 0.25);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cat-tab:hover:not(.is-active) {
     border-color: var(--line-strong);
     color: var(--champagne-bright);
-    box-shadow: 0 0 18px rgba(223, 196, 175, 0.14);
   }
 }
 
-/* Stage Viewport */
+/* Lightweight Stage (Zero live blur filter!) */
 .cflow-stage {
   position: relative;
-  height: 540px;
+  height: 515px;
   overflow: hidden;
-  background: #0a0708;
+  background:
+    radial-gradient(ellipse 68% 72% at 50% 48%, rgba(74, 15, 27, 0.48) 0%, rgba(16, 9, 11, 0.85) 55%, #0a0708 100%);
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-}
-
-/* Blurred Ambient Backdrop matching Active Card Image (from QUECHUA.mp4) */
-.cflow-ambient {
-  position: absolute;
-  inset: -40px;
-  background-size: cover;
-  background-position: center;
-  filter: blur(38px) saturate(1.25) brightness(0.42);
-  transform: scale(1.1);
-  transition: background-image 420ms var(--ease-out), opacity 420ms var(--ease-out);
-  z-index: 0;
-}
-
-.cflow-vignette {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(16, 8, 10, 0.16) 0%, rgba(10, 7, 8, 0.9) 78%),
-    linear-gradient(180deg, rgba(14, 11, 12, 0.55) 0%, transparent 25%, transparent 72%, rgba(14, 11, 12, 0.94) 100%);
-  z-index: 1;
-  pointer-events: none;
+  contain: layout style paint;
 }
 
 .cflow-track {
   position: relative;
   z-index: 2;
   width: 100%;
-  height: 440px;
-  perspective: 1450px;
-  transform-style: preserve-3d;
+  height: 430px;
+  perspective: 1400px;
 }
 
-/* Individual 3D Fan Cards with 180° Flip Container */
+/* Fixed size cards — scaled purely via GPU transform (never animates width/height/margin/filter!) */
 .cflow-card {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 288px;
-  height: 394px;
-  margin-left: -144px;
-  margin-top: -197px;
+  width: 310px;
+  height: 406px;
+  margin-left: -155px;
+  margin-top: -203px;
   cursor: pointer;
-  perspective: 1200px;
-  will-change: transform, opacity, filter;
+  perspective: 1100px;
   transition:
-    transform 480ms var(--ease-out),
-    opacity 380ms var(--ease-out),
-    filter 380ms var(--ease-out),
-    width 360ms var(--ease-out),
-    height 360ms var(--ease-out),
-    margin 360ms var(--ease-out);
-}
-
-.cflow-card.is-center.is-flipped {
-  width: 356px;
-  height: 432px;
-  margin-left: -178px;
-  margin-top: -216px;
+    transform 340ms var(--ease-out),
+    opacity 280ms var(--ease-out);
 }
 
 .cflow-card__inner {
@@ -865,7 +691,7 @@ code {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 620ms var(--ease-out);
+  transition: transform 440ms var(--ease-out);
 }
 
 .cflow-card.is-flipped .cflow-card__inner {
@@ -880,64 +706,58 @@ code {
   overflow: hidden;
   background: #140b0e;
   border: 1px solid rgba(223, 196, 175, 0.24);
-  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.88);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72);
 }
 
 .cflow-card.is-center .cflow-card__face {
   border-color: var(--champagne);
-  box-shadow: 0 32px 76px rgba(0, 0, 0, 0.94), 0 0 42px rgba(223, 196, 175, 0.22);
 }
 
-/* Front Face */
 .cflow-card__face--front img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 520ms var(--ease-out);
 }
 
 .cflow-card__shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(12, 6, 8, 0.55) 0%, rgba(12, 6, 8, 0.16) 42%, rgba(12, 6, 8, 0.94) 100%);
+    linear-gradient(180deg, rgba(12, 6, 8, 0.5) 0%, rgba(12, 6, 8, 0.14) 40%, rgba(12, 6, 8, 0.94) 100%);
 }
 
 .cflow-card__tag {
   position: absolute;
-  top: 0.95rem;
-  right: 0.95rem;
+  top: 0.9rem;
+  right: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.1em;
   color: var(--champagne-bright);
-  background: rgba(14, 9, 11, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(14, 9, 11, 0.88);
   border: 1px solid rgba(223, 196, 175, 0.28);
-  padding: 0.26rem 0.58rem;
+  padding: 0.24rem 0.55rem;
   border-radius: 4px;
   opacity: 0;
-  transition: opacity 280ms var(--ease-out);
+  transition: opacity 220ms var(--ease-out);
 }
 
 .cflow-card__content {
   position: absolute;
   inset: auto 0 0 0;
-  padding: 1.25rem 1.25rem 1.35rem;
+  padding: 1.2rem;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+  transform: translate3d(0, 8px, 0);
+  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
 }
 
 .cflow-card__content h3 {
   margin: 0;
-  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 0.98rem;
   line-height: 1.22;
   letter-spacing: 0.04em;
   color: #ffffff;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
 }
 
 .cflow-card__line {
@@ -945,27 +765,27 @@ code {
   width: 34px;
   height: 2px;
   background: var(--champagne);
-  margin: 0.6rem 0 0.5rem;
+  margin: 0.55rem 0 0.45rem;
 }
 
 .cflow-card__content p {
-  margin: 0 0 0.8rem;
-  font-size: 0.76rem;
-  line-height: 1.44;
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  line-height: 1.42;
   color: rgba(244, 232, 222, 0.9);
 }
 
 .cflow-card__flip-cue {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
+  font-size: 0.59rem;
+  letter-spacing: 0.11em;
   color: var(--champagne);
-  background: rgba(223, 196, 175, 0.12);
+  background: rgba(24, 14, 17, 0.9);
   border: 1px solid rgba(223, 196, 175, 0.35);
-  padding: 0.3rem 0.65rem;
+  padding: 0.28rem 0.62rem;
   border-radius: 999px;
 }
 
@@ -975,26 +795,18 @@ code {
 
 .cflow-card.is-center .cflow-card__content {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .cflow-card.is-center:not(.is-flipped):hover .cflow-card__face--front img {
-    transform: scale(1.04);
-  }
-}
-
-/* Back Face: Executive Dossier (Qué es • Por qué • Para qué • Precio WhatsApp) */
+/* Back Face: Executive Dossier */
 .cflow-card__face--back {
   transform: rotateY(180deg);
-  background:
-    radial-gradient(circle at top right, rgba(94, 32, 41, 0.45), transparent 60%),
-    linear-gradient(170deg, #160e11 0%, #0d090b 100%);
-  padding: 1.15rem 1.2rem 1.15rem;
+  background: linear-gradient(170deg, #1b0e12 0%, #0d090b 100%);
+  padding: 1.05rem 1.15rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.65rem;
+  gap: 0.55rem;
   cursor: default;
 }
 
@@ -1002,22 +814,22 @@ code {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding-bottom: 0.55rem;
+  gap: 0.5rem;
+  padding-bottom: 0.48rem;
   border-bottom: 1px solid var(--line);
 }
 
 .dossier-head code {
   display: block;
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   letter-spacing: 0.1em;
   color: var(--champagne);
-  margin-bottom: 0.18rem;
+  margin-bottom: 0.15rem;
 }
 
 .dossier-head h4 {
   margin: 0;
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 700;
   line-height: 1.22;
   color: var(--champagne-bright);
@@ -1025,14 +837,14 @@ code {
 
 .dossier-close {
   flex-shrink: 0;
-  height: 28px;
+  height: 26px;
   padding: 0 0.55rem;
   border-radius: 999px;
   border: 1px solid var(--line-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--champagne);
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.08em;
   cursor: pointer;
 }
@@ -1045,47 +857,46 @@ code {
 .dossier-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.52rem;
+  gap: 0.45rem;
   flex: 1;
   overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .dossier-block strong {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.12em;
+  font-size: 0.56rem;
+  letter-spacing: 0.11em;
   color: var(--champagne);
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.08rem;
 }
 
 .dossier-block p {
   margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.42;
+  font-size: 0.72rem;
+  line-height: 1.38;
   color: var(--text-main);
 }
 
 .dossier-foot {
-  padding-top: 0.65rem;
+  padding-top: 0.55rem;
   border-top: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .dossier-price {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
 }
 
 .dossier-price span {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
+  font-size: 0.58rem;
+  letter-spacing: 0.1em;
   color: var(--text-soft);
 }
 
@@ -1096,40 +907,28 @@ code {
 
 .dossier-wa {
   width: 100%;
-  min-height: 38px;
-  padding: 0.48rem 0.9rem;
-  font-size: 0.66rem;
+  min-height: 36px;
+  padding: 0.44rem 0.85rem;
+  font-size: 0.65rem;
 }
 
-.cflow-dock__actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-/* Left / Right Circular Illuminated Controls */
+/* Left / Right Navigation Arrows */
 .cflow-arrow {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   z-index: 12;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
-  border: 1px solid rgba(223, 196, 175, 0.34);
-  background: rgba(14, 10, 12, 0.72);
-  backdrop-filter: blur(10px);
+  border: 1px solid rgba(223, 196, 175, 0.35);
+  background: rgba(14, 10, 12, 0.9);
   color: var(--champagne-bright);
   display: grid;
   place-items: center;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
-  transition:
-    transform 150ms var(--ease-out),
-    border-color 180ms var(--ease-out),
-    box-shadow 200ms var(--ease-out);
+  transition: transform 130ms var(--ease-out), border-color 160ms var(--ease-out);
 }
 
 .cflow-arrow svg {
@@ -1152,14 +951,12 @@ code {
 @media (hover: hover) and (pointer: fine) {
   .cflow-arrow:hover {
     border-color: var(--champagne-bright);
-    box-shadow: 0 0 26px rgba(223, 196, 175, 0.32);
   }
 }
 
-/* Pagination Dots */
 .cflow-dots {
   position: absolute;
-  bottom: 1.15rem;
+  bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
   z-index: 12;
@@ -1174,26 +971,24 @@ code {
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: rgba(223, 196, 175, 0.28);
+  background: rgba(223, 196, 175, 0.3);
   cursor: pointer;
-  transition: width 220ms var(--ease-out), background-color 200ms var(--ease-out);
+  transition: transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
 }
 
 .cflow-dot.is-active {
-  width: 24px;
+  transform: scaleX(2.4);
   background: var(--champagne-bright);
-  box-shadow: 0 0 12px rgba(223, 196, 175, 0.65);
 }
 
-/* Synchronized Executive Detail Dock below 3D Stage */
 .cflow-dock {
-  padding: 1.45rem 1.75rem;
+  padding: 1.4rem 1.75rem;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(90deg, rgba(36, 10, 16, 0.34) 0%, rgba(14, 11, 12, 0) 75%);
+  background: linear-gradient(90deg, rgba(36, 10, 16, 0.3) 0%, rgba(14, 11, 12, 0) 75%);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1.4rem;
   flex-wrap: wrap;
 }
 
@@ -1207,13 +1002,13 @@ code {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   color: var(--champagne);
-  margin-bottom: 0.28rem;
+  margin-bottom: 0.25rem;
 }
 
 .cflow-dock__copy h3 {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.22rem;
   font-family: var(--font-serif);
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   font-weight: 500;
   color: var(--champagne-bright);
 }
@@ -1221,13 +1016,20 @@ code {
 .cflow-dock__copy p {
   margin: 0;
   font-size: 0.84rem;
-  line-height: 1.52;
+  line-height: 1.5;
   color: var(--text-soft);
-  max-width: 72ch;
+  max-width: 70ch;
+}
+
+.cflow-dock__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 /* ==========================================================================
-   3. SPLIT MATRIX: MI PROCESO 360º (MASCULINE CREST) | ECOSISTEMA (2x4 ICONS)
+   3. SPLIT MATRIX: MI PROCESO 360º | ECOSISTEMA
    ========================================================================== */
 .split-matrix {
   display: grid;
@@ -1309,7 +1111,6 @@ code {
   width: 158px;
   height: 158px;
   object-fit: contain;
-  mix-blend-mode: lighten;
 }
 
 .arc-sculpture__curve p {
@@ -1341,7 +1142,7 @@ code {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  transition: border-color 200ms var(--ease-out);
+  transition: border-color 180ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1403,13 +1204,6 @@ code {
   grid-template-columns: 28px 1fr;
   gap: 0.55rem;
   border: 1px solid transparent;
-  transition: border-color 200ms var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .quote-item:hover {
-    border-color: rgba(223, 196, 175, 0.14);
-  }
 }
 
 .quote-item__mark {
@@ -1527,7 +1321,7 @@ code {
   font-size: 0.67rem;
   letter-spacing: 0.12em;
   color: var(--text-soft);
-  transition: color 160ms var(--ease-out);
+  transition: color 150ms var(--ease-out);
 }
 
 .meta-row svg {
@@ -1632,6 +1426,10 @@ code {
     width: calc(100% - 1.25rem);
   }
 
+  .margin-vinyl {
+    display: none;
+  }
+
   .hero__meta {
     flex-direction: column;
     align-items: flex-start;
@@ -1660,21 +1458,14 @@ code {
   }
 
   .cflow-stage {
-    height: 495px;
+    height: 455px;
   }
 
   .cflow-card {
-    width: 242px;
-    height: 340px;
-    margin-left: -121px;
-    margin-top: -170px;
-  }
-
-  .cflow-card.is-center.is-flipped {
-    width: 296px;
-    height: 416px;
-    margin-left: -148px;
-    margin-top: -208px;
+    width: 268px;
+    height: 368px;
+    margin-left: -134px;
+    margin-top: -184px;
   }
 
   .cflow-arrow {
@@ -1704,11 +1495,6 @@ code {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .hero__vinyl-aura,
-  .margin-vinyl {
-    animation: none;
   }
 
   .reveal-block {
