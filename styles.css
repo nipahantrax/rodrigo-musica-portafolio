@@ -123,14 +123,15 @@ code {
 
 /* Defer offscreen layout/paint for lower sections */
 .packages-section,
-.prod-section,
+.cflow-section,
+.legal-section,
 .ip-tariff-section,
 .quote-builder-section,
 .split-matrix,
 .endorsements,
 .closing-footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 480px;
+  contain-intrinsic-size: auto 520px;
 }
 
 /* ==========================================================================
@@ -657,7 +658,7 @@ code {
    2A, 2B, 2C, 2E: PACKAGES, PRODUCTION RATES, SENAPI TARIFF & LIVE QUOTER
    ========================================================================== */
 .packages-section,
-.prod-section,
+.legal-section,
 .ip-tariff-section,
 .quote-builder-section {
   border-bottom: 1px solid var(--line);
@@ -1005,15 +1006,6 @@ code {
   background: rgba(94, 32, 41, 0.72);
 }
 
-.contracts-grid {
-  margin-bottom: 2.15rem;
-}
-
-.contracts-table-head {
-  padding-top: 1.65rem;
-  border-top: 1px solid var(--line);
-}
-
 /* BLOQUE C: INTERACTIVE PROFILE SWITCH + SENAPI TARIFF TABLE */
 .profile-switch {
   display: inline-flex;
@@ -1333,6 +1325,95 @@ code {
 .quote-selected-item span {
   font-size: 0.79rem;
   color: var(--text-main);
+}
+
+.quote-profile-inline {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem 0.45rem 0.9rem;
+  background: #140e10;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.quote-profile-inline strong {
+  font-size: 0.8rem;
+  color: var(--champagne-bright);
+  font-weight: 600;
+}
+
+.quote-profile-toggle {
+  border: 1px solid var(--line-strong);
+  background: rgba(223, 196, 175, 0.08);
+  color: var(--champagne);
+  border-radius: 999px;
+  padding: 0.3rem 0.68rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.quote-profile-toggle:hover {
+  background: var(--champagne-bright);
+  color: #09090B;
+}
+
+.quote-cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+}
+
+.quote-cat-tab {
+  min-height: 36px;
+  padding: 0.38rem 0.82rem;
+  border: 1px solid var(--line);
+  background: #140e10;
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.quote-cat-tab.is-active {
+  background: var(--champagne-bright);
+  border-color: var(--champagne-bright);
+  color: #09090B;
+  font-weight: 700;
+}
+
+.quote-selected-item__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.quote-remove-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text-soft);
+  font-size: 0.72rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.quote-remove-btn:hover {
+  border-color: var(--champagne-bright);
+  color: var(--champagne-bright);
 }
 
 .quote-item-price {
@@ -2302,7 +2383,7 @@ code {
   }
 
   .packages-section,
-  .prod-section,
+  .legal-section,
   .ip-tariff-section,
   .quote-builder-section {
     padding: 1.45rem 1rem;
