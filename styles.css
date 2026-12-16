@@ -1003,6 +1003,15 @@ code {
   background: rgba(94, 32, 41, 0.72);
 }
 
+.contracts-grid {
+  margin-bottom: 2.15rem;
+}
+
+.contracts-table-head {
+  padding-top: 1.65rem;
+  border-top: 1px solid var(--line);
+}
+
 /* BLOQUE C: INTERACTIVE PROFILE SWITCH + SENAPI TARIFF TABLE */
 .profile-switch {
   display: inline-flex;

@@ -75,11 +75,32 @@ document.addEventListener('DOMContentLoaded', () => {
       company: { min: 400, max: 400, label: 'Bs 400', note: 'Sesión 1 hora' }
     },
     {
-      id: 'ip-contrato',
-      title: 'Revisión o Redacción de Contrato Musical',
-      scope: 'Contratos 360º, featuring, productores, cesiones y licencias.',
-      artist: { min: 900, max: 1500, label: 'Bs 900 – 1.500', note: 'Tarifa todo incluido' },
-      company: { min: 1800, max: 3000, label: 'Bs 1.800 – 3.000', note: 'Tarifa todo incluido' }
+      id: 'legal-revision',
+      title: 'Revisión y Auditoría de Contrato Musical',
+      scope: 'Lectura crítica, cláusulas abusivas, regalías y cesiones antes de firmar.',
+      artist: { min: 100, max: 100, label: 'Bs 100', note: 'Tarifa fija todo incluido' },
+      company: { min: 100, max: 100, label: 'Bs 100', note: 'Tarifa fija todo incluido' }
+    },
+    {
+      id: 'legal-redaccion',
+      title: 'Redacción de Contrato Musical a Medida',
+      scope: 'Contratos fonográficos, featuring, Split Sheets, beats, licencias o DJs.',
+      artist: { min: 200, max: 200, label: 'Bs 200', note: 'Tarifa fija todo incluido' },
+      company: { min: 200, max: 200, label: 'Bs 200', note: 'Tarifa fija todo incluido' }
+    },
+    {
+      id: 'legal-anulacion',
+      title: 'Rescisión, Nulidad y Renegociación de Contratos 360º',
+      scope: 'Evaluación legal para anular, resolver o renegociar acuerdos 360º y liberar másters.',
+      artist: { min: 0, max: 0, label: 'A consulta', note: 'Según complejidad del caso', isConsult: true },
+      company: { min: 0, max: 0, label: 'A consulta', note: 'Según complejidad del caso', isConsult: true }
+    },
+    {
+      id: 'legal-procesos',
+      title: 'Procesos Legales y Defensa en la Industria Musical',
+      scope: 'Patrocinio en litigios, plagio, regalías impagas, usurpación de marca o shows.',
+      artist: { min: 0, max: 0, label: 'A consulta', note: 'Según instancia y caso', isConsult: true },
+      company: { min: 0, max: 0, label: 'A consulta', note: 'Según instancia y caso', isConsult: true }
     },
     {
       id: 'ip-renovacion',
@@ -263,23 +284,33 @@ document.addEventListener('DOMContentLoaded', () => {
     let sumMin = 0;
     let sumMax = 0;
     let hasModular = false;
+    let hasConsult = false;
 
     selectedItems.forEach((item) => {
       const rate = getItemRate(item);
       sumMin += rate.min;
       sumMax += rate.max;
       if (item.isModular) hasModular = true;
+      if (rate.isConsult) hasConsult = true;
     });
 
     let totalStr = 'Bs 0';
     if (selectedItems.length > 0) {
-      if (sumMin === 0 && sumMax === 0 && hasModular) {
-        totalStr = 'Cotización según módulos EPK';
+      const suffix =
+        hasModular && hasConsult
+          ? ' + EPK modular y a consulta'
+          : hasModular
+            ? ' + EPK modular'
+            : hasConsult
+              ? ' + servicios a consulta'
+              : '';
+      if (sumMin === 0 && sumMax === 0) {
+        totalStr = hasModular && !hasConsult ? 'Cotización según módulos EPK' : 'A consulta según evaluación del caso';
       } else if (sumMin === sumMax) {
-        totalStr = hasModular ? `${formatBs(sumMin)} + EPK modular` : formatBs(sumMin);
+        totalStr = `${formatBs(sumMin)}${suffix}`;
       } else {
         const rangeStr = `${formatBs(sumMin)} – ${formatBs(sumMax).replace('Bs ', '')}`;
-        totalStr = hasModular ? `${rangeStr} + EPK modular` : rangeStr;
+        totalStr = `${rangeStr}${suffix}`;
       }
     }
 
@@ -312,7 +343,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (quoteTotalNote) {
       if (selectedItems.length === 0) {
         quoteTotalNote.textContent =
-          'Selecciona servicios arriba o directamente desde los bloques de Paquetes, Producción y Tarifario SENAPI.';
+          'Selecciona servicios arriba o directamente desde los bloques de Paquetes, Producción, Contratos y Tarifario SENAPI.';
+      } else if (hasConsult) {
+        quoteTotalNote.textContent =
+          'Incluye evaluación jurídica a consulta según el caso concreto (procesos legales / rescisión 360º), además de tarifas cerradas en Bs.';
       } else if (hasModular) {
         quoteTotalNote.textContent =
           'Incluye Portafolio Web EPK (a definir según módulos) + tarifas cerradas Todo Incluido en Bolivianos.';
@@ -486,14 +520,14 @@ document.addEventListener('DOMContentLoaded', () => {
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 07 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Desde Bs 900',
+      priceTag: 'Revisión Bs 100 / Redacción Bs 200',
       img: 'assets/services/s07.webp',
       title: 'Contratos de la Industria Musical',
-      summary: 'Acuerdos 360º, featuring, productores, cesiones y sync (Artistas Bs 900–1.500 / Sellos Bs 1.800–3.000).',
-      queEs: 'Redacción y revisión integral de contratos fonográficos, cesión de derechos, acuerdos 360º, featuring y sincronización.',
-      porQue: 'Un acuerdo informal puede hacerte perder derechos sobre tu máster o bloquear lanzamientos y cobros de regalías.',
-      paraQue: 'Establecer porcentajes, créditos y plazos seguros con tarifas cerradas (Artistas Bs 900–1.500 / Sellos Bs 1.800–3.000).',
-      waMsg: 'Hola Rodrigo, necesito: 07. Revisión o Redacción de Contrato Musical (Todo Incluido).'
+      summary: 'Revisión preventiva (Bs 100) y redacción a medida (Bs 200) para featuring, beats, 360º y sync.',
+      queEs: 'Auditoría legal antes de firmar (Bs 100) y redacción jurídica a medida (Bs 200) de contratos fonográficos, featuring, cesión y sync.',
+      porQue: 'Un acuerdo informal o mal revisado puede hacerte perder derechos sobre tu máster o bloquear lanzamientos y regalías.',
+      paraQue: 'Firmar con total claridad sobre porcentajes, créditos y plazos con productores, estudios, artistas y distribuidoras.',
+      waMsg: 'Hola Rodrigo, necesito: 07. Revisión (Bs 100) o Redacción (Bs 200) de Contrato Musical.'
     },
     {
       num: '08',
@@ -606,6 +640,20 @@ document.addEventListener('DOMContentLoaded', () => {
       porQue: 'Una oposición sin defensa técnica o un videoclip/guion sin registro deja expuestos tus activos más rentables.',
       paraQue: 'Defender tu marca en litigios administrativos y proteger letras, guiones y piezas audiovisuales con tarifa cerrada.',
       waMsg: 'Hola Rodrigo, necesito asesoría en: 15. Oposición/Defensa de Marca o Registro Audiovisual.'
+    },
+    {
+      num: '16',
+      div: 'div-2',
+      divShort: 'DIVISIÓN II',
+      badge: 'SERVICIO 16 // DIVISIÓN II — RESCISIÓN 360º & LITIGIOS MUSICALES',
+      priceTag: 'A consulta (según caso)',
+      img: 'assets/services/s16.webp',
+      title: 'Rescisión de Contratos 360º y Procesos Musicales',
+      summary: 'Anulación o renegociación de acuerdos 360º y patrocinio en procesos legales musicales.',
+      queEs: 'Estrategia jurídica personalizada para anular o rescindir contratos 360º abusivos y defensa legal en procesos o litigios musicales.',
+      porQue: 'Cada conflicto por regalías impagas, plagio, usurpación de marca o liberación de máster requiere un análisis procesal propio.',
+      paraQue: 'Recuperar el control de tu carrera y catálogo ante incumplimientos o disputas judiciales/administrativas.',
+      waMsg: 'Hola Rodrigo, quiero agendar consulta sobre: 16. Rescisión de Contrato 360º o Proceso Legal Musical.'
     }
   ];
 
