@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ==========================================================================
-     1. LIGHTWEIGHT SCROLL REVEAL (COMPOSITOR-ONLY, NO SCROLL PARALLAX JANK)
+     1. LIGHTWEIGHT COMPOSITOR SCROLL REVEAL (TRANSFORM + OPACITY ONLY)
      ========================================================================== */
   const revealBlocks = document.querySelectorAll('.reveal-block');
   if ('IntersectionObserver' in window && !prefersReduced) {
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         });
       },
-      { threshold: 0.06, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
     );
     revealBlocks.forEach((b) => observer.observe(b));
   } else {
@@ -24,7 +24,377 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     2. 13 EXECUTIVE SERVICES DATA (QUÉ ES • POR QUÉ • PARA QUÉ • PRECIO WA)
+     2. CENTRALIZED CATALOG & SENAPI TARIFF DATA ("TODO INCLUIDO")
+     ========================================================================== */
+  const PROFILE_LABELS = {
+    artist: 'Artistas & Creadores',
+    company: 'Empresas, Sellos & Marcas'
+  };
+
+  const ipTariffs = [
+    {
+      id: 'ip-busqueda',
+      title: 'Búsqueda de Antecedentes Marcarios',
+      scope: 'Informe de viabilidad fonética y gráfica previo al registro.',
+      artist: { min: 250, max: 250, label: 'Bs 250', note: '(Bonificada si registra)' },
+      company: { min: 350, max: 350, label: 'Bs 350', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-marca-nom',
+      title: 'Registro de Marca Denominativa (Nombre)',
+      scope: 'Gestión integral ante SENAPI y Gaceta hasta obtención de título.',
+      artist: { min: 2800, max: 2800, label: 'Bs 2.800', note: 'Tarifa todo incluido' },
+      company: { min: 4500, max: 4500, label: 'Bs 4.500', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-marca-fig',
+      title: 'Registro de Marca Figurativa (Logotipo)',
+      scope: 'Protección legal del diseño y logotipo hasta emisión de título.',
+      artist: { min: 2800, max: 2800, label: 'Bs 2.800', note: 'Tarifa todo incluido' },
+      company: { min: 4500, max: 4500, label: 'Bs 4.500', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-obra-mus',
+      title: 'Registro de Obra Musical / Fonograma',
+      scope: 'Inscripción y protección de 1 a 15 canciones en un solo trámite.',
+      artist: { min: 800, max: 800, label: 'Bs 800', note: 'Tarifa todo incluido' },
+      company: { min: 1200, max: 1200, label: 'Bs 1.200', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-obra-av',
+      title: 'Registro de Obra Literaria / Audiovisual',
+      scope: 'Protección de letras, guiones o piezas audiovisuales musicales.',
+      artist: { min: 800, max: 800, label: 'Bs 800', note: 'Tarifa todo incluido' },
+      company: { min: 1200, max: 1200, label: 'Bs 1.200', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-asesoria',
+      title: 'Asesoría Legal Musical / Dirección A&R (1h)',
+      scope: 'Diagnóstico contractual, regalías y hoja de ruta de lanzamiento.',
+      artist: { min: 250, max: 250, label: 'Bs 250', note: 'Sesión 1 hora' },
+      company: { min: 400, max: 400, label: 'Bs 400', note: 'Sesión 1 hora' }
+    },
+    {
+      id: 'ip-contrato',
+      title: 'Revisión o Redacción de Contrato Musical',
+      scope: 'Contratos 360º, featuring, productores, cesiones y licencias.',
+      artist: { min: 900, max: 1500, label: 'Bs 900 – 1.500', note: 'Tarifa todo incluido' },
+      company: { min: 1800, max: 3000, label: 'Bs 1.800 – 3.000', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-renovacion',
+      title: 'Renovación de Marca (cada 10 años)',
+      scope: 'Gestión completa de renovación decenal ante SENAPI.',
+      artist: { min: 2200, max: 2200, label: 'Bs 2.200', note: 'Tarifa todo incluido' },
+      company: { min: 3000, max: 3000, label: 'Bs 3.000', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-transferencia',
+      title: 'Transferencia o Licencia de Uso de Marca',
+      scope: 'Contrato legal e inscripción de transferencia o licencia.',
+      artist: { min: 1500, max: 1500, label: 'Bs 1.500', note: 'Tarifa todo incluido' },
+      company: { min: 2250, max: 2250, label: 'Bs 2.250', note: 'Tarifa todo incluido' }
+    },
+    {
+      id: 'ip-oposicion',
+      title: 'Oposición o Defensa de Marca',
+      scope: 'Memoriales jurídicos, respaldo probatorio y seguimiento.',
+      artist: { min: 3000, max: 4500, label: 'Bs 3.000 – 4.500', note: 'Tarifa todo incluido' },
+      company: { min: 5250, max: 5250, label: 'Bs 5.250', note: 'Tarifa todo incluido' }
+    }
+  ];
+
+  const quoteCatalog = [
+    // Grupo 1: Paquetes Estratégicos
+    { id: 'pkg-lanzamiento', group: 'Paquetes Estratégicos', title: 'Paquete Lanzamiento Single', min: 3600, max: 3600, label: 'Bs 3.600', isModular: false },
+    { id: 'pkg-identidad', group: 'Paquetes Estratégicos', title: 'Paquete Identidad Artística', min: 5800, max: 5800, label: 'Bs 5.800', isModular: false },
+    { id: 'pkg-artista360', group: 'Paquetes Estratégicos', title: 'Paquete Artista 360º Completo', min: 6900, max: 6900, label: 'Bs 6.900', isModular: false },
+    { id: 'pkg-sello', group: 'Paquetes Estratégicos', title: 'Paquete Empresa / Sello Básico', min: 7900, max: 7900, label: 'Bs 7.900', isModular: false },
+    // Grupo 2: Producción & EPK
+    { id: 'prod-llave', group: 'Producción & EPK', title: 'Producción Musical Integral "Llave en Mano"', min: 3000, max: 3000, label: 'Bs 3.000', isModular: false },
+    { id: 'prod-beat', group: 'Producción & EPK', title: 'Creación de Beat Original a Medida (Custom Beat)', min: 800, max: 1500, label: 'Bs 800 – 1.500', isModular: false },
+    { id: 'prod-letra', group: 'Producción & EPK', title: 'Composición Musical y Venta de Letras Inéditas', min: 700, max: 1500, label: 'Bs 700 – 1.500', isModular: false },
+    { id: 'prod-epk', group: 'Producción & EPK', title: 'Portafolio Web Artístico (EPK Digital)', min: 0, max: 0, label: 'Según módulos', isModular: true }
+  ];
+
+  ipTariffs.forEach((item) => {
+    quoteCatalog.push({
+      id: item.id,
+      group: 'Propiedad Intelectual & Contratos SENAPI',
+      title: item.title,
+      tariffRef: item,
+      isModular: false
+    });
+  });
+
+  let activeProfile = 'artist';
+  const selectedIds = new Set();
+
+  function formatBs(value) {
+    return 'Bs ' + Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function getItemRate(item) {
+    if (item.tariffRef) {
+      return item.tariffRef[activeProfile];
+    }
+    return { min: item.min, max: item.max, label: item.label, note: 'Todo incluido' };
+  }
+
+  function buildWhatsAppUrl(customBody) {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customBody)}`;
+  }
+
+  /* ==========================================================================
+     3. BLOQUE C TARIFF TABLE + PROFILE SWITCHER + QUOTE BUILDER SYNC
+     ========================================================================== */
+  const tariffTableBody = document.getElementById('tariffTableBody');
+  const tariffModeLabel = document.getElementById('tariffModeLabel');
+  const profileButtons = document.querySelectorAll('.profile-switch__btn');
+  const quoteChecklistGroups = document.getElementById('quoteChecklistGroups');
+  const quoteArtistName = document.getElementById('quoteArtistName');
+  const quoteSelectedList = document.getElementById('quoteSelectedList');
+  const quoteCountBadge = document.getElementById('quoteCountBadge');
+  const quoteTotalDisplay = document.getElementById('quoteTotalDisplay');
+  const quoteTotalNote = document.getElementById('quoteTotalNote');
+  const quoteSendWaBtn = document.getElementById('quoteSendWaBtn');
+  const quoteClearBtn = document.getElementById('quoteClearBtn');
+  const quoteDock = document.getElementById('quoteDock');
+  const quoteDockCount = document.getElementById('quoteDockCount');
+  const quoteDockTotal = document.getElementById('quoteDockTotal');
+  const quoteDockWa = document.getElementById('quoteDockWa');
+
+  let isSummaryInView = false;
+  const quoteSummaryPanel = document.querySelector('.quote-summary-panel');
+  if ('IntersectionObserver' in window && quoteSummaryPanel) {
+    const dockObs = new IntersectionObserver(
+      (entries) => {
+        isSummaryInView = entries.some((entry) => entry.isIntersecting);
+        if (quoteDock) {
+          quoteDock.classList.toggle('is-visible', selectedIds.size > 0 && !isSummaryInView);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    dockObs.observe(quoteSummaryPanel);
+  }
+
+  function renderTariffTable() {
+    if (!tariffTableBody) return;
+    const artistLabel = PROFILE_LABELS[activeProfile];
+    if (tariffModeLabel) tariffModeLabel.textContent = artistLabel;
+
+    tariffTableBody.innerHTML = ipTariffs
+      .map((item) => {
+        const rate = item[activeProfile];
+        const isChecked = selectedIds.has(item.id);
+        const artistName = quoteArtistName && quoteArtistName.value.trim() ? ` (${quoteArtistName.value.trim()})` : '';
+        const rowWa = buildWhatsAppUrl(
+          `Hola Rodrigo${artistName}, en modalidad "${artistLabel}" deseo solicitar: ${item.title} (${rate.label} Todo Incluido) y agendar una sesión.`
+        );
+        return `
+          <tr class="${isChecked ? 'is-selected' : ''}" data-quote-id="${item.id}">
+            <td><span class="tariff-service-name">${item.title}</span></td>
+            <td><span class="tariff-scope">${item.scope}</span></td>
+            <td>
+              <span class="tariff-price-badge">${rate.label}</span>
+              <span class="tariff-price-note">${rate.note}</span>
+            </td>
+            <td>
+              <div class="tariff-row-actions">
+                <label class="quote-toggle">
+                  <input type="checkbox" class="quote-check" data-quote-id="${item.id}" ${isChecked ? 'checked' : ''} />
+                  <span>Cotizar</span>
+                </label>
+                <a href="${rowWa}" target="_blank" rel="noopener noreferrer" class="mini-wa-btn glow-btn">WHATSAPP &#10022;</a>
+              </div>
+            </td>
+          </tr>
+        `;
+      })
+      .join('');
+  }
+
+  function renderQuoteChecklist() {
+    if (!quoteChecklistGroups) return;
+    const groups = ['Paquetes Estratégicos', 'Producción & EPK', 'Propiedad Intelectual & Contratos SENAPI'];
+    quoteChecklistGroups.innerHTML = groups
+      .map((groupName) => {
+        const items = quoteCatalog.filter((it) => it.group === groupName);
+        const chipsHtml = items
+          .map((item) => {
+            const rate = getItemRate(item);
+            const isChecked = selectedIds.has(item.id);
+            return `
+              <label class="quote-chip ${isChecked ? 'is-selected' : ''}" data-quote-id="${item.id}">
+                <span class="quote-chip__left">
+                  <input type="checkbox" class="quote-check" data-quote-id="${item.id}" ${isChecked ? 'checked' : ''} />
+                  <span class="quote-chip__label">${item.title}</span>
+                </span>
+                <span class="quote-chip__price">${rate.label}</span>
+              </label>
+            `;
+          })
+          .join('');
+        return `
+          <div class="quote-group">
+            <h4 class="quote-group__title">${groupName}</h4>
+            <div class="quote-chips-wrap">${chipsHtml}</div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
+  function syncQuoteState() {
+    const selectedItems = quoteCatalog.filter((it) => selectedIds.has(it.id));
+
+    document.querySelectorAll('.quote-check').forEach((chk) => {
+      chk.checked = selectedIds.has(chk.dataset.quoteId);
+    });
+
+    document.querySelectorAll('[data-quote-id]').forEach((el) => {
+      const id = el.dataset.quoteId;
+      if (!el.matches('input')) {
+        el.classList.toggle('is-selected', selectedIds.has(id));
+      }
+    });
+
+    let sumMin = 0;
+    let sumMax = 0;
+    let hasModular = false;
+
+    selectedItems.forEach((item) => {
+      const rate = getItemRate(item);
+      sumMin += rate.min;
+      sumMax += rate.max;
+      if (item.isModular) hasModular = true;
+    });
+
+    let totalStr = 'Bs 0';
+    if (selectedItems.length > 0) {
+      if (sumMin === 0 && sumMax === 0 && hasModular) {
+        totalStr = 'Cotización según módulos EPK';
+      } else if (sumMin === sumMax) {
+        totalStr = hasModular ? `${formatBs(sumMin)} + EPK modular` : formatBs(sumMin);
+      } else {
+        const rangeStr = `${formatBs(sumMin)} – ${formatBs(sumMax).replace('Bs ', '')}`;
+        totalStr = hasModular ? `${rangeStr} + EPK modular` : rangeStr;
+      }
+    }
+
+    if (quoteCountBadge) {
+      quoteCountBadge.textContent = `${selectedItems.length} SELECCIONADO${selectedItems.length === 1 ? '' : 'S'}`;
+    }
+    if (quoteTotalDisplay) {
+      quoteTotalDisplay.textContent = totalStr;
+    }
+
+    if (quoteSelectedList) {
+      if (selectedItems.length === 0) {
+        quoteSelectedList.innerHTML =
+          '<p class="quote-empty-msg">Marca uno o más paquetes o servicios para ver el detalle y calcular tu presupuesto cerrado en Bs.</p>';
+      } else {
+        quoteSelectedList.innerHTML = selectedItems
+          .map((item) => {
+            const rate = getItemRate(item);
+            return `
+              <div class="quote-selected-item">
+                <span>${item.title}</span>
+                <strong class="quote-item-price">${rate.label}</strong>
+              </div>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    if (quoteTotalNote) {
+      if (selectedItems.length === 0) {
+        quoteTotalNote.textContent =
+          'Selecciona servicios arriba o directamente desde los bloques de Paquetes, Producción y Tarifario SENAPI.';
+      } else if (hasModular) {
+        quoteTotalNote.textContent =
+          'Incluye Portafolio Web EPK (a definir según módulos) + tarifas cerradas Todo Incluido en Bolivianos.';
+      } else {
+        quoteTotalNote.textContent =
+          'Tarifa final estimada Todo Incluido según el perfil seleccionado, sin costos ocultos.';
+      }
+    }
+
+    const artistText = quoteArtistName && quoteArtistName.value.trim() ? quoteArtistName.value.trim() : 'No especificado';
+    const profileLabel = PROFILE_LABELS[activeProfile];
+    let waText;
+
+    if (selectedItems.length === 0) {
+      waText = `Hola Rodrigo, soy ${artistText} (Perfil: ${profileLabel}). Quiero asesoría sobre tus paquetes y servicios musicales y agendar una sesión contigo.`;
+    } else {
+      const lines = selectedItems.map((it) => `• ${it.title}: ${getItemRate(it).label}`).join('\n');
+      waText =
+        `Hola Rodrigo, te envío mi cotización desde tu portafolio oficial:\n\n` +
+        `• Artista / Sello: ${artistText}\n` +
+        `• Perfil: ${profileLabel}\n\n` +
+        `Servicios seleccionados (Todo Incluido):\n${lines}\n\n` +
+        `• Total Estimado: ${totalStr}\n\n` +
+        `Por favor indícame fecha y hora disponibles para agendar nuestra sesión.`;
+    }
+
+    const waHref = buildWhatsAppUrl(waText);
+    if (quoteSendWaBtn) quoteSendWaBtn.href = waHref;
+    if (quoteDockWa) quoteDockWa.href = waHref;
+    if (quoteDockCount) {
+      quoteDockCount.textContent = `${selectedItems.length} ITEM${selectedItems.length === 1 ? '' : 'S'} • ${profileLabel.toUpperCase()}`;
+    }
+    if (quoteDockTotal) quoteDockTotal.textContent = totalStr;
+    if (quoteDock) quoteDock.classList.toggle('is-visible', selectedItems.length > 0 && !isSummaryInView);
+  }
+
+  document.addEventListener('change', (e) => {
+    const chk = e.target.closest('.quote-check');
+    if (!chk) return;
+    const id = chk.dataset.quoteId;
+    if (!id) return;
+    if (chk.checked) {
+      selectedIds.add(id);
+    } else {
+      selectedIds.delete(id);
+    }
+    syncQuoteState();
+  });
+
+  if (quoteArtistName) {
+    quoteArtistName.addEventListener('input', syncQuoteState);
+  }
+
+  if (quoteClearBtn) {
+    quoteClearBtn.addEventListener('click', () => {
+      selectedIds.clear();
+      syncQuoteState();
+    });
+  }
+
+  profileButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const nextProfile = btn.dataset.profile;
+      if (!nextProfile || nextProfile === activeProfile) return;
+      activeProfile = nextProfile;
+      profileButtons.forEach((b) => {
+        const active = b.dataset.profile === activeProfile;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      renderTariffTable();
+      renderQuoteChecklist();
+      syncQuoteState();
+    });
+  });
+
+  renderTariffTable();
+  renderQuoteChecklist();
+  syncQuoteState();
+
+  /* ==========================================================================
+     4. 15 EXECUTIVE SERVICES DATA FOR 3D COVERFLOW CAROUSEL
      ========================================================================== */
   const services = [
     {
@@ -32,169 +402,210 @@ document.addEventListener('DOMContentLoaded', () => {
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 01 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
+      priceTag: 'Bs 800 – 1.500',
       img: 'assets/services/s01.webp',
       title: 'Creación de Beats e Instrumentales',
-      summary: 'Custom beats originales por género y concepto sonoro, en full buyout o splits.',
-      queEs: 'Producción de instrumentales originales a medida (custom beats) creados desde cero según tu género urbano o comercial y concepto sonoro.',
-      porQue: 'Evitas usar pistas genéricas con problemas de copyright en YouTube/Spotify y obtienes exclusividad real sobre tu sonido.',
+      summary: 'Custom beats originales por género y referencia sonora, en full buyout o splits.',
+      queEs: 'Producción de instrumentales originales a medida (custom beats) creados según tu género urbano o comercial y referencia sonora.',
+      porQue: 'Evitas usar pistas genéricas con conflictos de copyright en YouTube/Spotify y obtienes exclusividad real sobre tu sonido.',
       paraQue: 'Lanzar sencillos con identidad propia bajo modalidad de cesión total (full buyout) o coautoría editorial (splits).',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio y detalles de: 01. Creación de Beats e Instrumentales (Full Buyout o Splits).'
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 01. Creación de Beat Original a Medida (Bs 800 – 1.500).'
     },
     {
       num: '02',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 02 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
+      priceTag: 'Bs 700 – 1.500',
       img: 'assets/services/s02.webp',
       title: 'Composición Musical y Arreglos',
       summary: 'Melodías, estructuras armónicas, hooks comerciales y arreglos de exportación.',
       queEs: 'Diseño de melodías principales, progresiones armónicas, ganchos comerciales (hooks) y arreglos vocales o instrumentales.',
       porQue: 'Una canción memorable necesita estructura profesional, dinámica y un hook que retenga al oyente desde los primeros segundos.',
       paraQue: 'Elevar tus demos al estándar de exportación para radio, playlists editoriales y sincronización.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 02. Composición Musical y Arreglos.'
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 02. Composición Musical y Arreglos (Bs 700 – 1.500).'
     },
     {
       num: '03',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 03 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
+      priceTag: 'Bs 700 – 1.500',
       img: 'assets/services/s03.webp',
       title: 'Venta y Cesión de Letras (Songwriting)',
-      summary: 'Letras inéditas y por encargo entregadas con su Split Sheet lista para registro.',
-      queEs: 'Adquisición de letras inéditas o composición lírica por encargo adaptada al timbre, métrica y estilo del intérprete.',
-      porQue: 'Te garantiza una letra original sin riesgos de plagio y con porcentajes autorales claros desde el primer día.',
-      paraQue: 'Grabar temas listos para estreno junto con su Hoja de Reparto (Split Sheet) lista para registro legal.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 03. Venta y Cesión de Letras (Songwriting con Split Sheet).'
+      summary: 'Letras inéditas por encargo entregadas con su Split Sheet lista para registro.',
+      queEs: 'Venta de letras inéditas y composición por encargo adaptada al timbre, métrica y estilo del intérprete.',
+      porQue: 'Garantiza letras originales sin riesgo de plagio y porcentajes autorales claros desde el primer día.',
+      paraQue: 'Grabar temas listos para estreno junto con su Hoja de Reparto (Split Sheet) lista para registro ante SENAPI.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 03. Venta de Letras Inéditas con Split Sheet (Bs 700 – 1.500).'
     },
     {
       num: '04',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 04 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
+      priceTag: 'Bs 3.000',
       img: 'assets/services/s04.webp',
       title: 'Producción Fonográfica "Llave en Mano"',
-      summary: 'Grabación vocal, mezcla, mastering y paquete WAV 24-bit, instrumental, a capella y stems.',
-      queEs: 'Producción integral: coordinación de grabación vocal, edición, mezcla (mixing) y masterización (mastering).',
-      porQue: 'Sin mezcla y máster profesional tu canción suena con menor volumen y claridad frente al catálogo internacional en Spotify.',
-      paraQue: 'Recibir tu paquete técnico completo: WAV 24 bits, MP3 320 kbps, instrumental, a capella y stems consolidados.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 04. Producción Fonográfica Llave en Mano (WAV 24-bit y Stems).'
+      summary: 'Beat, grabación vocal, afinación, edición, mezcla y máster en WAV 24-bit y MP3 320 kbps.',
+      queEs: 'Producción integral: creación o provisión de beat, grabación vocal profesional, afinación, edición, mezcla y masterización.',
+      porQue: 'Sin mezcla y máster de nivel internacional tu canción suena con menor volumen y claridad frente al catálogo global.',
+      paraQue: 'Recibir paquete técnico completo en WAV 24 bits y MP3 320 kbps (además de stems e instrumental en producciones integrales).',
+      waMsg: 'Hola Rodrigo, quiero solicitar: 04. Producción Musical Integral Llave en Mano (Bs 3.000 Todo Incluido).'
     },
     {
       num: '05',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 05 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Bs 800 / Bs 1.200',
       img: 'assets/services/s05.webp',
       title: 'Registro de Obras y Fonogramas ante SENAPI',
-      summary: 'Inscripción y protección legal de la obra musical y del máster en Bolivia.',
-      queEs: 'Trámite formal de inscripción de la obra musical (letra y composición) y del fonograma (máster grabado) ante el SENAPI.',
+      summary: 'Inscripción de 1 a 15 canciones en un solo trámite (Artistas Bs 800 / Sellos Bs 1.200).',
+      queEs: 'Protección formal de la obra musical (letra y composición) y del fonograma (máster) ante SENAPI en tarifa única todo incluido.',
       porQue: 'Sin registro oficial eres vulnerable a copias, disputas de autoría o reclamos indebidos en plataformas digitales.',
-      paraQue: 'Acreditar titularidad legal oponible en Bolivia y el extranjero antes de distribuir o negociar tu catálogo.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 05. Registro de Obras y Fonogramas ante SENAPI.'
+      paraQue: 'Proteger hasta 15 canciones en un solo trámite y acreditar titularidad legal antes de distribuir o negociar.',
+      waMsg: 'Hola Rodrigo, quiero iniciar: 05. Registro de Obra Musical / Fonograma ante SENAPI (1 a 15 canciones).'
     },
     {
       num: '06',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 06 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Bs 2.800 / Bs 4.500',
       img: 'assets/services/s06.webp',
-      title: 'Registro de Marca Artística',
-      summary: 'Viabilidad y registro de nombre artístico, agrupación, sello o logotipo ante SENAPI.',
-      queEs: 'Búsqueda de antecedentes fonéticos/figurativos y registro oficial de tu nombre artístico, banda, sello o logotipo ante el SENAPI.',
-      porQue: 'Evita que un tercero registre tu nombre artístico y te obligue a cambiar de identidad tras haber invertido en tu carrera.',
-      paraQue: 'Blindar el uso comercial exclusivo de tu marca para shows, merchandising, lanzamientos y patrocinios.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 06. Registro de Marca Artística ante SENAPI.'
+      title: 'Registro de Marca Artística o Logotipo',
+      summary: 'Viabilidad y registro de marca denominativa o figurativa hasta título (todo incluido).',
+      queEs: 'Búsqueda previa (Bs 250 bonificada al registrar) y registro oficial de nombre artístico, agrupación, sello o logotipo ante SENAPI.',
+      porQue: 'Evita que terceros registren tu nombre o isotipo y te impidan usar comercialmente tu propia identidad.',
+      paraQue: 'Obtener el título oficial en tarifa todo incluido (Artistas Bs 2.800 c/u / Empresas y Sellos Bs 4.500 c/u).',
+      waMsg: 'Hola Rodrigo, quiero iniciar: 06. Registro de Marca Artística o Logotipo ante SENAPI (Todo Incluido).'
     },
     {
       num: '07',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 07 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Desde Bs 900',
       img: 'assets/services/s07.webp',
       title: 'Contratos de la Industria Musical',
-      summary: 'Producción fonográfica, cesión, acuerdos 360º, featuring, estudios y sincronización.',
-      queEs: 'Redacción, revisión y negociación de contratos de producción fonográfica, cesión de derechos, acuerdos 360º, featuring y sync.',
-      porQue: 'Un acuerdo informal o mal redactado puede hacerte perder los derechos de tu máster o bloquear tu lanzamiento por años.',
-      paraQue: 'Dejar reglas claras sobre porcentajes, plazos, créditos y explotación con productores, estudios, artistas y marcas.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 07. Contratos de la Industria Musical (360º, Featuring, Sync).'
+      summary: 'Acuerdos 360º, featuring, productores, cesiones y sync (Artistas Bs 900–1.500 / Sellos Bs 1.800–3.000).',
+      queEs: 'Redacción y revisión integral de contratos fonográficos, cesión de derechos, acuerdos 360º, featuring y sincronización.',
+      porQue: 'Un acuerdo informal puede hacerte perder derechos sobre tu máster o bloquear lanzamientos y cobros de regalías.',
+      paraQue: 'Establecer porcentajes, créditos y plazos seguros con tarifas cerradas (Artistas Bs 900–1.500 / Sellos Bs 1.800–3.000).',
+      waMsg: 'Hola Rodrigo, necesito: 07. Revisión o Redacción de Contrato Musical (Todo Incluido).'
     },
     {
       num: '08',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 08 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Gestión Integral',
       img: 'assets/services/s08.webp',
       title: 'Estructura de Regalías y Gestión Colectiva',
       summary: 'Split Sheets, códigos ISRC e ISWC y recaudación ante SOBODAYCOM, ABAIEM y ASINPRO.',
-      queEs: 'Elaboración de Split Sheets, asignación de códigos ISRC/ISWC y guía para afiliación ante SOBODAYCOM, ABAIEM y ASINPRO.',
-      porQue: 'Si tus obras no tienen códigos ni registro en sociedades de gestión, tus regalías por radio, TV y eventos se pierden.',
-      paraQue: 'Asegurar trazabilidad global de cada reproducción y cobrar correctamente tus derechos autorales y conexos.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 08. Estructura de Regalías, ISRC/ISWC y Gestión Colectiva.'
+      queEs: 'Elaboración de Split Sheets, asignación técnica de códigos ISRC/ISWC y guía de afiliación ante sociedades de gestión colectiva.',
+      porQue: 'Sin códigos ni afiliación en SOBODAYCOM, ABAIEM y ASINPRO, tus regalías por radio, TV y eventos no se recaudan.',
+      paraQue: 'Asegurar trazabilidad internacional de reproducciones y cobro ordenado de derechos autorales y conexos.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 08. Estructura de Regalías, ISRC/ISWC y SOBODAYCOM/ABAIEM/ASINPRO.'
     },
     {
       num: '09',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 09 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
+      priceTag: 'Bs 250 / Bs 400 (1h)',
       img: 'assets/services/s09.webp',
-      title: 'Dirección Artística y Estrategia A&R',
-      summary: 'Desarrollo de talento, identidad sonora, curaduría de repertorio y hoja de ruta.',
-      queEs: 'Acompañamiento ejecutivo A&R para definir tu identidad sonora, seleccionar singles, curar repertorio y planificar lanzamientos.',
-      porQue: 'Lanzar canciones sueltas sin coherencia artística ni calendario estratégico diluye tu inversión y confunde al público.',
-      paraQue: 'Construir una propuesta artística sólida, competitiva y con una hoja de ruta clara de crecimiento.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 09. Dirección Artística y Estrategia A&R.'
+      title: 'Asesoría Legal Musical y Dirección A&R',
+      summary: 'Diagnóstico contractual, curaduría de repertorio y hoja de ruta (Artistas Bs 250 / Empresas Bs 400).',
+      queEs: 'Sesión ejecutiva de 1 hora combinando diagnóstico legal, estructura de regalías y dirección artística/estratégica A&R.',
+      porQue: 'Tomar decisiones sin hoja de ruta ni diagnóstico contractual diluye la inversión y retrasa el despegue del proyecto.',
+      paraQue: 'Ordenar tu estrategia de lanzamiento, catálogo y contratos en una sesión 1 a 1 directa con Rodrigo Andrade.',
+      waMsg: 'Hola Rodrigo, quiero agendar: 09. Sesión de Asesoría Legal Musical y Dirección A&R (1h).'
     },
     {
       num: '10',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 10 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
+      priceTag: 'Incluido en 360º / A medida',
       img: 'assets/services/s10.webp',
-      title: 'Distribución Digital Global',
+      title: 'Distribución Digital Global y Monetización',
       summary: 'Metadatos y monetización en Spotify, Apple Music, YouTube Content ID y TikTok.',
-      queEs: 'Carga técnica de lanzamientos, administración exacta de metadatos y activación de monetización en tiendas digitales.',
-      porQue: 'Errores en créditos, códigos ISRC o activación de Content ID te impiden cobrar ingresos en YouTube, TikTok y Spotify.',
-      paraQue: 'Distribuir y monetizar tu catálogo en Spotify, Apple Music, YouTube Content ID, TikTok y plataformas globales.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 10. Distribución Digital Global y YouTube Content ID.'
+      queEs: 'Carga técnica de lanzamientos, administración exacta de metadatos y activación de monetización en DSPs globales.',
+      porQue: 'Errores en créditos, ISRC o Content ID impiden cobrar ingresos generados en YouTube, TikTok y plataformas.',
+      paraQue: 'Distribuir y monetizar tu catálogo en Spotify, Apple Music, YouTube Content ID y mercados internacionales.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 10. Distribución Digital Global y YouTube Content ID.'
     },
     {
       num: '11',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 11 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
+      priceTag: 'Acuerdo 360º / Gestión',
       img: 'assets/services/s11.webp',
       title: 'Booking y Negociación con Sellos',
       summary: 'Shows en vivo, conexión con DJs/productores y representación ante distribuidoras o sellos.',
-      queEs: 'Gestión comercial de presentaciones en vivo (shows), conexión para colaboraciones con DJs/productores y negociación con sellos.',
-      porQue: 'Un artista independiente necesita representación firme para negociar caché, condiciones técnicas y acuerdos justos.',
-      paraQue: 'Cerrar fechas, ampliar tu red de featurings estratégicos y negociar con distribuidoras o discográficas.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 11. Booking, Shows y Negociación con Sellos.'
+      queEs: 'Gestión comercial de presentaciones en vivo, conexión con DJs y productores para featurings y negociación discográfica.',
+      porQue: 'Un artista independiente necesita representación firme para defender caché, rider técnico y términos de contrato.',
+      paraQue: 'Cerrar fechas de shows, ampliar colaboraciones y negociar acuerdos favorables ante distribuidoras o sellos.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 11. Booking, Shows y Negociación con Sellos.'
     },
     {
       num: '12',
       div: 'div-4',
       divShort: 'DIVISIÓN IV',
       badge: 'SERVICIO 12 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
+      priceTag: 'Desde Paquete 360º',
       img: 'assets/services/s12.webp',
       title: 'Construcción de Marca Personal Artística',
-      summary: 'Identidad visual, estética de lanzamientos, narrativa y press kit comercial.',
-      queEs: 'Diseño de la identidad visual, dirección estética de lanzamientos, narrativa artística y press kit comercial profesional.',
-      porQue: 'Promotores, marcas y medios juzgan el nivel de tu proyecto en segundos por la coherencia de tu imagen.',
-      paraQue: 'Presentar una marca artística memorable y convincente ante prensa, festivales y patrocinadores.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 12. Construcción de Marca Personal Artística y Press Kit.'
+      summary: 'Identidad visual, estética de lanzamientos, narrativa artística y press kit comercial.',
+      queEs: 'Definición de identidad visual, estética de portada/lanzamientos, narrativa artística y press kit comercial para promotores.',
+      porQue: 'Medios, marcas y organizadores de festivales evalúan el profesionalismo de tu proyecto por su solidez estética.',
+      paraQue: 'Presentar una marca artística coherente y atractiva ante prensa, patrocinadores y escenarios internacionales.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 12. Construcción de Marca Personal Artística y Press Kit.'
     },
     {
       num: '13',
       div: 'div-4',
       divShort: 'DIVISIÓN IV',
       badge: 'SERVICIO 13 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
+      priceTag: 'Según módulos',
       img: 'assets/services/s13.webp',
-      title: 'Portafolios Web Artísticos (EPK Digital)',
-      summary: 'Perfiles web oficiales con biografía, reproductor, Spotify, prensa y booking directo.',
-      queEs: 'Desarrollo de tu sitio web oficial (Electronic Press Kit) con biografía, reproductor de lanzamientos y enlaces directos a DSPs.',
-      porQue: 'Enviar archivos sueltos por chat resta profesionalismo frente a un enlace oficial centralizado y listo para contratación.',
-      paraQue: 'Tener tu vitrina oficial 24/7 con enlaces a Spotify, Apple Music, YouTube, galería de prensa, rider y booking directo.',
-      waMsg: 'Hola Rodrigo, quiero consultar el precio de: 13. Portafolios Web Artísticos (EPK Digital).'
+      title: 'Portafolio Web Artístico (EPK Digital)',
+      summary: 'Web oficial con biografía, Spotify/YouTube, agenda de shows y botón directo de booking.',
+      queEs: 'Diseño y desarrollo de tu perfil web oficial (EPK) con biografía, reproductor de lanzamientos, redes y agenda de eventos.',
+      porQue: 'Enviar archivos sueltos por chat resta autoridad frente a una vitrina oficial centralizada lista para contratación.',
+      paraQue: 'Convertir visitas de promotores y fans en contrataciones directas (incluido también en el Paquete Artista 360º Completo).',
+      waMsg: 'Hola Rodrigo, quiero cotizar: 13. Portafolio Web Artístico (EPK Digital) según módulos.'
+    },
+    {
+      num: '14',
+      div: 'div-2',
+      divShort: 'DIVISIÓN II',
+      badge: 'SERVICIO 14 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Bs 1.500 – 3.000',
+      img: 'assets/services/s14.webp',
+      title: 'Renovación, Transferencia y Licencias de Marca',
+      summary: 'Renovación decenal (Bs 2.200/3.000) e inscripción de transferencia o licencia (Bs 1.500/2.250).',
+      queEs: 'Gestión decenal de renovación de marca cada 10 años y contratos legales con inscripción de transferencia o licencia de uso.',
+      porQue: 'Vencer el plazo decenal hace perder la exclusividad marcaria; ceder una marca sin inscripción carece de oponibilidad.',
+      paraQue: 'Mantener vigente tu marca o monetizar licencias de uso ante SENAPI en tarifa única todo incluido.',
+      waMsg: 'Hola Rodrigo, quiero gestionar: 14. Renovación, Transferencia o Licencia de Uso de Marca ante SENAPI.'
+    },
+    {
+      num: '15',
+      div: 'div-2',
+      divShort: 'DIVISIÓN II',
+      badge: 'SERVICIO 15 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      priceTag: 'Bs 800 – 5.250',
+      img: 'assets/services/s15.webp',
+      title: 'Oposición, Defensa de Marca y Obra Audiovisual',
+      summary: 'Memoriales y defensa marcaria (Bs 3.000–5.250) + Obra Literaria/Audiovisual (Bs 800/1.200).',
+      queEs: 'Memoriales jurídicos, respaldo probatorio en oposiciones/defensas de marca e inscripción de obras literarias o audiovisuales.',
+      porQue: 'Una oposición sin defensa técnica o un videoclip/guion sin registro deja expuestos tus activos más rentables.',
+      paraQue: 'Defender tu marca en litigios administrativos y proteger letras, guiones y piezas audiovisuales con tarifa cerrada.',
+      waMsg: 'Hola Rodrigo, necesito asesoría en: 15. Oposición/Defensa de Marca o Registro Audiovisual.'
     }
   ];
 
@@ -208,23 +619,24 @@ document.addEventListener('DOMContentLoaded', () => {
   const dockBadge = document.getElementById('cflowDockBadge');
   const dockTitle = document.getElementById('cflowDockTitle');
   const dockDesc = document.getElementById('cflowDockDesc');
+  const dockPrice = document.getElementById('cflowDockPrice');
   const dockWa = document.getElementById('cflowDockWa');
   const flipBtn = document.getElementById('cflowFlipBtn');
 
   const allCards = services.map((s, idx) => {
-    const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(s.waMsg)}`;
+    const waUrl = buildWhatsAppUrl(s.waMsg);
     const card = document.createElement('article');
     card.className = 'cflow-card';
     card.dataset.div = s.div;
     card.dataset.idx = String(idx);
     card.dataset.wa = waUrl;
-    const loadingAttr = idx <= 2 || idx >= 11 ? 'eager' : 'lazy';
+    const loadingAttr = idx <= 2 || idx >= services.length - 2 ? 'eager' : 'lazy';
     card.innerHTML = `
       <div class="cflow-card__inner">
         <div class="cflow-card__face cflow-card__face--front">
           <img src="${s.img}" alt="${s.title}" width="380" height="214" loading="${loadingAttr}" decoding="async" />
           <div class="cflow-card__shade"></div>
-          <span class="cflow-card__tag">#${s.num} &bull; ${s.divShort}</span>
+          <span class="cflow-card__tag">#${s.num} &bull; ${s.priceTag}</span>
           <div class="cflow-card__content">
             <h3>${s.title.toUpperCase()}</h3>
             <span class="cflow-card__line"></span>
@@ -259,8 +671,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="dossier-foot">
             <div class="dossier-price">
-              <span>INVERSIÓN / PRECIO</span>
-              <strong>Consultar por WhatsApp</strong>
+              <span>TARIFA TODO INCLUIDO</span>
+              <strong>${s.priceTag}</strong>
             </div>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="oval-pill oval-pill--luminous glow-btn dossier-wa">
               <span>COTIZAR POR WHATSAPP</span>
@@ -376,19 +788,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const origIdx = Number(centerCard.dataset.idx || 0);
     const s = services[origIdx];
 
-    if (cflowCounter) {
-      cflowCounter.textContent = `${pad2(activePos + 1)} / ${pad2(total)}`;
-    }
-
+    if (cflowCounter) cflowCounter.textContent = `${pad2(activePos + 1)} / ${pad2(total)}`;
     if (s) {
       if (dockBadge) dockBadge.textContent = s.badge;
       if (dockTitle) dockTitle.textContent = s.title;
       if (dockDesc) dockDesc.textContent = `${s.queEs} ${s.paraQue}`;
+      if (dockPrice) dockPrice.textContent = s.priceTag;
     }
-
-    if (dockWa && centerCard.dataset.wa) {
-      dockWa.href = centerCard.dataset.wa;
-    }
+    if (dockWa && centerCard.dataset.wa) dockWa.href = centerCard.dataset.wa;
 
     if (cflowDots) {
       cflowDots.querySelectorAll('.cflow-dot').forEach((dot, idx) => {
@@ -508,6 +915,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   document.addEventListener('keydown', (e) => {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     if (e.key === 'ArrowRight') {
       closeAllFlips();
       activePos = (activePos + 1) % visibleCards.length;
