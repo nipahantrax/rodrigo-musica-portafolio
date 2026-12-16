@@ -436,182 +436,182 @@ document.addEventListener('DOMContentLoaded', () => {
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 01 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
-      priceTag: 'Bs 800 – 1.500',
+      priceTag: 'Bs 800 – 3.500',
       img: 'assets/services/s01.webp',
       title: 'Creación de Beats e Instrumentales',
       summary: 'Custom beats originales por género y referencia sonora, en full buyout o splits.',
       queEs: 'Producción de instrumentales originales a medida (custom beats) creados según tu género urbano o comercial y referencia sonora.',
       porQue: 'Evitas usar pistas genéricas con conflictos de copyright en YouTube/Spotify y obtienes exclusividad real sobre tu sonido.',
       paraQue: 'Lanzar sencillos con identidad propia bajo modalidad de cesión total (full buyout) o coautoría editorial (splits).',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 01. Creación de Beat Original a Medida (Bs 800 – 1.500).'
+      waMsg: 'Hola Rodrigo, quiero cotizar: 01. Creación de Beats e Instrumentales (Inversión: Bs 800 – 3.500).'
     },
     {
       num: '02',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 02 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
-      priceTag: 'Bs 700 – 1.500',
+      priceTag: 'Bs 700 – 1.400',
       img: 'assets/services/s02.webp',
       title: 'Composición Musical y Arreglos',
       summary: 'Melodías, estructuras armónicas, hooks comerciales y arreglos de exportación.',
       queEs: 'Diseño de melodías principales, progresiones armónicas, ganchos comerciales (hooks) y arreglos vocales o instrumentales.',
       porQue: 'Una canción memorable necesita estructura profesional, dinámica y un hook que retenga al oyente desde los primeros segundos.',
       paraQue: 'Elevar tus demos al estándar de exportación para radio, playlists editoriales y sincronización.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 02. Composición Musical y Arreglos (Bs 700 – 1.500).'
+      waMsg: 'Hola Rodrigo, quiero cotizar: 02. Composición Musical y Arreglos (Inversión: Bs 700 – 1.400).'
     },
     {
       num: '03',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 03 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
-      priceTag: 'Bs 700 – 1.500',
+      priceTag: 'Bs 600 – 1.200',
       img: 'assets/services/s03.webp',
       title: 'Venta y Cesión de Letras (Songwriting)',
       summary: 'Letras inéditas por encargo entregadas con su Split Sheet lista para registro.',
       queEs: 'Venta de letras inéditas y composición por encargo adaptada al timbre, métrica y estilo del intérprete.',
       porQue: 'Garantiza letras originales sin riesgo de plagio y porcentajes autorales claros desde el primer día.',
       paraQue: 'Grabar temas listos para estreno junto con su Hoja de Reparto (Split Sheet) lista para registro ante SENAPI.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 03. Venta de Letras Inéditas con Split Sheet (Bs 700 – 1.500).'
+      waMsg: 'Hola Rodrigo, quiero cotizar: 03. Venta y Cesión de Letras (Inversión: Bs 600 – 1.200).'
     },
     {
       num: '04',
       div: 'div-1',
       divShort: 'DIVISIÓN I',
       badge: 'SERVICIO 04 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
-      priceTag: 'Bs 3.000',
+      priceTag: 'Bs 3.000 (Todo incluido)',
       img: 'assets/services/s04.webp',
       title: 'Producción Fonográfica "Llave en Mano"',
       summary: 'Beat, grabación vocal, afinación, edición, mezcla y máster en WAV 24-bit y MP3 320 kbps.',
       queEs: 'Producción integral: creación o provisión de beat, grabación vocal profesional, afinación, edición, mezcla y masterización.',
       porQue: 'Sin mezcla y máster de nivel internacional tu canción suena con menor volumen y claridad frente al catálogo global.',
       paraQue: 'Recibir paquete técnico completo en WAV 24 bits y MP3 320 kbps (además de stems e instrumental en producciones integrales).',
-      waMsg: 'Hola Rodrigo, quiero solicitar: 04. Producción Musical Integral Llave en Mano (Bs 3.000 Todo Incluido).'
+      waMsg: 'Hola Rodrigo, quiero solicitar: 04. Producción Fonográfica "Llave en Mano" (Inversión: Bs 3.000 Todo incluido).'
     },
     {
       num: '05',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 05 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Bs 800 / Bs 1.200',
+      priceTag: 'Bs 800 Artistas / Bs 1.200 Sellos',
       img: 'assets/services/s05.webp',
       title: 'Registro de Obras y Fonogramas ante SENAPI',
-      summary: 'Inscripción de 1 a 15 canciones en un solo trámite (Artistas Bs 800 / Sellos Bs 1.200).',
+      summary: 'Inscripción de 1 a 15 canciones en un solo trámite (Bs 800 Artistas / Bs 1.200 Sellos).',
       queEs: 'Protección formal de la obra musical (letra y composición) y del fonograma (máster) ante SENAPI en tarifa única todo incluido.',
       porQue: 'Sin registro oficial eres vulnerable a copias, disputas de autoría o reclamos indebidos en plataformas digitales.',
       paraQue: 'Proteger hasta 15 canciones en un solo trámite y acreditar titularidad legal antes de distribuir o negociar.',
-      waMsg: 'Hola Rodrigo, quiero iniciar: 05. Registro de Obra Musical / Fonograma ante SENAPI (1 a 15 canciones).'
+      waMsg: 'Hola Rodrigo, quiero solicitar: 05. Registro de Obras y Fonogramas ante SENAPI (Inversión: Bs 800 Artistas / Bs 1.200 Sellos).'
     },
     {
       num: '06',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 06 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Bs 2.800 / Bs 4.500',
+      priceTag: 'Bs 2.800 (1 signo) / Bs 5.200 (Nombre + Logo)',
       img: 'assets/services/s06.webp',
-      title: 'Registro de Marca Artística o Logotipo',
-      summary: 'Viabilidad y registro de marca denominativa o figurativa hasta título (todo incluido).',
-      queEs: 'Búsqueda previa (Bs 250 bonificada al registrar) y registro oficial de nombre artístico, agrupación, sello o logotipo ante SENAPI.',
+      title: 'Registro de Marca Artística',
+      summary: 'Viabilidad y registro de nombre artístico o logotipo hasta título (todo incluido).',
+      queEs: 'Búsqueda previa y registro oficial de nombre artístico, agrupación, sello o logotipo ante SENAPI en tarifa todo incluido.',
       porQue: 'Evita que terceros registren tu nombre o isotipo y te impidan usar comercialmente tu propia identidad.',
-      paraQue: 'Obtener el título oficial en tarifa todo incluido (Artistas Bs 2.800 c/u / Empresas y Sellos Bs 4.500 c/u).',
-      waMsg: 'Hola Rodrigo, quiero iniciar: 06. Registro de Marca Artística o Logotipo ante SENAPI (Todo Incluido).'
+      paraQue: 'Obtener el título oficial ante SENAPI: Bs 2.800 (1 signo) o Bs 5.200 (Nombre + Logo).',
+      waMsg: 'Hola Rodrigo, quiero solicitar: 06. Registro de Marca Artística (Inversión: Bs 2.800 (1 signo) / Bs 5.200 (Nombre + Logo)).'
     },
     {
       num: '07',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 07 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Revisión Bs 100 / Redacción Bs 200',
+      priceTag: 'Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos',
       img: 'assets/services/s07.webp',
       title: 'Contratos de la Industria Musical',
-      summary: 'Revisión preventiva (Bs 100) y redacción a medida (Bs 200) para featuring, beats, 360º y sync.',
-      queEs: 'Auditoría legal antes de firmar (Bs 100) y redacción jurídica a medida (Bs 200) de contratos fonográficos, featuring, cesión y sync.',
+      summary: 'Acuerdos integrales 360º, featuring, productores, cesiones y sync (y revisiones desde Bs 100 arriba).',
+      queEs: 'Redacción y negociación integral de contratos fonográficos, acuerdos 360º, featuring, cesión de derechos y sincronización.',
       porQue: 'Un acuerdo informal o mal revisado puede hacerte perder derechos sobre tu máster o bloquear lanzamientos y regalías.',
-      paraQue: 'Firmar con total claridad sobre porcentajes, créditos y plazos con productores, estudios, artistas y distribuidoras.',
-      waMsg: 'Hola Rodrigo, necesito: 07. Revisión (Bs 100) o Redacción (Bs 200) de Contrato Musical.'
+      paraQue: 'Firmar con respaldo jurídico sólido (Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos en paquetes contractuales complejos).',
+      waMsg: 'Hola Rodrigo, quiero cotizar: 07. Contratos de la Industria Musical (Inversión: Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos).'
     },
     {
       num: '08',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       badge: 'SERVICIO 08 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Gestión Integral',
+      priceTag: 'Bs 750 – 1.200',
       img: 'assets/services/s08.webp',
       title: 'Estructura de Regalías y Gestión Colectiva',
       summary: 'Split Sheets, códigos ISRC e ISWC y recaudación ante SOBODAYCOM, ABAIEM y ASINPRO.',
       queEs: 'Elaboración de Split Sheets, asignación técnica de códigos ISRC/ISWC y guía de afiliación ante sociedades de gestión colectiva.',
       porQue: 'Sin códigos ni afiliación en SOBODAYCOM, ABAIEM y ASINPRO, tus regalías por radio, TV y eventos no se recaudan.',
       paraQue: 'Asegurar trazabilidad internacional de reproducciones y cobro ordenado de derechos autorales y conexos.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 08. Estructura de Regalías, ISRC/ISWC y SOBODAYCOM/ABAIEM/ASINPRO.'
+      waMsg: 'Hola Rodrigo, quiero cotizar: 08. Estructura de Regalías y Gestión Colectiva (Inversión: Bs 750 – 1.200).'
     },
     {
       num: '09',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 09 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
-      priceTag: 'Bs 250 / Bs 400 (1h)',
+      priceTag: 'Bs 450 Sesión / Bs 1.200 mes',
       img: 'assets/services/s09.webp',
-      title: 'Asesoría Legal Musical y Dirección A&R',
-      summary: 'Diagnóstico contractual, curaduría de repertorio y hoja de ruta (Artistas Bs 250 / Empresas Bs 400).',
-      queEs: 'Sesión ejecutiva de 1 hora combinando diagnóstico legal, estructura de regalías y dirección artística/estratégica A&R.',
-      porQue: 'Tomar decisiones sin hoja de ruta ni diagnóstico contractual diluye la inversión y retrasa el despegue del proyecto.',
-      paraQue: 'Ordenar tu estrategia de lanzamiento, catálogo y contratos en una sesión 1 a 1 directa con Rodrigo Andrade.',
-      waMsg: 'Hola Rodrigo, quiero agendar: 09. Sesión de Asesoría Legal Musical y Dirección A&R (1h).'
+      title: 'Dirección Artística y Estrategia A&R',
+      summary: 'Desarrollo de talento, identidad sonora, curaduría de repertorio y hoja de ruta.',
+      queEs: 'Dirección ejecutiva A&R en sesión estratégica o acompañamiento mensual para identidad sonora, curaduría y hoja de ruta.',
+      porQue: 'Tomar decisiones sin hoja de ruta ni curaduría A&R diluye la inversión y retrasa el despegue del proyecto.',
+      paraQue: 'Ordenar tu estrategia de lanzamiento, repertorio y posicionamiento comercial (Bs 450 Sesión / Bs 1.200 mes).',
+      waMsg: 'Hola Rodrigo, quiero agendar: 09. Dirección Artística y Estrategia A&R (Inversión: Bs 450 Sesión / Bs 1.200 mes).'
     },
     {
       num: '10',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 10 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
-      priceTag: 'Incluido en 360º / A medida',
+      priceTag: 'Bs 350 Single / Bs 850 EP (o Alianza %)',
       img: 'assets/services/s10.webp',
-      title: 'Distribución Digital Global y Monetización',
+      title: 'Distribución Digital Global',
       summary: 'Metadatos y monetización en Spotify, Apple Music, YouTube Content ID y TikTok.',
       queEs: 'Carga técnica de lanzamientos, administración exacta de metadatos y activación de monetización en DSPs globales.',
       porQue: 'Errores en créditos, ISRC o Content ID impiden cobrar ingresos generados en YouTube, TikTok y plataformas.',
-      paraQue: 'Distribuir y monetizar tu catálogo en Spotify, Apple Music, YouTube Content ID y mercados internacionales.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 10. Distribución Digital Global y YouTube Content ID.'
+      paraQue: 'Distribuir y monetizar tu Single (Bs 350), EP (Bs 850) o catálogo bajo Alianza % en plataformas internacionales.',
+      waMsg: 'Hola Rodrigo, quiero cotizar: 10. Distribución Digital Global (Inversión: Bs 350 Single / Bs 850 EP o Alianza %).'
     },
     {
       num: '11',
       div: 'div-3',
       divShort: 'DIVISIÓN III',
       badge: 'SERVICIO 11 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
-      priceTag: 'Acuerdo 360º / Gestión',
+      priceTag: '20% Comisión / Override sobre cierre',
       img: 'assets/services/s11.webp',
       title: 'Booking y Negociación con Sellos',
       summary: 'Shows en vivo, conexión con DJs/productores y representación ante distribuidoras o sellos.',
       queEs: 'Gestión comercial de presentaciones en vivo, conexión con DJs y productores para featurings y negociación discográfica.',
       porQue: 'Un artista independiente necesita representación firme para defender caché, rider técnico y términos de contrato.',
-      paraQue: 'Cerrar fechas de shows, ampliar colaboraciones y negociar acuerdos favorables ante distribuidoras o sellos.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 11. Booking, Shows y Negociación con Sellos.'
+      paraQue: 'Cerrar fechas de shows, featurings estratégicos y acuerdos con sellos bajo 20% Comisión / Override sobre cierre.',
+      waMsg: 'Hola Rodrigo, quiero consultar sobre: 11. Booking y Negociación con Sellos (20% Comisión / Override sobre cierre).'
     },
     {
       num: '12',
       div: 'div-4',
       divShort: 'DIVISIÓN IV',
       badge: 'SERVICIO 12 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
-      priceTag: 'Desde Paquete 360º',
+      priceTag: 'Bs 1.400 – 2.200',
       img: 'assets/services/s12.webp',
       title: 'Construcción de Marca Personal Artística',
       summary: 'Identidad visual, estética de lanzamientos, narrativa artística y press kit comercial.',
       queEs: 'Definición de identidad visual, estética de portada/lanzamientos, narrativa artística y press kit comercial para promotores.',
       porQue: 'Medios, marcas y organizadores de festivales evalúan el profesionalismo de tu proyecto por su solidez estética.',
       paraQue: 'Presentar una marca artística coherente y atractiva ante prensa, patrocinadores y escenarios internacionales.',
-      waMsg: 'Hola Rodrigo, quiero consultar sobre: 12. Construcción de Marca Personal Artística y Press Kit.'
+      waMsg: 'Hola Rodrigo, quiero cotizar: 12. Construcción de Marca Personal Artística (Inversión: Bs 1.400 – 2.200).'
     },
     {
       num: '13',
       div: 'div-4',
       divShort: 'DIVISIÓN IV',
       badge: 'SERVICIO 13 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
-      priceTag: 'Según módulos',
+      priceTag: 'Bs 1.800 – 3.200',
       img: 'assets/services/s13.webp',
-      title: 'Portafolio Web Artístico (EPK Digital)',
+      title: 'Portafolios Web Artísticos (EPK Digital)',
       summary: 'Web oficial con biografía, Spotify/YouTube, agenda de shows y botón directo de booking.',
       queEs: 'Diseño y desarrollo de tu perfil web oficial (EPK) con biografía, reproductor de lanzamientos, redes y agenda de eventos.',
       porQue: 'Enviar archivos sueltos por chat resta autoridad frente a una vitrina oficial centralizada lista para contratación.',
-      paraQue: 'Convertir visitas de promotores y fans en contrataciones directas (incluido también en el Paquete Artista 360º Completo).',
-      waMsg: 'Hola Rodrigo, quiero cotizar: 13. Portafolio Web Artístico (EPK Digital) según módulos.'
+      paraQue: 'Convertir visitas de promotores y fans en contrataciones directas con vitrina digital profesional.',
+      waMsg: 'Hola Rodrigo, quiero cotizar: 13. Portafolios Web Artísticos EPK Digital (Inversión: Bs 1.800 – 3.200).'
     },
     {
       num: '14',
@@ -719,7 +719,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
           <div class="dossier-foot">
             <div class="dossier-price">
-              <span>TARIFA TODO INCLUIDO</span>
+              <span>INVERSIÓN / PRECIO</span>
               <strong>${s.priceTag}</strong>
             </div>
             <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="oval-pill oval-pill--luminous glow-btn dossier-wa">

@@ -637,11 +637,13 @@ code {
     background-color 160ms var(--ease-out);
 }
 
-.cat-tab.is-active {
-  background: var(--champagne);
-  border-color: var(--champagne);
-  color: #130b0d;
-  font-weight: 600;
+.cat-tab.is-active,
+.cat-tab[aria-selected="true"],
+.cat-tab.is-active:hover {
+  background: var(--champagne-bright);
+  border-color: var(--champagne-bright);
+  color: #09090B !important;
+  font-weight: 700 !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -1036,8 +1038,9 @@ code {
 }
 
 .profile-switch__btn.is-active {
-  background: linear-gradient(135deg, #dfc4af 0%, #e9c97b 100%);
-  color: #150c08;
+  background: linear-gradient(135deg, #f4e8de 0%, #e9c97b 100%);
+  color: #09090B;
+  font-weight: 700;
 }
 
 .profile-switch--compact {
@@ -1682,21 +1685,25 @@ code {
 
 .dossier-price {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
   font-size: 0.7rem;
 }
 
 .dossier-price span {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: 0.56rem;
   letter-spacing: 0.1em;
   color: var(--text-soft);
 }
 
 .dossier-price strong {
-  color: var(--champagne-bright);
-  font-weight: 600;
+  color: #e9c97b;
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
 }
 
 .dossier-wa {
