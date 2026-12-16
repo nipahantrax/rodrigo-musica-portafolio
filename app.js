@@ -185,6 +185,34 @@ document.addEventListener('DOMContentLoaded', () => {
   const quoteDockTotal = document.getElementById('quoteDockTotal');
   const quoteDockWa = document.getElementById('quoteDockWa');
   const cflowDockCheck = document.getElementById('cflowDockCheck');
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  const heroHeader = document.getElementById('inicio');
+
+  if (scrollTopBtn) {
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+    if ('IntersectionObserver' in window && heroHeader) {
+      const topObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            scrollTopBtn.classList.toggle('is-visible', !entry.isIntersecting);
+          });
+        },
+        { threshold: 0.05 }
+      );
+      topObs.observe(heroHeader);
+    }
+  }
+
+  let hasInitializedQuote = false;
+  let prevTotalLabel = '';
+  function triggerBump(el) {
+    if (!el || prefersReduced) return;
+    el.classList.remove('is-bumping');
+    void el.offsetWidth;
+    el.classList.add('is-bumping');
+  }
 
   let isSummaryInView = false;
   const quoteSummaryPanel = document.querySelector('.quote-summary-panel');
@@ -193,7 +221,9 @@ document.addEventListener('DOMContentLoaded', () => {
       (entries) => {
         isSummaryInView = entries.some((entry) => entry.isIntersecting);
         if (quoteDock) {
-          quoteDock.classList.toggle('is-visible', selectedIds.size > 0 && !isSummaryInView);
+          const showDock = selectedIds.size > 0 && !isSummaryInView;
+          quoteDock.classList.toggle('is-visible', showDock);
+          document.body.classList.toggle('has-quote-dock', showDock);
         }
       },
       { threshold: 0.25 }
@@ -315,7 +345,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     if (quoteTotalDisplay) {
       quoteTotalDisplay.textContent = totalStr;
+      if (hasInitializedQuote && totalStr !== prevTotalLabel) {
+        triggerBump(quoteTotalDisplay);
+      }
     }
+    if (quoteDockTotal && hasInitializedQuote && totalStr !== prevTotalLabel) {
+      triggerBump(quoteDockTotal);
+    }
+    prevTotalLabel = totalStr;
+    hasInitializedQuote = true;
 
     if (quoteSelectedList) {
       if (selectedItems.length === 0) {
@@ -376,7 +414,11 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteDockCount.textContent = `${selectedItems.length} ITEM${selectedItems.length === 1 ? '' : 'S'} • ${profileLabel.toUpperCase()}`;
     }
     if (quoteDockTotal) quoteDockTotal.textContent = totalStr;
-    if (quoteDock) quoteDock.classList.toggle('is-visible', selectedItems.length > 0 && !isSummaryInView);
+    if (quoteDock) {
+      const showDock = selectedItems.length > 0 && !isSummaryInView;
+      quoteDock.classList.toggle('is-visible', showDock);
+      document.body.classList.toggle('has-quote-dock', showDock);
+    }
   }
 
   function setProfile(nextProfile) {
@@ -790,8 +832,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activePos >= total) activePos = 0;
     if (activePos < 0) activePos = total - 1;
 
-    const isMobile = window.innerWidth <= 640;
-    const stepX = isMobile ? 136 : 220;
+    const w = window.innerWidth;
+    const stepX = w <= 400 ? 114 : w <= 640 ? 134 : w <= 900 ? 172 : w <= 1080 ? 196 : 220;
 
     allCards.forEach((card) => {
       if (!visibleCards.includes(card)) {
@@ -949,13 +991,17 @@ document.addEventListener('DOMContentLoaded', () => {
       if (e.target.closest('button, a')) return;
       startX = e.clientX;
       pointerDown = true;
+      cflowStage.classList.add('is-dragging');
     });
 
-    window.addEventListener('pointerup', (e) => {
+    const endDrag = (e) => {
       if (!pointerDown) return;
       pointerDown = false;
+      cflowStage.classList.remove('is-dragging');
+      if (typeof e.clientX !== 'number') return;
       const delta = e.clientX - startX;
-      if (Math.abs(delta) > 48) {
+      const threshold = window.innerWidth <= 900 ? 34 : 48;
+      if (Math.abs(delta) > threshold) {
         closeAllFlips();
         activePos =
           delta < 0
@@ -963,7 +1009,10 @@ document.addEventListener('DOMContentLoaded', () => {
             : (activePos - 1 + visibleCards.length) % visibleCards.length;
         renderCoverflow();
       }
-    });
+    };
+
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
   }
 
   document.addEventListener('keydown', (e) => {
