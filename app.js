@@ -120,8 +120,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { id: 'srv-03', cat: 'music', title: 'Venta y Cesión de Letras (Songwriting)', min: 600, max: 1200, label: 'Bs 600 – 1.200', allowQty: true },
     { id: 'srv-04', cat: 'music', title: 'Producción Fonográfica "Llave en Mano"', min: 3000, max: 3000, label: 'Bs 3.000 (Todo incluido)', allowQty: true },
     { id: 'srv-08', cat: 'music', title: 'Estructura de Regalías y Gestión Colectiva', min: 750, max: 1200, label: 'Bs 750 – 1.200', allowQty: false },
-    { id: 'srv-09', cat: 'music', title: 'Dirección Artística y Estrategia A&R', min: 450, max: 1200, label: 'Bs 450 Sesión / Bs 1.200 mes', allowQty: true },
-    { id: 'srv-10', cat: 'music', title: 'Distribución Digital Global', min: 350, max: 850, label: 'Bs 350 Single / Bs 850 EP', allowQty: true },
+    { id: 'srv-09', cat: 'music', title: 'Dirección Artística y Estrategia A&R', min: 450, max: 1200, label: 'Bs 450 Sesión / Bs 1.200 mes', allowQty: false },
+    { id: 'srv-10', cat: 'music', title: 'Distribución Digital Global', min: 350, max: 850, label: 'Bs 350 Single / Bs 850 EP', allowQty: false },
     { id: 'srv-11', cat: 'music', title: 'Booking y Negociación con Sellos', min: 0, max: 0, label: '20% Comisión / Override sobre cierre', isConsult: true, allowQty: false },
     { id: 'srv-12', cat: 'music', title: 'Construcción de Marca Personal Artística', min: 1400, max: 2200, label: 'Bs 1.400 – 2.200', allowQty: false },
     { id: 'srv-13', cat: 'music', title: 'Portafolios Web Artísticos (EPK Digital)', min: 1800, max: 3200, label: 'Bs 1.800 – 3.200', allowQty: false }
