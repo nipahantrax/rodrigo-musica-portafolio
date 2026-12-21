@@ -59,8 +59,8 @@
           <a href="#pilares">PILARES</a>
           <a href="#paquetes">PAQUETES</a>
           <a href="#servicios">SERVICIOS (13)</a>
-          <a href="#serv-legales">CONTRATOS</a>
-          <a href="#tarifario-senapi">SENAPI</a>
+          <a href="#tarifario-senapi">SENAPI (37)</a>
+          <a href="#asesoria-privada">CONTRATOS</a>
           <a href="#cotizador">COTIZADOR</a>
           <a
             href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20vengo%20de%20tu%20portafolio%20oficial%20y%20quiero%20iniciar%20una%20consulta."
@@ -294,7 +294,7 @@
               <div class="pkg-actions">
                 <label class="quote-toggle">
                   <input type="checkbox" class="quote-check" data-quote-id="pkg-lanzamiento" />
-                  <span>Sumar al cotizador</span>
+                  <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
                 </label>
                 <a
                   href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20solicitar%20el%20PAQUETE%20LANZAMIENTO%20SINGLE%20(Bs%203.600%20Todo%20Incluido)%20y%20agendar%20sesi%C3%B3n."
@@ -333,7 +333,7 @@
               <div class="pkg-actions">
                 <label class="quote-toggle">
                   <input type="checkbox" class="quote-check" data-quote-id="pkg-identidad" />
-                  <span>Sumar al cotizador</span>
+                  <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
                 </label>
                 <a
                   href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20solicitar%20el%20PAQUETE%20IDENTIDAD%20ART%C3%8DSTICA%20(Bs%205.800%20Todo%20Incluido)%20y%20agendar%20sesi%C3%B3n."
@@ -372,7 +372,7 @@
               <div class="pkg-actions">
                 <label class="quote-toggle">
                   <input type="checkbox" class="quote-check" data-quote-id="pkg-artista360" />
-                  <span>Sumar al cotizador</span>
+                  <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
                 </label>
                 <a
                   href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20solicitar%20el%20PAQUETE%20ARTISTA%20360%C2%BA%20COMPLETO%20(Bs%206.900%20Todo%20Incluido)%20y%20agendar%20sesi%C3%B3n."
@@ -411,7 +411,7 @@
               <div class="pkg-actions">
                 <label class="quote-toggle">
                   <input type="checkbox" class="quote-check" data-quote-id="pkg-sello" />
-                  <span>Sumar al cotizador</span>
+                  <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
                 </label>
                 <a
                   href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20solicitar%20el%20PAQUETE%20EMPRESA%20%2F%20SELLO%20B%C3%81SICO%20(Bs%207.900%20Todo%20Incluido)%20y%20agendar%20sesi%C3%B3n."
@@ -479,7 +479,7 @@
             <span class="dock-price-chip" id="cflowDockPrice">Bs 800 – 3.500</span>
             <label class="quote-toggle" id="cflowDockQuoteWrap">
               <input type="checkbox" class="quote-check" id="cflowDockCheck" data-quote-id="srv-01" />
-              <span>Cotizar</span>
+              <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
             </label>
             <button type="button" class="oval-pill glow-btn" id="cflowFlipBtn">
               <span>VER FICHA (QUÉ ES &bull; POR QUÉ)</span>
@@ -500,178 +500,128 @@
       </section>
 
       <!-- ====================================================================
-           2C. CONTRATOS MUSICALES, RESCISIÓN 360º Y LITIGIOS (SECCIÓN PROPIA)
+           2C. PROPIEDAD INTELECTUAL & TRÁMITES SENAPI (37 SERVICIOS TODO INCLUIDO)
            ==================================================================== -->
-      <section class="legal-section reveal-block" id="serv-legales">
-        <div class="section-band-head">
-          <div>
+      <section class="senapi-hub reveal-block" id="tarifario-senapi">
+        <div class="senapi-hub__head">
+          <div class="senapi-hub__title-wrap">
             <div class="frame-title">
-              <span>CONTRATOS MUSICALES, RESCISIÓN 360º Y LITIGIOS DE LA INDUSTRIA</span>
+              <span>PROPIEDAD INTELECTUAL &amp; TRÁMITES SENAPI (37 SERVICIOS TODO INCLUIDO)</span>
               <i class="star" aria-hidden="true">&#10022;</i>
             </div>
             <p class="section-subcopy">
-              Tarifas fijas para prevención contractual (<code>Bs 100</code> y <code>Bs 200</code>) y patrocinio especializado <strong>a consulta según cada caso</strong> para nulidad de contratos 360º o procesos legales musicales.
+              Catálogo integral unificado para Derecho de Autor, Marcas, Propiedad Industrial, Patentes, Indicaciones Geográficas e Infracciones ante SENAPI en Bolivia.
             </p>
           </div>
-          <a href="#cotizador" class="frame-link">
-            <span>SUMAR AL COTIZADOR EN VIVO</span>
-            <span aria-hidden="true">&longrightarrow;</span>
-          </a>
+
+          <div class="senapi-regime-switch-wrap">
+            <span class="regime-caption">RÉGIMEN DE TARIFA APLICABLE</span>
+            <div class="regime-switch" role="tablist" aria-label="Switch principal de tarifa Nacional o Extranjero">
+              <button type="button" class="regime-switch__btn is-active" data-regime="national" role="tab" aria-selected="true">
+                <span aria-hidden="true">&#127463;&#127476;</span> Tarifa Nacional (Bolivia)
+              </button>
+              <button type="button" class="regime-switch__btn" data-regime="foreign" role="tab" aria-selected="false">
+                <span aria-hidden="true">&#127758;</span> Tarifa Extranjero
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="prod-grid">
-          <article class="prod-card" data-quote-id="legal-revision">
-            <div class="prod-card__top">
-              <img src="assets/services/s07.webp" alt="Revisión y Auditoría de Contrato Musical" width="380" height="214" loading="lazy" decoding="async" />
-              <div class="prod-card__price-pill">Bs 100</div>
-            </div>
-            <div class="prod-card__body">
-              <code>PREVENTIVO // TARIFA FIJA CERRADA</code>
-              <h3>Revisión y Auditoría de Contrato Musical</h3>
-              <p>Lectura crítica y detección de cláusulas abusivas, cesiones ocultas, vigencia y reparto de regalías antes de firmar acuerdos de <em>featuring</em>, sello, productor o distribución.</p>
-              <div class="prod-card__actions">
-                <label class="quote-toggle">
-                  <input type="checkbox" class="quote-check" data-quote-id="legal-revision" />
-                  <span>Cotizar</span>
-                </label>
-                <a
-                  href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20necesito%20Revisi%C3%B3n%20y%20Auditor%C3%ADa%20de%20Contrato%20Musical%20(Bs%20100)."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mini-wa-btn glow-btn"
-                >WHATSAPP &#10022;</a>
-              </div>
-            </div>
-          </article>
+        <!-- Banner LLave en Mano con Escudo Dorado -->
+        <div class="turnkey-banner" role="note">
+          <span class="turnkey-banner__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path d="M12 2.5l7.5 3v5.8c0 5.1-3.2 9.1-7.5 10.7-4.3-1.6-7.5-5.6-7.5-10.7V5.5l7.5-3z" />
+              <path d="M9 12.2l2.1 2.1L15.4 10" />
+            </svg>
+          </span>
+          <p>
+            <strong>Tarifas Finales Todo Incluido (Llave en Mano):</strong> Todos los precios ya incluyen tasas oficiales de SENAPI, publicación en la Gaceta Oficial de Bolivia (cuando corresponde), armado documental y gestión legal integral hasta la conclusión del trámite. Sin cobros ocultos ni pagos extra.
+          </p>
+        </div>
 
-          <article class="prod-card" data-quote-id="legal-redaccion">
-            <div class="prod-card__top">
-              <img src="assets/services/s08.webp" alt="Redacción de Contrato Musical a Medida" width="380" height="214" loading="lazy" decoding="async" />
-              <div class="prod-card__price-pill">Bs 200</div>
-            </div>
-            <div class="prod-card__body">
-              <code>CONTRATACIÓN // TARIFA FIJA CERRADA</code>
-              <h3>Redacción de Contrato Musical a Medida</h3>
-              <p>Elaboración jurídica lista para firma: contratos de producción fonográfica, <em>featuring</em>, <em>Split Sheets</em>, cesión de <em>beats</em> o másters, licencias y acuerdos con estudios o DJs.</p>
-              <div class="prod-card__actions">
-                <label class="quote-toggle">
-                  <input type="checkbox" class="quote-check" data-quote-id="legal-redaccion" />
-                  <span>Cotizar</span>
-                </label>
-                <a
-                  href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20necesito%20Redacci%C3%B3n%20de%20Contrato%20Musical%20a%20Medida%20(Bs%20200)."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mini-wa-btn glow-btn"
-                >WHATSAPP &#10022;</a>
-              </div>
-            </div>
-          </article>
+        <!-- Bloque Destacado: Los 6 Trámites Más Solicitados -->
+        <div class="senapi-featured-block">
+          <div class="senapi-subhead">
+            <h3>LOS 6 TRÁMITES MÁS SOLICITADOS</h3>
+            <code id="senapiRegimeTag">RÉGIMEN ACTIVO: NACIONAL (BOLIVIA)</code>
+          </div>
+          <div class="senapi-featured-grid" id="senapiFeaturedGrid">
+            <!-- Renderizado dinámicamente desde SENAPI_DATA (Single Source of Truth) -->
+          </div>
+        </div>
 
-          <article class="prod-card" data-quote-id="legal-anulacion">
-            <div class="prod-card__top">
-              <img src="assets/services/s14.webp" alt="Rescisión, Nulidad y Renegociación de Contratos 360" width="380" height="214" loading="lazy" decoding="async" />
-              <div class="prod-card__price-pill">A consulta</div>
+        <!-- Catálogo Completo Desplegable: 37 Trámites por Categoría + Buscador -->
+        <div class="senapi-catalog-block" id="catalogo-senapi-37">
+          <div class="senapi-catalog-bar">
+            <div>
+              <h3>VER LOS 37 TRÁMITES SENAPI POR CATEGORÍA</h3>
+              <p>Explora las 6 categorías o filtra al instante sin distinción de tildes.</p>
             </div>
-            <div class="prod-card__body">
-              <code>DESVINCULACIÓN // SEGÚN EL CASO</code>
-              <h3>Rescisión, Nulidad y Renegociación de Contratos 360º</h3>
-              <p>Estrategia legal personalizada para anular o resolver acuerdos 360º, management o discográficos abusivos, liberar másters retenidos o renegociar términos por incumplimiento.</p>
-              <div class="prod-card__actions">
-                <label class="quote-toggle">
-                  <input type="checkbox" class="quote-check" data-quote-id="legal-anulacion" />
-                  <span>Cotizar</span>
-                </label>
-                <a
-                  href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20agendar%20una%20evaluaci%C3%B3n%20a%20consulta%20para%20Rescisi%C3%B3n%20%2F%20Nulidad%20de%20Contrato%20360%C2%BA%20o%20desvinculaci%C3%B3n%20contractual."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mini-wa-btn glow-btn"
-                >CONSULTAR &#10022;</a>
-              </div>
-            </div>
-          </article>
 
-          <article class="prod-card" data-quote-id="legal-procesos">
-            <div class="prod-card__top">
-              <img src="assets/services/s16.webp" alt="Patrocinio en Procesos y Litigios en la Industria Musical" width="380" height="214" loading="lazy" decoding="async" />
-              <div class="prod-card__price-pill">A consulta</div>
+            <div class="senapi-search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" />
+              </svg>
+              <input
+                type="search"
+                id="senapiSearchInput"
+                placeholder="Buscar trámite: marca, música, software, patente, oposición..."
+                aria-label="Buscar trámite SENAPI"
+              />
+              <button type="button" class="senapi-search-clear" id="senapiSearchClear" aria-label="Limpiar búsqueda" hidden>&times;</button>
             </div>
-            <div class="prod-card__body">
-              <code>PATROCINIO LEGAL // LITIGIOS MUSICALES</code>
-              <h3>Procesos Legales y Defensa en la Industria Musical</h3>
-              <p>Representación jurídica integral cuando el artista, productor o sello entra en proceso: plagio, usurpación de obra o marca, cobro de regalías impagas o incumplimiento de shows.</p>
-              <div class="prod-card__actions">
-                <label class="quote-toggle">
-                  <input type="checkbox" class="quote-check" data-quote-id="legal-procesos" />
-                  <span>Cotizar</span>
-                </label>
-                <a
-                  href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20quiero%20solicitar%20una%20consulta%20por%20un%20Proceso%20Legal%20o%20Litigio%20en%20la%20Industria%20Musical."
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="mini-wa-btn glow-btn"
-                >CONSULTAR &#10022;</a>
-              </div>
+          </div>
+
+          <div class="senapi-cat-pills" id="senapiCatPills" role="tablist" aria-label="Acceso rápido por categoría SENAPI">
+            <!-- Pestañas rápidas por categoría -->
+          </div>
+
+          <div class="senapi-accordions" id="senapiAccordions">
+            <!-- 6 acordeones desplegables renderizados desde SENAPI_DATA -->
+          </div>
+        </div>
+
+        <!-- Sub-bloque al pie: Asesoría y Contratos Privados (No registrales) -->
+        <div class="private-legal-block" id="asesoria-privada">
+          <div class="private-legal-head">
+            <div>
+              <span class="private-kicker">SUB-BLOQUE COMPLEMENTARIO // NO REGISTRAL</span>
+              <h3>Asesoría y Contratos Privados (No registrales)</h3>
+              <p>
+                Diferenciados de la inscripción registral ante SENAPI (<code>Bs 650 / Bs 1.200</code>): redacción jurídica privada, revisión contractual y estrategia A&amp;R.
+              </p>
             </div>
-          </article>
+
+            <div class="profile-switch" role="tablist" aria-label="Perfil para Asesoría y Contratos Privados">
+              <button type="button" class="profile-switch__btn is-active" data-priv-profile="artist" role="tab" aria-selected="true">
+                Artistas &amp; Creadores
+              </button>
+              <button type="button" class="profile-switch__btn" data-priv-profile="company" role="tab" aria-selected="false">
+                Empresas / Sellos
+              </button>
+            </div>
+          </div>
+
+          <div class="private-legal-grid" id="privateLegalGrid">
+            <!-- Renderizado dinámicamente desde SENAPI_DATA.privateLegal -->
+          </div>
         </div>
       </section>
 
       <!-- ====================================================================
-           2D. PROPIEDAD INTELECTUAL Y MARCAS EN SENAPI (TARIFARIO CON SWITCH)
-           ==================================================================== -->
-      <section class="ip-tariff-section reveal-block" id="tarifario-senapi">
-        <div class="section-band-head section-band-head--switch">
-          <div>
-            <div class="frame-title">
-              <span>PROPIEDAD INTELECTUAL Y MARCAS EN SENAPI (TARIFA ÚNICA TODO INCLUIDO)</span>
-              <i class="star" aria-hidden="true">&#10022;</i>
-            </div>
-            <p class="section-subcopy">
-              Alterna el selector para actualizar al instante las tarifas cerradas en Bolivianos (<code>Bs</code>) según perfil y sumarlas a tu cotización.
-            </p>
-          </div>
-
-          <div class="profile-switch" role="tablist" aria-label="Selector de tarifa según perfil">
-            <button type="button" class="profile-switch__btn is-active" data-profile="artist" role="tab" aria-selected="true">
-              Artistas &amp; Creadores
-            </button>
-            <button type="button" class="profile-switch__btn" data-profile="company" role="tab" aria-selected="false">
-              Empresas, Sellos &amp; Marcas
-            </button>
-          </div>
-        </div>
-
-        <div class="tariff-table-wrap">
-          <table class="tariff-table">
-            <thead>
-              <tr>
-                <th>Trámite SENAPI / Propiedad Intelectual</th>
-                <th>Alcance del Servicio</th>
-                <th class="th-price">Tarifa Vigente (<span id="tariffModeLabel">Artistas &amp; Creadores</span>)</th>
-                <th class="th-action">Cotizador / WhatsApp</th>
-              </tr>
-            </thead>
-            <tbody id="tariffTableBody">
-              <!-- Poblado dinámicamente en app.js para sincronizar con el switch y el cotizador -->
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           2E. COTIZADOR INTELIGENTE EN TIEMPO REAL + CONEXIÓN WHATSAPP
+           2D. COTIZADOR UNIFICADO EN TIEMPO REAL + CONEXIÓN WHATSAPP
            ==================================================================== -->
       <section class="quote-builder-section reveal-block" id="cotizador">
         <div class="section-band-head">
           <div>
             <div class="frame-title">
-              <span>COTIZADOR INTELIGENTE EN TIEMPO REAL &ldquo;TODO INCLUIDO&rdquo;</span>
+              <span>COTIZADOR UNIFICADO EN TIEMPO REAL &ldquo;TODO INCLUIDO&rdquo;</span>
               <i class="star" aria-hidden="true">&#10022;</i>
             </div>
             <p class="section-subcopy">
-              Agrupa tus selecciones de cualquier sección o elige directamente por categoría para calcular tu presupuesto en Bolivianos (<code>Bs</code>) y enviarlo a WhatsApp.
+              Agrega paquetes, producción musical, contratos privados o cualquiera de los <strong>37 trámites SENAPI</strong> sin duplicados. Cambia entre Régimen Nacional y Extranjero para recalcular al instante en <code>Bs</code>.
             </p>
           </div>
           <button type="button" class="quote-clear-btn" id="quoteClearBtn">LIMPIAR SELECCIÓN</button>
@@ -681,7 +631,7 @@
           <div class="quote-controls">
             <div class="quote-field-row">
               <label class="quote-field">
-                <span>NOMBRE DEL ARTISTA, PROYECTO O SELLO (OPCIONAL)</span>
+                <span>NOMBRE DEL CLIENTE, ARTISTA O EMPRESA (OPCIONAL)</span>
                 <input
                   type="text"
                   id="quoteArtistName"
@@ -692,20 +642,20 @@
               </label>
 
               <div class="quote-field">
-                <span>PERFIL ACTIVO DE TARIFAS SENAPI</span>
+                <span>RÉGIMEN DE TARIFAS SENAPI ACTIVO</span>
                 <div class="quote-profile-inline">
-                  <strong id="quoteProfileReadout">Artistas &amp; Creadores</strong>
-                  <button type="button" class="quote-profile-toggle" id="quoteProfileToggle">CAMBIAR PERFIL &#8644;</button>
+                  <strong id="quoteRegimeReadout">&#127463;&#127476; Nacional (Bolivia)</strong>
+                  <button type="button" class="quote-profile-toggle" id="quoteRegimeToggle">CAMBIAR RÉGIMEN &#8644;</button>
                 </div>
               </div>
             </div>
 
             <div class="quote-cat-tabs" id="quoteCatTabs" role="tablist" aria-label="Categorías del cotizador">
-              <!-- Pestañas de categoría renderizadas por app.js -->
+              <!-- Pestañas renderizadas por app.js -->
             </div>
 
             <div class="quote-checklist-groups" id="quoteChecklistGroups">
-              <!-- Chips de la categoría activa para evitar listas repetitivas -->
+              <!-- Ítems de la categoría activa (incluye buscador rápido si está en SENAPI) -->
             </div>
           </div>
 
@@ -716,7 +666,7 @@
             </div>
 
             <div class="quote-selected-list" id="quoteSelectedList">
-              <p class="quote-empty-msg">Marca uno o más paquetes o servicios para ver el detalle y calcular tu presupuesto cerrado en Bs.</p>
+              <p class="quote-empty-msg">Pulsa <strong>+ Agregar a mi cotización</strong> en cualquier paquete, servicio musical o trámite SENAPI para calcular tu total en Bs.</p>
             </div>
 
             <div class="quote-total-block">
@@ -724,11 +674,11 @@
                 <span>TOTAL ESTIMADO (TODO INCLUIDO)</span>
                 <strong id="quoteTotalDisplay">Bs 0</strong>
               </div>
-              <small id="quoteTotalNote">Selecciona servicios en el cotizador o desde las tarjetas superiores.</small>
+              <small id="quoteTotalNote">Precios finales todo incluido (SENAPI, Gaceta Oficial y gestión integral).</small>
             </div>
 
             <a
-              href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20deseo%20cotizar%20servicios%20de%20m%C3%BAsica%20y%20derecho%20del%20entretenimiento%20y%20agendar%20una%20sesi%C3%B3n."
+              href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20deseo%20cotizar%20servicios%20de%20m%C3%BAsica%20y%20tr%C3%A1mites%20SENAPI%20todo%20incluido."
               target="_blank"
               rel="noopener noreferrer"
               class="oval-pill oval-pill--luminous glow-btn quote-send-wa"
@@ -1027,6 +977,7 @@
     </div>
   </aside>
 
+  <script src="senapi-catalog.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

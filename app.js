@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const WHATSAPP_NUMBER = '59176264631';
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SENAPI_DATA = window.SENAPI_DATA || { categories: [], featuredIds: [], services: [], privateLegal: [] };
 
   /* ==========================================================================
      1. LIGHTWEIGHT COMPOSITOR SCROLL REVEAL (TRANSFORM + OPACITY ONLY)
@@ -24,134 +25,153 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     2. SINGLE SOURCE OF TRUTH: TARIFFS, CONTRACTS, SERVICES & PACKAGES
+     2. SINGLE SOURCE OF TRUTH: HELPERS, STATE & UNIFIED CATALOG
      ========================================================================== */
-  const PROFILE_LABELS = {
-    artist: 'Artistas & Creadores',
-    company: 'Empresas, Sellos & Marcas'
+  const REGIME_LABELS = {
+    national: 'Nacional (Bolivia)',
+    foreign: 'Extranjero'
   };
 
-  // Pure SENAPI IP tariffs (zero contract duplicates)
-  const ipTariffs = [
-    {
-      id: 'ip-busqueda',
-      title: 'Búsqueda de Antecedentes Marcarios',
-      scope: 'Informe de viabilidad fonética y gráfica previo al registro.',
-      artist: { min: 250, max: 250, label: 'Bs 250', note: '(Bonificada si registra)' },
-      company: { min: 350, max: 350, label: 'Bs 350', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-marca-nom',
-      title: 'Registro de Marca Denominativa (Nombre)',
-      scope: 'Gestión integral ante SENAPI y Gaceta hasta obtención de título.',
-      artist: { min: 2800, max: 2800, label: 'Bs 2.800', note: 'Tarifa todo incluido' },
-      company: { min: 4500, max: 4500, label: 'Bs 4.500', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-marca-fig',
-      title: 'Registro de Marca Figurativa (Logotipo)',
-      scope: 'Protección legal del diseño y logotipo hasta emisión de título.',
-      artist: { min: 2800, max: 2800, label: 'Bs 2.800', note: 'Tarifa todo incluido' },
-      company: { min: 4500, max: 4500, label: 'Bs 4.500', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-obra-mus',
-      title: 'Registro de Obra Musical / Fonograma',
-      scope: 'Inscripción y protección de 1 a 15 canciones en un solo trámite.',
-      artist: { min: 800, max: 800, label: 'Bs 800', note: 'Tarifa todo incluido' },
-      company: { min: 1200, max: 1200, label: 'Bs 1.200', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-obra-av',
-      title: 'Registro de Obra Literaria / Audiovisual',
-      scope: 'Protección de letras, guiones o piezas audiovisuales musicales.',
-      artist: { min: 800, max: 800, label: 'Bs 800', note: 'Tarifa todo incluido' },
-      company: { min: 1200, max: 1200, label: 'Bs 1.200', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-asesoria',
-      title: 'Asesoría Legal Musical Puntual (1h)',
-      scope: 'Diagnóstico contractual y consulta jurídica sobre propiedad intelectual.',
-      artist: { min: 250, max: 250, label: 'Bs 250', note: 'Sesión 1 hora' },
-      company: { min: 400, max: 400, label: 'Bs 400', note: 'Sesión 1 hora' }
-    },
-    {
-      id: 'ip-renovacion',
-      title: 'Renovación de Marca (cada 10 años)',
-      scope: 'Gestión completa de renovación decenal ante SENAPI.',
-      artist: { min: 2200, max: 2200, label: 'Bs 2.200', note: 'Tarifa todo incluido' },
-      company: { min: 3000, max: 3000, label: 'Bs 3.000', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-transferencia',
-      title: 'Transferencia o Licencia de Uso de Marca',
-      scope: 'Contrato legal e inscripción de transferencia o licencia.',
-      artist: { min: 1500, max: 1500, label: 'Bs 1.500', note: 'Tarifa todo incluido' },
-      company: { min: 2250, max: 2250, label: 'Bs 2.250', note: 'Tarifa todo incluido' }
-    },
-    {
-      id: 'ip-oposicion',
-      title: 'Oposición o Defensa de Marca',
-      scope: 'Memoriales jurídicos, respaldo probatorio y seguimiento.',
-      artist: { min: 3000, max: 4500, label: 'Bs 3.000 – 4.500', note: 'Tarifa todo incluido' },
-      company: { min: 5250, max: 5250, label: 'Bs 5.250', note: 'Tarifa todo incluido' }
-    }
-  ];
+  const REGIME_EMOJI_LABELS = {
+    national: '🇧🇴 Nacional (Bolivia)',
+    foreign: '🌎 Extranjero'
+  };
 
-  // Unified Quote Catalog (organized cleanly into 4 non-overlapping categories)
-  const QUOTE_CATEGORIES = [
-    { key: 'packages', label: 'Paquetes (4)' },
-    { key: 'production', label: 'Producción & A&R (10)' },
-    { key: 'contracts', label: 'Contratos & Litigios (4)' },
-    { key: 'senapi', label: 'SENAPI IP (9)' }
-  ];
+  const PRIVATE_PROFILE_LABELS = {
+    artist: 'Artistas & Creadores',
+    company: 'Empresas / Sellos'
+  };
 
-  const quoteCatalog = [
-    // Paquetes Estratégicos
-    { id: 'pkg-lanzamiento', cat: 'packages', title: 'Paquete Lanzamiento Single', min: 3600, max: 3600, label: 'Bs 3.600' },
-    { id: 'pkg-identidad', cat: 'packages', title: 'Paquete Identidad Artística', min: 5800, max: 5800, label: 'Bs 5.800' },
-    { id: 'pkg-artista360', cat: 'packages', title: 'Paquete Artista 360º Completo', min: 6900, max: 6900, label: 'Bs 6.900' },
-    { id: 'pkg-sello', cat: 'packages', title: 'Paquete Empresa / Sello Básico', min: 7900, max: 7900, label: 'Bs 7.900' },
-    // Producción, Catálogo, A&R & EPK (aligned 1:1 with Carousel 13 lines)
-    { id: 'srv-01', cat: 'production', title: 'Creación de Beats e Instrumentales', min: 800, max: 3500, label: 'Bs 800 – 3.500' },
-    { id: 'srv-02', cat: 'production', title: 'Composición Musical y Arreglos', min: 700, max: 1400, label: 'Bs 700 – 1.400' },
-    { id: 'srv-03', cat: 'production', title: 'Venta y Cesión de Letras (Songwriting)', min: 600, max: 1200, label: 'Bs 600 – 1.200' },
-    { id: 'srv-04', cat: 'production', title: 'Producción Fonográfica "Llave en Mano"', min: 3000, max: 3000, label: 'Bs 3.000 (Todo incluido)' },
-    { id: 'srv-08', cat: 'production', title: 'Estructura de Regalías y Gestión Colectiva', min: 750, max: 1200, label: 'Bs 750 – 1.200' },
-    { id: 'srv-09', cat: 'production', title: 'Dirección Artística y Estrategia A&R', min: 450, max: 1200, label: 'Bs 450 Sesión / Bs 1.200 mes' },
-    { id: 'srv-10', cat: 'production', title: 'Distribución Digital Global', min: 350, max: 850, label: 'Bs 350 Single / Bs 850 EP' },
-    { id: 'srv-11', cat: 'production', title: 'Booking y Negociación con Sellos', min: 0, max: 0, label: '20% Comisión sobre cierre', isConsult: true },
-    { id: 'srv-12', cat: 'production', title: 'Construcción de Marca Personal Artística', min: 1400, max: 2200, label: 'Bs 1.400 – 2.200' },
-    { id: 'srv-13', cat: 'production', title: 'Portafolios Web Artísticos (EPK Digital)', min: 1800, max: 3200, label: 'Bs 1.800 – 3.200' },
-    // Contratos & Litigios
-    { id: 'legal-revision', cat: 'contracts', title: 'Revisión y Auditoría de Contrato Musical', min: 100, max: 100, label: 'Bs 100' },
-    { id: 'legal-redaccion', cat: 'contracts', title: 'Redacción de Contrato Musical a Medida', min: 200, max: 200, label: 'Bs 200' },
-    { id: 'legal-anulacion', cat: 'contracts', title: 'Rescisión, Nulidad y Renegociación 360º', min: 0, max: 0, label: 'A consulta', isConsult: true },
-    { id: 'legal-procesos', cat: 'contracts', title: 'Procesos Legales y Defensa Musical', min: 0, max: 0, label: 'A consulta', isConsult: true }
-  ];
-
-  ipTariffs.forEach((item) => {
-    quoteCatalog.push({
-      id: item.id,
-      cat: 'senapi',
-      title: item.title,
-      tariffRef: item
-    });
-  });
-
-  let activeProfile = 'artist';
+  let activeRegime = 'national';
+  let activePrivateProfile = 'artist';
   let activeQuoteCat = 'packages';
-  const selectedIds = new Set();
+  let senapiSearchQuery = '';
+  let quoteSenapiFilter = '';
+  const openCategories = new Set(['cat-1']);
+
+  // Single Selection State: Map<id, quantity> — prevents duplicates cleanly while supporting quantities (e.g. 2 marcas = Bs 5.600)
+  const selectedMap = new Map();
 
   function formatBs(value) {
     return 'Bs ' + Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
-  function getItemRate(item) {
-    if (item.tariffRef) {
-      return item.tariffRef[activeProfile];
+  function normalizeText(str) {
+    return String(str || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function buildWhatsAppUrl(customBody) {
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customBody)}`;
+  }
+
+  function isSenapiApplicable(s, regime = activeRegime) {
+    return !s.regimeLock || s.regimeLock === regime;
+  }
+
+  function getSenapiDisplayRate(s, regime = activeRegime) {
+    const val = regime === 'national' ? s.national : s.foreign;
+    const note = regime === 'national' ? s.nationalNote : s.foreignNote;
+    if (typeof val === 'number') {
+      return {
+        available: true,
+        min: val,
+        max: val,
+        label: formatBs(val),
+        note: note || '',
+        regimeBadge:
+          s.regimeLock === 'national'
+            ? 'Solo Nacional'
+            : s.regimeLock === 'foreign'
+              ? 'Solo Extranjero'
+              : ''
+      };
     }
     return {
+      available: false,
+      min: 0,
+      max: 0,
+      label: note || (regime === 'national' ? 'Solo Extranjero' : 'Solo Nacional'),
+      note: '',
+      regimeBadge: s.regimeLock === 'national' ? 'Solo Nacional' : 'Solo Extranjero'
+    };
+  }
+
+  // Unified Quote Catalog Categories (zero duplication across packages, music/A&R, private legal & 37 SENAPI items)
+  const QUOTE_CATEGORIES = [
+    { key: 'packages', label: 'Paquetes (4)' },
+    { key: 'music', label: 'Música, A&R & EPK (10)' },
+    { key: 'private', label: 'Contratos Privados (2)' },
+    { key: 'senapi', label: 'SENAPI 37 Trámites' }
+  ];
+
+  const quoteCatalog = [
+    // Paquetes Estratégicos (4)
+    { id: 'pkg-lanzamiento', cat: 'packages', title: 'Paquete Lanzamiento Single', min: 3600, max: 3600, label: 'Bs 3.600', allowQty: true },
+    { id: 'pkg-identidad', cat: 'packages', title: 'Paquete Identidad Artística', min: 5800, max: 5800, label: 'Bs 5.800', allowQty: true },
+    { id: 'pkg-artista360', cat: 'packages', title: 'Paquete Artista 360º Completo', min: 6900, max: 6900, label: 'Bs 6.900', allowQty: true },
+    { id: 'pkg-sello', cat: 'packages', title: 'Paquete Empresa / Sello Básico', min: 7900, max: 7900, label: 'Bs 7.900', allowQty: true },
+
+    // Música, A&R, Regalías & EPK (10 — synced 1:1 with Carousel non-SENAPI services)
+    { id: 'srv-01', cat: 'music', title: 'Creación de Beats e Instrumentales', min: 800, max: 3500, label: 'Bs 800 – 3.500', allowQty: true },
+    { id: 'srv-02', cat: 'music', title: 'Composición Musical y Arreglos', min: 700, max: 1400, label: 'Bs 700 – 1.400', allowQty: true },
+    { id: 'srv-03', cat: 'music', title: 'Venta y Cesión de Letras (Songwriting)', min: 600, max: 1200, label: 'Bs 600 – 1.200', allowQty: true },
+    { id: 'srv-04', cat: 'music', title: 'Producción Fonográfica "Llave en Mano"', min: 3000, max: 3000, label: 'Bs 3.000 (Todo incluido)', allowQty: true },
+    { id: 'srv-08', cat: 'music', title: 'Estructura de Regalías y Gestión Colectiva', min: 750, max: 1200, label: 'Bs 750 – 1.200', allowQty: false },
+    { id: 'srv-09', cat: 'music', title: 'Dirección Artística y Estrategia A&R', min: 450, max: 1200, label: 'Bs 450 Sesión / Bs 1.200 mes', allowQty: true },
+    { id: 'srv-10', cat: 'music', title: 'Distribución Digital Global', min: 350, max: 850, label: 'Bs 350 Single / Bs 850 EP', allowQty: true },
+    { id: 'srv-11', cat: 'music', title: 'Booking y Negociación con Sellos', min: 0, max: 0, label: '20% Comisión / Override sobre cierre', isConsult: true, allowQty: false },
+    { id: 'srv-12', cat: 'music', title: 'Construcción de Marca Personal Artística', min: 1400, max: 2200, label: 'Bs 1.400 – 2.200', allowQty: false },
+    { id: 'srv-13', cat: 'music', title: 'Portafolios Web Artísticos (EPK Digital)', min: 1800, max: 3200, label: 'Bs 1.800 – 3.200', allowQty: false }
+  ];
+
+  // Add Private Legal Services from SENAPI_DATA
+  SENAPI_DATA.privateLegal.forEach((p) => {
+    quoteCatalog.push({
+      id: p.id,
+      cat: 'private',
+      title: p.title,
+      privateRef: p,
+      allowQty: true
+    });
+  });
+
+  // Add all 37 SENAPI Services from SENAPI_DATA (Single Source of Truth)
+  SENAPI_DATA.services.forEach((s) => {
+    quoteCatalog.push({
+      id: s.id,
+      cat: 'senapi',
+      catId: s.catId,
+      num: s.num,
+      title: s.title,
+      shortTitle: s.shortTitle,
+      senapiRef: s,
+      allowQty: Boolean(s.allowQty)
+    });
+  });
+
+  function getCatalogItem(id) {
+    return quoteCatalog.find((item) => item.id === id) || null;
+  }
+
+  function getItemRate(item) {
+    if (item.senapiRef) {
+      return getSenapiDisplayRate(item.senapiRef, activeRegime);
+    }
+    if (item.privateRef) {
+      const r = item.privateRef[activePrivateProfile];
+      return {
+        available: true,
+        min: r.min,
+        max: r.max,
+        label: r.label,
+        isConsult: false
+      };
+    }
+    return {
+      available: true,
       min: item.min,
       max: item.max,
       label: item.label,
@@ -159,18 +179,21 @@ document.addEventListener('DOMContentLoaded', () => {
     };
   }
 
-  function buildWhatsAppUrl(customBody) {
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(customBody)}`;
-  }
-
   /* ==========================================================================
-     3. SENAPI TARIFF TABLE + TABBED LIVE QUOTE BUILDER + FLOATING DOCK
+     3. DOM REFERENCES & SCROLL-TO-TOP / DOCK VISIBILITY
      ========================================================================== */
-  const tariffTableBody = document.getElementById('tariffTableBody');
-  const tariffModeLabel = document.getElementById('tariffModeLabel');
-  const profileButtons = document.querySelectorAll('.profile-switch__btn');
-  const quoteProfileReadout = document.getElementById('quoteProfileReadout');
-  const quoteProfileToggle = document.getElementById('quoteProfileToggle');
+  const regimeButtons = document.querySelectorAll('.regime-switch__btn');
+  const senapiRegimeTag = document.getElementById('senapiRegimeTag');
+  const senapiFeaturedGrid = document.getElementById('senapiFeaturedGrid');
+  const senapiSearchInput = document.getElementById('senapiSearchInput');
+  const senapiSearchClear = document.getElementById('senapiSearchClear');
+  const senapiCatPills = document.getElementById('senapiCatPills');
+  const senapiAccordions = document.getElementById('senapiAccordions');
+  const privateProfileBtns = document.querySelectorAll('[data-priv-profile]');
+  const privateLegalGrid = document.getElementById('privateLegalGrid');
+
+  const quoteRegimeReadout = document.getElementById('quoteRegimeReadout');
+  const quoteRegimeToggle = document.getElementById('quoteRegimeToggle');
   const quoteCatTabs = document.getElementById('quoteCatTabs');
   const quoteChecklistGroups = document.getElementById('quoteChecklistGroups');
   const quoteArtistName = document.getElementById('quoteArtistName');
@@ -180,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const quoteTotalNote = document.getElementById('quoteTotalNote');
   const quoteSendWaBtn = document.getElementById('quoteSendWaBtn');
   const quoteClearBtn = document.getElementById('quoteClearBtn');
+
   const quoteDock = document.getElementById('quoteDock');
   const quoteDockCount = document.getElementById('quoteDockCount');
   const quoteDockTotal = document.getElementById('quoteDockTotal');
@@ -221,7 +245,7 @@ document.addEventListener('DOMContentLoaded', () => {
       (entries) => {
         isSummaryInView = entries.some((entry) => entry.isIntersecting);
         if (quoteDock) {
-          const showDock = selectedIds.size > 0 && !isSummaryInView;
+          const showDock = selectedMap.size > 0 && !isSummaryInView;
           quoteDock.classList.toggle('is-visible', showDock);
           document.body.classList.toggle('has-quote-dock', showDock);
         }
@@ -231,43 +255,210 @@ document.addEventListener('DOMContentLoaded', () => {
     dockObs.observe(quoteSummaryPanel);
   }
 
-  function renderTariffTable() {
-    if (!tariffTableBody) return;
-    const artistLabel = PROFILE_LABELS[activeProfile];
-    if (tariffModeLabel) tariffModeLabel.textContent = artistLabel;
-    if (quoteProfileReadout) quoteProfileReadout.textContent = artistLabel;
+  /* ==========================================================================
+     4. RENDER FEATURED 6, 37-SERVICE ACCORDIONS & PRIVATE SUB-BLOCK
+     ========================================================================== */
+  function buildServiceWaHref(title, rateLabel, extraContext = '') {
+    const client = quoteArtistName && quoteArtistName.value.trim() ? ` (${quoteArtistName.value.trim()})` : '';
+    const msg =
+      `Hola Rodrigo${client}, vengo de tu portafolio y quiero solicitar: ${title} ` +
+      `(${rateLabel}${extraContext ? ` • ${extraContext}` : ''}).`;
+    return buildWhatsAppUrl(msg);
+  }
 
-    tariffTableBody.innerHTML = ipTariffs
-      .map((item) => {
-        const rate = item[activeProfile];
-        const isChecked = selectedIds.has(item.id);
-        const artistName = quoteArtistName && quoteArtistName.value.trim() ? ` (${quoteArtistName.value.trim()})` : '';
-        const rowWa = buildWhatsAppUrl(
-          `Hola Rodrigo${artistName}, en modalidad "${artistLabel}" deseo solicitar: ${item.title} (${rate.label} Todo Incluido) y agendar una sesión.`
-        );
+  function renderSenapiFeatured() {
+    if (!senapiFeaturedGrid) return;
+    const regimeText = REGIME_LABELS[activeRegime];
+    if (senapiRegimeTag) senapiRegimeTag.textContent = `RÉGIMEN ACTIVO: ${regimeText.toUpperCase()}`;
+
+    const featuredServices = SENAPI_DATA.featuredIds
+      .map((id) => SENAPI_DATA.services.find((s) => s.id === id))
+      .filter(Boolean);
+
+    senapiFeaturedGrid.innerHTML = featuredServices
+      .map((s) => {
+        const rate = getSenapiDisplayRate(s, activeRegime);
+        const isAdded = selectedMap.has(s.id);
+        const waHref = buildServiceWaHref(s.shortTitle, rate.label, `Régimen ${regimeText} • Todo Incluido`);
         return `
-          <tr class="${isChecked ? 'is-selected' : ''}" data-quote-id="${item.id}">
-            <td><span class="tariff-service-name">${item.title}</span></td>
-            <td><span class="tariff-scope">${item.scope}</span></td>
-            <td>
-              <span class="tariff-price-badge">${rate.label}</span>
-              <span class="tariff-price-note">${rate.note}</span>
-            </td>
-            <td>
-              <div class="tariff-row-actions">
-                <label class="quote-toggle">
-                  <input type="checkbox" class="quote-check" data-quote-id="${item.id}" ${isChecked ? 'checked' : ''} />
-                  <span>Cotizar</span>
-                </label>
-                <a href="${rowWa}" target="_blank" rel="noopener noreferrer" class="mini-wa-btn glow-btn">WHATSAPP &#10022;</a>
+          <article class="senapi-feat-card ${isAdded ? 'is-selected' : ''}" data-quote-id="${s.id}">
+            <div>
+              <div class="senapi-feat-card__top">
+                <span class="senapi-num-pill">TRÁMITE #${String(s.num).padStart(2, '0')}</span>
+                <div>
+                  <div class="senapi-price-strong">${rate.label}</div>
+                  ${rate.note ? `<span class="senapi-price-subnote">${rate.note}</span>` : ''}
+                </div>
               </div>
-            </td>
-          </tr>
+              <h4>${s.shortTitle}</h4>
+              <p>${s.includes}</p>
+            </div>
+            <div class="senapi-card-actions">
+              <button type="button" class="senapi-add-btn ${isAdded ? 'is-added' : ''}" data-toggle-quote="${s.id}">
+                ${isAdded ? 'Agregado ✓' : '+ Agregar a mi cotización'}
+              </button>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="senapi-ask-link">Solicitar</a>
+            </div>
+          </article>
         `;
       })
       .join('');
   }
 
+  function renderSenapiCategoryPills() {
+    if (!senapiCatPills) return;
+    senapiCatPills.innerHTML = SENAPI_DATA.categories
+      .map((cat) => {
+        const isOpen = openCategories.has(cat.id);
+        return `
+          <button
+            type="button"
+            class="senapi-cat-pill ${isOpen ? 'is-active' : ''}"
+            data-jump-senapi-cat="${cat.id}"
+            role="tab"
+            aria-selected="${isOpen}"
+          >
+            ${cat.num}. ${cat.name} (${cat.count})
+          </button>
+        `;
+      })
+      .join('');
+  }
+
+  function renderSenapiAccordions() {
+    if (!senapiAccordions) return;
+    const normQuery = normalizeText(senapiSearchQuery.trim());
+    const isSearching = normQuery.length > 0;
+    const regimeText = REGIME_LABELS[activeRegime];
+    let totalMatches = 0;
+
+    const blocksHtml = SENAPI_DATA.categories
+      .map((cat) => {
+        const catItems = SENAPI_DATA.services.filter((s) => s.catId === cat.id);
+        const filtered = isSearching
+          ? catItems.filter((s) => {
+              const hay = normalizeText(`${s.num} ${s.title} ${s.shortTitle} ${s.includes} ${cat.name}`);
+              return hay.includes(normQuery);
+            })
+          : catItems;
+
+        if (isSearching && filtered.length === 0) return '';
+        totalMatches += filtered.length;
+        const isOpen = isSearching || openCategories.has(cat.id);
+
+        const rowsHtml = filtered
+          .map((s) => {
+            const applicable = isSenapiApplicable(s, activeRegime);
+            const rate = getSenapiDisplayRate(s, activeRegime);
+            const isAdded = applicable && selectedMap.has(s.id);
+            const waHref = buildServiceWaHref(
+              s.title,
+              applicable ? rate.label : `${s.regimeLock === 'national' ? 'Solo Nacional' : 'Solo Extranjero'}`,
+              `SENAPI #${String(s.num).padStart(2, '0')} • Todo Incluido`
+            );
+
+            return `
+              <div class="senapi-row ${isAdded ? 'is-selected' : ''} ${!applicable ? 'is-locked' : ''}" data-quote-id="${s.id}">
+                <div class="senapi-row__main">
+                  <div class="senapi-row__title-line">
+                    <span class="senapi-row__num">#${String(s.num).padStart(2, '0')}</span>
+                    <span class="senapi-row__title">${s.title}</span>
+                    ${rate.regimeBadge ? `<span class="senapi-regime-badge">${rate.regimeBadge}</span>` : ''}
+                  </div>
+                  <p class="senapi-row__inc"><strong>Incluye:</strong> ${s.includes}</p>
+                </div>
+
+                <div class="senapi-row__price">
+                  <strong class="${!applicable ? 'is-na' : ''}">${rate.label}</strong>
+                  ${rate.note ? `<span>${rate.note}</span>` : ''}
+                </div>
+
+                <div class="senapi-row__actions">
+                  <button
+                    type="button"
+                    class="senapi-add-btn ${isAdded ? 'is-added' : ''}"
+                    data-toggle-quote="${s.id}"
+                    ${!applicable ? 'disabled aria-disabled="true" title="Exclusivo del otro régimen"' : ''}
+                  >
+                    ${!applicable ? 'Otro régimen' : isAdded ? 'Agregado ✓' : '+ Agregar a mi cotización'}
+                  </button>
+                  <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="senapi-ask-link">Solicitar</a>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        return `
+          <div class="senapi-acc ${isOpen ? 'is-open' : ''}" data-cat-id="${cat.id}">
+            <button
+              type="button"
+              class="senapi-acc__trigger"
+              data-acc-toggle="${cat.id}"
+              aria-expanded="${isOpen}"
+            >
+              <span class="senapi-acc__left">
+                <span class="senapi-acc__num">${cat.num}</span>
+                <span class="senapi-acc__title">${cat.name}</span>
+              </span>
+              <span class="senapi-acc__right">
+                <span class="senapi-acc__count">${filtered.length} ${filtered.length === 1 ? 'trámite' : 'trámites'}</span>
+                <svg class="senapi-acc__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </button>
+            <div class="senapi-acc__panel">${rowsHtml}</div>
+          </div>
+        `;
+      })
+      .join('');
+
+    if (isSearching && totalMatches === 0) {
+      senapiAccordions.innerHTML = `<div class="senapi-empty-search">No se encontraron trámites para "<strong>${senapiSearchQuery}</strong>". Intenta con palabras como <em>marca, musica, software, patente, oposicion</em> o limpia la búsqueda.</div>`;
+    } else {
+      senapiAccordions.innerHTML = blocksHtml;
+    }
+  }
+
+  function renderPrivateLegalSubblock() {
+    if (!privateLegalGrid) return;
+    const profLabel = PRIVATE_PROFILE_LABELS[activePrivateProfile];
+    privateLegalGrid.innerHTML = SENAPI_DATA.privateLegal
+      .map((p) => {
+        const rate = p[activePrivateProfile];
+        const isAdded = selectedMap.has(p.id);
+        const waHref = buildServiceWaHref(p.title, rate.label, `Perfil ${profLabel} • No registral`);
+        return `
+          <article class="private-card ${isAdded ? 'is-selected' : ''}" data-quote-id="${p.id}">
+            <div>
+              <div class="private-card__top">
+                <div>
+                  <code>${p.badge}</code>
+                  <h4>${p.title}</h4>
+                </div>
+                <div>
+                  <div class="senapi-price-strong">${rate.label}</div>
+                  <span class="senapi-price-subnote">${profLabel}</span>
+                </div>
+              </div>
+              <p>${p.desc}</p>
+            </div>
+            <div class="senapi-card-actions">
+              <button type="button" class="senapi-add-btn ${isAdded ? 'is-added' : ''}" data-toggle-quote="${p.id}">
+                ${isAdded ? 'Agregado ✓' : '+ Agregar a mi cotización'}
+              </button>
+              <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="senapi-ask-link">Solicitar</a>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  /* ==========================================================================
+     5. UNIFIED QUOTE BUILDER RENDER & SELECTION HANDLERS
+     ========================================================================== */
   function renderQuoteCategoryTabs() {
     if (!quoteCatTabs) return;
     quoteCatTabs.innerHTML = QUOTE_CATEGORIES.map((cat) => {
@@ -278,16 +469,38 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderQuoteChecklist() {
     if (!quoteChecklistGroups) return;
-    const items = quoteCatalog.filter((it) => it.cat === activeQuoteCat);
+    const isSenapiTab = activeQuoteCat === 'senapi';
+    const normFilter = normalizeText(quoteSenapiFilter.trim());
+
+    let items = quoteCatalog.filter((it) => it.cat === activeQuoteCat);
+    if (isSenapiTab && normFilter) {
+      items = items.filter((it) => {
+        const hay = normalizeText(`${it.num} ${it.title} ${it.shortTitle || ''} ${it.senapiRef ? it.senapiRef.includes : ''}`);
+        return hay.includes(normFilter);
+      });
+    }
+
+    const searchHtml = isSenapiTab
+      ? `<input type="search" class="quote-senapi-search" id="quoteSenapiSearchInput" value="${quoteSenapiFilter.replace(/"/g, '&quot;')}" placeholder="Filtrar dentro de los 37 trámites SENAPI..." aria-label="Filtrar trámites SENAPI en cotizador" />`
+      : '';
+
     const chipsHtml = items
       .map((item) => {
         const rate = getItemRate(item);
-        const isChecked = selectedIds.has(item.id);
+        const applicable = item.senapiRef ? rate.available : true;
+        const isChecked = applicable && selectedMap.has(item.id);
+        const displayLabel = item.shortTitle || item.title;
         return `
-          <label class="quote-chip ${isChecked ? 'is-selected' : ''}" data-quote-id="${item.id}">
+          <label class="quote-chip ${isChecked ? 'is-selected' : ''} ${!applicable ? 'is-locked' : ''}" data-quote-id="${item.id}">
             <span class="quote-chip__left">
-              <input type="checkbox" class="quote-check" data-quote-id="${item.id}" ${isChecked ? 'checked' : ''} />
-              <span class="quote-chip__label">${item.title}</span>
+              <input
+                type="checkbox"
+                class="quote-check"
+                data-quote-id="${item.id}"
+                ${isChecked ? 'checked' : ''}
+                ${!applicable ? 'disabled' : ''}
+              />
+              <span class="quote-chip__label">${item.num ? `#${String(item.num).padStart(2, '0')} · ` : ''}${displayLabel}</span>
             </span>
             <span class="quote-chip__price">${rate.label}</span>
           </label>
@@ -297,39 +510,69 @@ document.addEventListener('DOMContentLoaded', () => {
 
     quoteChecklistGroups.innerHTML = `
       <div class="quote-group">
-        <div class="quote-chips-wrap">${chipsHtml}</div>
+        ${searchHtml}
+        <div class="quote-chips-wrap">${chipsHtml || '<p class="quote-empty-msg">Sin coincidencias para este filtro.</p>'}</div>
       </div>
     `;
   }
 
   function syncQuoteState() {
-    const selectedItems = quoteCatalog.filter((it) => selectedIds.has(it.id));
-
-    document.querySelectorAll('.quote-check').forEach((chk) => {
-      chk.checked = selectedIds.has(chk.dataset.quoteId);
-    });
-
-    document.querySelectorAll('[data-quote-id]').forEach((el) => {
-      const id = el.dataset.quoteId;
-      if (!el.matches('input')) {
-        el.classList.toggle('is-selected', selectedIds.has(id));
+    // Prune any item that became inapplicable due to regime change
+    Array.from(selectedMap.keys()).forEach((id) => {
+      const catItem = getCatalogItem(id);
+      if (!catItem) {
+        selectedMap.delete(id);
+        return;
+      }
+      if (catItem.senapiRef && !isSenapiApplicable(catItem.senapiRef, activeRegime)) {
+        selectedMap.delete(id);
       }
     });
 
+    const selectedEntries = [];
+    selectedMap.forEach((qty, id) => {
+      const item = getCatalogItem(id);
+      if (item) selectedEntries.push({ item, qty });
+    });
+
+    // Sync checkboxes & toggle labels across entire DOM
+    document.querySelectorAll('.quote-check').forEach((chk) => {
+      const isAdded = selectedMap.has(chk.dataset.quoteId);
+      chk.checked = isAdded;
+      const lblTxt = chk.closest('.quote-toggle')?.querySelector('.quote-toggle__txt');
+      if (lblTxt) {
+        lblTxt.textContent = isAdded ? 'Agregado ✓' : '+ Agregar a mi cotización';
+      }
+    });
+
+    document.querySelectorAll('[data-toggle-quote]').forEach((btn) => {
+      if (btn.disabled) return;
+      const isAdded = selectedMap.has(btn.dataset.toggleQuote);
+      btn.classList.toggle('is-added', isAdded);
+      btn.textContent = isAdded ? 'Agregado ✓' : '+ Agregar a mi cotización';
+    });
+
+    document.querySelectorAll('[data-quote-id]').forEach((el) => {
+      if (!el.matches('input')) {
+        el.classList.toggle('is-selected', selectedMap.has(el.dataset.quoteId));
+      }
+    });
+
+    // Compute Total in Bs (multiplying by qty cleanly)
     let sumMin = 0;
     let sumMax = 0;
     let hasConsult = false;
 
-    selectedItems.forEach((item) => {
+    selectedEntries.forEach(({ item, qty }) => {
       const rate = getItemRate(item);
-      sumMin += rate.min;
-      sumMax += rate.max;
+      sumMin += rate.min * qty;
+      sumMax += rate.max * qty;
       if (rate.isConsult) hasConsult = true;
     });
 
     let totalStr = 'Bs 0';
-    if (selectedItems.length > 0) {
-      const suffix = hasConsult ? ' + servicios a consulta' : '';
+    if (selectedEntries.length > 0) {
+      const suffix = hasConsult ? ' + servicios a evaluación/comisión' : '';
       if (sumMin === 0 && sumMax === 0) {
         totalStr = 'A consulta según evaluación del caso';
       } else if (sumMin === sumMax) {
@@ -341,8 +584,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (quoteCountBadge) {
-      quoteCountBadge.textContent = `${selectedItems.length} SELECCIONADO${selectedItems.length === 1 ? '' : 'S'}`;
+      quoteCountBadge.textContent = `${selectedEntries.length} SELECCIONADO${selectedEntries.length === 1 ? '' : 'S'}`;
     }
+
     if (quoteTotalDisplay) {
       quoteTotalDisplay.textContent = totalStr;
       if (hasInitializedQuote && totalStr !== prevTotalLabel) {
@@ -356,19 +600,38 @@ document.addEventListener('DOMContentLoaded', () => {
     hasInitializedQuote = true;
 
     if (quoteSelectedList) {
-      if (selectedItems.length === 0) {
+      if (selectedEntries.length === 0) {
         quoteSelectedList.innerHTML =
-          '<p class="quote-empty-msg">Marca uno o más paquetes o servicios para ver el detalle y calcular tu presupuesto cerrado en Bs.</p>';
+          '<p class="quote-empty-msg">Pulsa <strong>+ Agregar a mi cotización</strong> en cualquier paquete, servicio musical o trámite SENAPI para calcular tu total en Bs.</p>';
       } else {
-        quoteSelectedList.innerHTML = selectedItems
-          .map((item) => {
+        quoteSelectedList.innerHTML = selectedEntries
+          .map(({ item, qty }) => {
             const rate = getItemRate(item);
+            const displayTitle = item.shortTitle || item.title;
+            let rowPriceLabel = rate.label;
+            if (qty > 1 && rate.min > 0 && rate.min === rate.max) {
+              rowPriceLabel = `${formatBs(rate.min * qty)}`;
+            } else if (qty > 1 && rate.min > 0) {
+              rowPriceLabel = `${formatBs(rate.min * qty)} – ${formatBs(rate.max * qty).replace('Bs ', '')}`;
+            }
+
+            const stepperHtml = item.allowQty
+              ? `
+                <div class="quote-qty-stepper" aria-label="Cantidad para ${displayTitle}">
+                  <button type="button" class="quote-qty-btn" data-qty-delta="-1" data-qty-id="${item.id}" aria-label="Disminuir cantidad">&minus;</button>
+                  <span class="quote-qty-val">${qty}</span>
+                  <button type="button" class="quote-qty-btn" data-qty-delta="1" data-qty-id="${item.id}" aria-label="Aumentar cantidad">+</button>
+                </div>
+              `
+              : '';
+
             return `
               <div class="quote-selected-item">
-                <span>${item.title}</span>
+                <span>${displayTitle}${qty > 1 ? ` &times;${qty}` : ''}</span>
                 <div class="quote-selected-item__meta">
-                  <strong class="quote-item-price">${rate.label}</strong>
-                  <button type="button" class="quote-remove-btn" data-remove-id="${item.id}" aria-label="Quitar ${item.title}">&times;</button>
+                  ${stepperHtml}
+                  <strong class="quote-item-price">${rowPriceLabel}</strong>
+                  <button type="button" class="quote-remove-btn" data-remove-id="${item.id}" aria-label="Quitar ${displayTitle}">&times;</button>
                 </div>
               </div>
             `;
@@ -378,86 +641,225 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (quoteTotalNote) {
-      if (selectedItems.length === 0) {
+      if (hasConsult) {
         quoteTotalNote.textContent =
-          'Selecciona servicios arriba o directamente desde Paquetes, Carrusel 3D, Contratos o SENAPI.';
-      } else if (hasConsult) {
-        quoteTotalNote.textContent =
-          'Incluye ítems a evaluación/comisión según el caso, más tus tarifas cerradas Todo Incluido en Bs.';
+          'Precios finales todo incluido (SENAPI, Gaceta Oficial y gestión integral) + ítems a consulta/comisión.';
       } else {
         quoteTotalNote.textContent =
-          'Tarifa final estimada Todo Incluido según el perfil activo, sin costos ocultos.';
+          'Precios finales todo incluido (SENAPI, Gaceta Oficial y gestión integral). Sin cobros ocultos.';
       }
     }
 
-    const artistText = quoteArtistName && quoteArtistName.value.trim() ? quoteArtistName.value.trim() : 'No especificado';
-    const profileLabel = PROFILE_LABELS[activeProfile];
-    let waText;
+    const clientText = quoteArtistName && quoteArtistName.value.trim() ? quoteArtistName.value.trim() : 'No especificado';
+    const regimeText = REGIME_LABELS[activeRegime];
+    if (quoteRegimeReadout) quoteRegimeReadout.textContent = REGIME_EMOJI_LABELS[activeRegime];
 
-    if (selectedItems.length === 0) {
-      waText = `Hola Rodrigo, soy ${artistText} (Perfil: ${profileLabel}). Quiero asesoría sobre tus paquetes y servicios musicales y agendar una sesión contigo.`;
+    let waText;
+    if (selectedEntries.length === 0) {
+      waText =
+        `Hola Rodrigo, soy ${clientText} (Régimen: ${regimeText}). Quiero asesoría sobre tus servicios musicales y trámites ante SENAPI Todo Incluido.`;
     } else {
-      const lines = selectedItems.map((it) => `• ${it.title}: ${getItemRate(it).label}`).join('\n');
+      const numberedLines = selectedEntries
+        .map(({ item, qty }, index) => {
+          const rate = getItemRate(item);
+          const name = item.shortTitle || item.title;
+          let priceText = rate.label;
+          if (qty > 1 && rate.min > 0 && rate.min === rate.max) {
+            priceText = `${qty}x ${rate.label} = ${formatBs(rate.min * qty)}`;
+          } else if (qty > 1 && rate.min > 0) {
+            priceText = `${qty}x (${rate.label}) = ${formatBs(rate.min * qty)} – ${formatBs(rate.max * qty).replace('Bs ', '')}`;
+          }
+          return `${index + 1}. ${name}: ${priceText}`;
+        })
+        .join('\n');
+
       waText =
         `Hola Rodrigo, te envío mi cotización desde tu portafolio oficial:\n\n` +
-        `• Artista / Sello: ${artistText}\n` +
-        `• Perfil SENAPI: ${profileLabel}\n\n` +
-        `Servicios seleccionados (Todo Incluido):\n${lines}\n\n` +
-        `• Total Estimado: ${totalStr}\n\n` +
-        `Por favor indícame fecha y hora disponibles para agendar nuestra sesión.`;
+        `• Cliente / Artista / Empresa: ${clientText}\n` +
+        `• Régimen elegido: ${regimeText}\n\n` +
+        `Servicios y trámites seleccionados:\n${numberedLines}\n\n` +
+        `• Total estimado: ${totalStr}\n` +
+        `• Nota: Precios finales todo incluido (SENAPI, Gaceta Oficial y gestión integral).\n\n` +
+        `Por favor indícame fecha y hora disponibles para iniciar.`;
     }
 
     const waHref = buildWhatsAppUrl(waText);
     if (quoteSendWaBtn) quoteSendWaBtn.href = waHref;
     if (quoteDockWa) quoteDockWa.href = waHref;
     if (quoteDockCount) {
-      quoteDockCount.textContent = `${selectedItems.length} ITEM${selectedItems.length === 1 ? '' : 'S'} • ${profileLabel.toUpperCase()}`;
+      quoteDockCount.textContent = `${selectedEntries.length} ITEM${selectedEntries.length === 1 ? '' : 'S'} • ${regimeText.toUpperCase()}`;
     }
     if (quoteDockTotal) quoteDockTotal.textContent = totalStr;
     if (quoteDock) {
-      const showDock = selectedItems.length > 0 && !isSummaryInView;
+      const showDock = selectedEntries.length > 0 && !isSummaryInView;
       quoteDock.classList.toggle('is-visible', showDock);
       document.body.classList.toggle('has-quote-dock', showDock);
     }
   }
 
-  function setProfile(nextProfile) {
-    if (!nextProfile || nextProfile === activeProfile) return;
-    activeProfile = nextProfile;
-    profileButtons.forEach((b) => {
-      const active = b.dataset.profile === activeProfile;
-      b.classList.toggle('is-active', active);
-      b.setAttribute('aria-selected', String(active));
+  function toggleQuoteItem(id, forceState = null) {
+    const item = getCatalogItem(id);
+    if (!item) return;
+    if (item.senapiRef && !isSenapiApplicable(item.senapiRef, activeRegime)) return;
+
+    const exists = selectedMap.has(id);
+    const shouldAdd = forceState !== null ? forceState : !exists;
+    if (shouldAdd) {
+      if (!exists) selectedMap.set(id, 1);
+    } else {
+      selectedMap.delete(id);
+    }
+    syncQuoteState();
+  }
+
+  function setRegime(nextRegime) {
+    if (!nextRegime || nextRegime === activeRegime) return;
+    activeRegime = nextRegime;
+    regimeButtons.forEach((b) => {
+      const act = b.dataset.regime === activeRegime;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-selected', String(act));
     });
-    renderTariffTable();
+    renderSenapiFeatured();
+    renderSenapiAccordions();
     renderQuoteChecklist();
     syncQuoteState();
   }
 
+  function setPrivateProfile(nextProfile) {
+    if (!nextProfile || nextProfile === activePrivateProfile) return;
+    activePrivateProfile = nextProfile;
+    privateProfileBtns.forEach((b) => {
+      const act = b.dataset.privProfile === activePrivateProfile;
+      b.classList.toggle('is-active', act);
+      b.setAttribute('aria-selected', String(act));
+    });
+    renderPrivateLegalSubblock();
+    renderQuoteChecklist();
+    syncQuoteState();
+  }
+
+  // Event Listeners for SENAPI & Quote Builder
+  regimeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => setRegime(btn.dataset.regime));
+  });
+
+  if (quoteRegimeToggle) {
+    quoteRegimeToggle.addEventListener('click', () => {
+      setRegime(activeRegime === 'national' ? 'foreign' : 'national');
+    });
+  }
+
+  privateProfileBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setPrivateProfile(btn.dataset.privProfile));
+  });
+
+  if (senapiSearchInput) {
+    senapiSearchInput.addEventListener('input', (e) => {
+      senapiSearchQuery = e.target.value;
+      if (senapiSearchClear) senapiSearchClear.hidden = senapiSearchQuery.trim().length === 0;
+      renderSenapiAccordions();
+      syncQuoteState();
+    });
+  }
+
+  if (senapiSearchClear) {
+    senapiSearchClear.addEventListener('click', () => {
+      senapiSearchQuery = '';
+      if (senapiSearchInput) senapiSearchInput.value = '';
+      senapiSearchClear.hidden = true;
+      renderSenapiAccordions();
+      syncQuoteState();
+    });
+  }
+
+  if (senapiCatPills) {
+    senapiCatPills.addEventListener('click', (e) => {
+      const pill = e.target.closest('[data-jump-senapi-cat]');
+      if (!pill) return;
+      const catId = pill.dataset.jumpSenapiCat;
+      if (!catId) return;
+      openCategories.clear();
+      openCategories.add(catId);
+      senapiSearchQuery = '';
+      if (senapiSearchInput) senapiSearchInput.value = '';
+      if (senapiSearchClear) senapiSearchClear.hidden = true;
+      renderSenapiCategoryPills();
+      renderSenapiAccordions();
+      syncQuoteState();
+      const targetAcc = senapiAccordions?.querySelector(`[data-cat-id="${catId}"]`);
+      if (targetAcc) targetAcc.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+    });
+  }
+
+  if (senapiAccordions) {
+    senapiAccordions.addEventListener('click', (e) => {
+      const trig = e.target.closest('[data-acc-toggle]');
+      if (!trig) return;
+      const catId = trig.dataset.accToggle;
+      if (!catId) return;
+      if (openCategories.has(catId)) {
+        openCategories.delete(catId);
+      } else {
+        openCategories.add(catId);
+      }
+      renderSenapiCategoryPills();
+      renderSenapiAccordions();
+      syncQuoteState();
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const toggleBtn = e.target.closest('[data-toggle-quote]');
+    if (toggleBtn) {
+      toggleQuoteItem(toggleBtn.dataset.toggleQuote);
+      return;
+    }
+
+    const qtyBtn = e.target.closest('[data-qty-delta]');
+    if (qtyBtn) {
+      const id = qtyBtn.dataset.qtyId;
+      const delta = Number(qtyBtn.dataset.qtyDelta || 0);
+      if (!id || !selectedMap.has(id)) return;
+      const nextQty = (selectedMap.get(id) || 1) + delta;
+      if (nextQty <= 0) {
+        selectedMap.delete(id);
+      } else if (nextQty <= 50) {
+        selectedMap.set(id, nextQty);
+      }
+      syncQuoteState();
+      return;
+    }
+
+    const removeBtn = e.target.closest('.quote-remove-btn');
+    if (removeBtn) {
+      const id = removeBtn.dataset.removeId;
+      if (id) {
+        selectedMap.delete(id);
+        syncQuoteState();
+      }
+    }
+  });
+
   document.addEventListener('change', (e) => {
     const chk = e.target.closest('.quote-check');
     if (!chk) return;
-    const id = chk.dataset.quoteId;
-    if (!id) return;
-    if (chk.checked) {
-      selectedIds.add(id);
-    } else {
-      selectedIds.delete(id);
-    }
-    syncQuoteState();
+    toggleQuoteItem(chk.dataset.quoteId, chk.checked);
   });
 
-  if (quoteSelectedList) {
-    quoteSelectedList.addEventListener('click', (e) => {
-      const btn = e.target.closest('.quote-remove-btn');
-      if (!btn) return;
-      const id = btn.dataset.removeId;
-      if (id) {
-        selectedIds.delete(id);
-        syncQuoteState();
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'quoteSenapiSearchInput') {
+      quoteSenapiFilter = e.target.value;
+      const pos = e.target.selectionStart;
+      renderQuoteChecklist();
+      syncQuoteState();
+      const restored = document.getElementById('quoteSenapiSearchInput');
+      if (restored) {
+        restored.focus();
+        if (typeof pos === 'number') restored.setSelectionRange(pos, pos);
       }
-    });
-  }
+    }
+  });
 
   if (quoteCatTabs) {
     quoteCatTabs.addEventListener('click', (e) => {
@@ -478,28 +880,21 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (quoteClearBtn) {
     quoteClearBtn.addEventListener('click', () => {
-      selectedIds.clear();
+      selectedMap.clear();
       syncQuoteState();
     });
   }
 
-  profileButtons.forEach((btn) => {
-    btn.addEventListener('click', () => setProfile(btn.dataset.profile));
-  });
-
-  if (quoteProfileToggle) {
-    quoteProfileToggle.addEventListener('click', () => {
-      setProfile(activeProfile === 'artist' ? 'company' : 'artist');
-    });
-  }
-
-  renderTariffTable();
+  renderSenapiFeatured();
+  renderSenapiCategoryPills();
+  renderSenapiAccordions();
+  renderPrivateLegalSubblock();
   renderQuoteCategoryTabs();
   renderQuoteChecklist();
   syncQuoteState();
 
   /* ==========================================================================
-     4. 13 EXECUTIVE SERVICES DATA FOR 3D COVERFLOW CAROUSEL
+     6. 13 EXECUTIVE SERVICES DATA FOR 3D COVERFLOW CAROUSEL (SYNCED TO SENAPI)
      ========================================================================== */
   const services = [
     {
@@ -566,53 +961,53 @@ document.addEventListener('DOMContentLoaded', () => {
       num: '05',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
-      quoteId: 'ip-obra-mus',
-      badge: 'SERVICIO 05 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Bs 800 Artistas / Bs 1.200 Sellos',
+      quoteId: 'senapi-01',
+      badge: 'SERVICIO 05 // DIVISIÓN II — SENAPI & CONTRATOS',
+      priceTag: 'Bs 800 (Nacional) / Bs 1.500 (Extranjero)',
       img: 'assets/services/s05.webp',
       title: 'Registro de Obras y Fonogramas ante SENAPI',
-      summary: 'Inscripción de 1 a 15 canciones en un solo trámite (Bs 800 Artistas / Bs 1.200 Sellos).',
-      queEs: 'Protección formal de la obra musical (letra y composición) y del fonograma (máster) ante SENAPI en tarifa única todo incluido.',
+      summary: 'Inscripción oficial de hasta 15 canciones en un solo trámite (Todo Incluido).',
+      queEs: 'Protección formal de obra musical (hasta 15 canciones) y fonograma ante SENAPI, incluyendo Gaceta Oficial y certificado.',
       porQue: 'Sin registro oficial eres vulnerable a copias, disputas de autoría o reclamos indebidos en plataformas digitales.',
-      paraQue: 'Proteger hasta 15 canciones en un solo trámite y acreditar titularidad legal antes de distribuir o negociar.',
-      waMsg: 'Hola Rodrigo, quiero solicitar: 05. Registro de Obras y Fonogramas ante SENAPI (Inversión: Bs 800 Artistas / Bs 1.200 Sellos).'
+      paraQue: 'Acreditar titularidad legal oponible antes de distribuir o negociar (Bs 800 Nacional / Bs 1.500 Extranjero).',
+      waMsg: 'Hola Rodrigo, quiero solicitar: 05. Registro de Obras y Fonogramas ante SENAPI (Bs 800 Nacional / Bs 1.500 Extranjero).'
     },
     {
       num: '06',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
-      quoteId: 'ip-marca-nom',
-      badge: 'SERVICIO 06 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Bs 2.800 (1 signo) / Bs 5.200 (Nombre + Logo)',
+      quoteId: 'senapi-13',
+      badge: 'SERVICIO 06 // DIVISIÓN II — SENAPI & CONTRATOS',
+      priceTag: 'Bs 2.800 por signo (Nacional) / Bs 4.900 (Extranjero)',
       img: 'assets/services/s06.webp',
       title: 'Registro de Marca Artística',
-      summary: 'Viabilidad y registro de nombre artístico o logotipo hasta título (todo incluido).',
-      queEs: 'Búsqueda previa y registro oficial de nombre artístico, agrupación, sello o logotipo ante SENAPI en tarifa todo incluido.',
+      summary: 'Registro completo de nombre artístico o logotipo ante SENAPI y Gaceta hasta título.',
+      queEs: 'Registro completo de nombre artístico, agrupación, sello o logotipo ante SENAPI hasta emisión de título oficial.',
       porQue: 'Evita que terceros registren tu nombre o isotipo y te impidan usar comercialmente tu propia identidad.',
-      paraQue: 'Obtener el título oficial ante SENAPI: Bs 2.800 (1 signo) o Bs 5.200 (Nombre + Logo).',
-      waMsg: 'Hola Rodrigo, quiero solicitar: 06. Registro de Marca Artística (Inversión: Bs 2.800 (1 signo) / Bs 5.200 (Nombre + Logo)).'
+      paraQue: 'Blindar el uso comercial exclusivo por signo distintivo (Bs 2.800 por signo Nacional / Bs 4.900 Extranjero).',
+      waMsg: 'Hola Rodrigo, quiero solicitar: 06. Registro de Marca Artística (Bs 2.800 por signo Nacional / Bs 4.900 Extranjero).'
     },
     {
       num: '07',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
-      quoteId: 'legal-redaccion',
-      badge: 'SERVICIO 07 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
-      priceTag: 'Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos',
+      quoteId: 'priv-contrato',
+      badge: 'SERVICIO 07 // DIVISIÓN II — CONTRATOS PRIVADOS (NO REGISTRAL)',
+      priceTag: 'Bs 900 – 1.500 (Artistas) / Bs 1.800 – 3.000 (Sellos)',
       img: 'assets/services/s07.webp',
       title: 'Contratos de la Industria Musical',
-      summary: 'Acuerdos integrales 360º, featuring, productores, cesiones y sync (o puntual desde Bs 100 en Contratos).',
-      queEs: 'Redacción y negociación integral de contratos fonográficos, acuerdos 360º, featuring, cesión de derechos y sincronización.',
-      porQue: 'Un acuerdo informal o mal revisado puede hacerte perder derechos sobre tu máster o bloquear lanzamientos y regalías.',
-      paraQue: 'Firmar con respaldo jurídico sólido (Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos en acuerdos complejos).',
-      waMsg: 'Hola Rodrigo, quiero cotizar: 07. Contratos de la Industria Musical (Inversión: Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos).'
+      summary: 'Redacción y revisión jurídica privada (diferenciada de la inscripción registral en SENAPI Bs 650 / Bs 1.200).',
+      queEs: 'Redacción o revisión jurídica privada de acuerdos 360º, featuring, productores, cesiones y licencias de sincronización.',
+      porQue: 'Un acuerdo privado mal redactado hace perder derechos sobre el máster; aparte ofrecemos su inscripción ante SENAPI (Bs 650 / Bs 1.200).',
+      paraQue: 'Blindar tus relaciones comerciales con contratos a medida (Bs 900–1.500 Artistas / Bs 1.800–3.000 Sellos).',
+      waMsg: 'Hola Rodrigo, quiero cotizar: 07. Contratos de la Industria Musical — Redacción/Revisión privada (Bs 900 – 1.500 Artistas / Bs 1.800 – 3.000 Sellos).'
     },
     {
       num: '08',
       div: 'div-2',
       divShort: 'DIVISIÓN II',
       quoteId: 'srv-08',
-      badge: 'SERVICIO 08 // DIVISIÓN II — PROPIEDAD INTELECTUAL, MARCAS Y CONTRATOS',
+      badge: 'SERVICIO 08 // DIVISIÓN II — SENAPI & CONTRATOS',
       priceTag: 'Bs 750 – 1.200',
       img: 'assets/services/s08.webp',
       title: 'Estructura de Regalías y Gestión Colectiva',
@@ -886,7 +1281,11 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dockPrice) dockPrice.textContent = s.priceTag;
       if (cflowDockCheck) {
         cflowDockCheck.dataset.quoteId = s.quoteId;
-        cflowDockCheck.checked = selectedIds.has(s.quoteId);
+        cflowDockCheck.checked = selectedMap.has(s.quoteId);
+        const lblTxt = cflowDockCheck.closest('.quote-toggle')?.querySelector('.quote-toggle__txt');
+        if (lblTxt) {
+          lblTxt.textContent = selectedMap.has(s.quoteId) ? 'Agregado ✓' : '+ Agregar a mi cotización';
+        }
       }
     }
     if (dockWa && centerCard.dataset.wa) dockWa.href = centerCard.dataset.wa;
