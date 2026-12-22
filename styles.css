@@ -48,7 +48,7 @@ body {
   font-size: 14.5px;
   line-height: 1.6;
   background:
-    radial-gradient(ellipse 75% 420px at 50% 4%, rgba(212, 175, 55, 0.14) 0%, rgba(50, 50, 60, 0.26) 46%, rgba(18, 18, 22, 0.18) 68%, transparent 90%),
+    radial-gradient(ellipse 72% 480px at 50% 0%, rgba(212, 175, 55, 0.11) 0%, rgba(22, 22, 28, 0.35) 48%, transparent 82%),
     var(--bg-outer);
   color: var(--text-main);
   overflow-x: hidden;
@@ -432,6 +432,19 @@ code {
   align-items: end;
 }
 
+/* Full-bleed seamless studio backlight behind portrait (no visible rectangle edges) */
+.hero__poster::before {
+  content: "";
+  position: absolute;
+  inset: -4% -6% 0;
+  background:
+    radial-gradient(circle 340px at 50% 46%, rgba(226, 190, 78, 0.14) 0%, rgba(212, 175, 55, 0.04) 48%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+  animation: heroAuraPulse 5.6s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
 .hero__masthead {
   grid-column: 1 / -1;
   grid-row: 1;
@@ -468,46 +481,26 @@ code {
   align-items: flex-end;
 }
 
-/* Zero-filter GPU radial studio spotlight behind Rodrigo */
-.hero__subject::before {
-  content: "";
-  position: absolute;
-  inset: 4% 0% 2%;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(212, 175, 55, 0.16) 0%, rgba(56, 56, 68, 0.54) 36%, rgba(24, 24, 30, 0.28) 64%, transparent 74%);
-  z-index: -2;
-  pointer-events: none;
-  animation: heroAuraPulse 5.2s ease-in-out infinite alternate;
-  will-change: transform, opacity;
-}
-
-.hero__subject::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 0;
-  height: 22%;
-  background: linear-gradient(180deg, transparent 0%, rgba(7, 7, 9, 0.76) 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-
 .hero__vinyl-aura {
   position: absolute;
-  top: 4%;
-  width: 350px;
-  height: 350px;
-  color: rgba(226, 190, 78, 0.22);
-  z-index: -1;
+  top: 2%;
+  width: 360px;
+  height: 360px;
+  color: rgba(226, 190, 78, 0.18);
+  z-index: 0;
   pointer-events: none;
   animation: vinylSlowSpin 48s linear infinite;
   will-change: transform;
 }
 
 .hero__subject img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: auto;
+  filter: contrast(1.03) saturate(1.02);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.52) 91%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, rgba(0, 0, 0, 0.52) 91%, transparent 100%);
 }
 
 .hero__left {
@@ -3256,23 +3249,29 @@ body.has-quote-dock .scroll-top-btn {
   .hero__poster {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto auto;
+    align-items: start;
   }
 
   .hero__subject {
     grid-column: 1 / -1;
     grid-row: 1 / 3;
-    max-width: 325px;
-    margin-top: 1.8rem;
+    max-width: 335px;
+    margin-top: 2.35rem;
+    padding-bottom: 0.45rem;
   }
 
   .hero__left {
     grid-column: 1;
     grid-row: 3;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
   }
 
   .hero__right {
     grid-column: 2;
     grid-row: 3;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--line);
   }
 
   .split-matrix,
@@ -3433,12 +3432,22 @@ body.has-quote-dock .scroll-top-btn {
     grid-template-columns: 1fr;
   }
 
+  .hero__subject {
+    margin-top: 1.5rem;
+    max-width: 300px;
+  }
+
   .hero__left,
   .hero__right {
     grid-column: 1;
     grid-row: auto;
     align-items: flex-start;
     padding-block: 0.9rem;
+    border-top: 0;
+  }
+
+  .hero__left {
+    border-top: 1px solid var(--line);
   }
 
   .hero__origin-copy {
@@ -3854,8 +3863,8 @@ body.has-quote-dock .scroll-top-btn {
   }
 
   .hero__meta,
+  .hero__poster::before,
   .hero__subject,
-  .hero__subject::before,
   .hero__vinyl-aura,
   .live-dot::after,
   .hero__left,
