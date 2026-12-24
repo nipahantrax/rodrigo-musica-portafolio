@@ -266,6 +266,15 @@ document.addEventListener('DOMContentLoaded', () => {
     return buildWhatsAppUrl(msg);
   }
 
+  const SENAPI_FEAT_IMAGES = {
+    'senapi-01': 'assets/services/s05.webp',
+    'senapi-13': 'assets/services/s06.webp',
+    'senapi-12': 'assets/services/s08.webp',
+    'senapi-14': 'assets/packages/pkg-02.webp',
+    'senapi-07': 'assets/services/s07.webp',
+    'senapi-22': 'assets/divisions/card-02.webp'
+  };
+
   function renderSenapiFeatured() {
     if (!senapiFeaturedGrid) return;
     const regimeText = REGIME_LABELS[activeRegime];
@@ -279,18 +288,20 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((s) => {
         const rate = getSenapiDisplayRate(s, activeRegime);
         const isAdded = selectedMap.has(s.id);
+        const imgSrc = SENAPI_FEAT_IMAGES[s.id] || 'assets/divisions/card-02.webp';
         const waHref = buildServiceWaHref(s.shortTitle, rate.label, `Régimen ${regimeText} • Todo Incluido`);
         return `
           <article class="senapi-feat-card ${isAdded ? 'is-selected' : ''}" data-quote-id="${s.id}">
-            <div>
+            <div class="senapi-feat-card__media">
+              <img src="${imgSrc}" alt="${s.shortTitle}" width="480" height="270" loading="lazy" decoding="async" />
+              <span class="senapi-num-pill">TRÁMITE #${String(s.num).padStart(2, '0')}</span>
+              <span class="senapi-media-price">${rate.label}</span>
+            </div>
+            <div class="senapi-feat-card__body">
               <div class="senapi-feat-card__top">
-                <span class="senapi-num-pill">TRÁMITE #${String(s.num).padStart(2, '0')}</span>
-                <div>
-                  <div class="senapi-price-strong">${rate.label}</div>
-                  ${rate.note ? `<span class="senapi-price-subnote">${rate.note}</span>` : ''}
-                </div>
+                <h4>${s.shortTitle}</h4>
+                ${rate.note ? `<span class="senapi-price-subnote">${rate.note}</span>` : ''}
               </div>
-              <h4>${s.shortTitle}</h4>
               <p>${s.includes}</p>
             </div>
             <div class="senapi-card-actions">
@@ -303,6 +314,8 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
       })
       .join('');
+
+    if (typeof syncSenapiFeatCarousel === 'function') syncSenapiFeatCarousel();
   }
 
   function renderSenapiCategoryPills() {
@@ -1311,12 +1324,186 @@ document.addEventListener('DOMContentLoaded', () => {
     visibleCards =
       filterKey === 'all'
         ? [...allCards]
-        : allCards.filter((c) => c.dataset.div === filterKey);
+        : filterKey === 'div-3-4'
+          ? allCards.filter((c) => c.dataset.div === 'div-3' || c.dataset.div === 'div-4')
+          : allCards.filter((c) => c.dataset.div === filterKey);
 
     activePos = 0;
     buildDots();
     renderCoverflow();
   }
+
+  /* ==========================================================================
+     7. HORIZONTAL SNAP CAROUSELS (PAQUETES + DESTACADOS SENAPI) & HUB TABS
+     ========================================================================== */
+  function createHorizontalCarousel({ trackEl, prevBtn, nextBtn, dotsEl, counterEl, labelPrefix }) {
+    if (!trackEl) return () => {};
+    let currentIdx = 0;
+
+    const getItems = () => Array.from(trackEl.children);
+
+    const updateUI = () => {
+      const items = getItems();
+      const total = items.length;
+      if (!total) return;
+      if (counterEl) counterEl.textContent = `${pad2(currentIdx + 1)} / ${pad2(total)}`;
+      if (dotsEl) {
+        dotsEl.querySelectorAll('.mini-dot').forEach((d, idx) => {
+          d.classList.toggle('is-active', idx === currentIdx);
+        });
+      }
+    };
+
+    const scrollToIndex = (idx) => {
+      const items = getItems();
+      if (!items.length) return;
+      const wrapped = ((idx % items.length) + items.length) % items.length;
+      currentIdx = wrapped;
+      const target = items[wrapped];
+      const leftPos = target.offsetLeft - trackEl.offsetLeft;
+      trackEl.scrollTo({ left: Math.max(0, leftPos), behavior: prefersReduced ? 'auto' : 'smooth' });
+      updateUI();
+    };
+
+    const rebuild = () => {
+      const items = getItems();
+      if (dotsEl) {
+        dotsEl.innerHTML = items
+          .map(
+            (_, idx) =>
+              `<button type="button" class="mini-dot${idx === currentIdx ? ' is-active' : ''}" aria-label="${labelPrefix} ${idx + 1}"></button>`
+          )
+          .join('');
+        dotsEl.querySelectorAll('.mini-dot').forEach((dot, idx) => {
+          dot.addEventListener('click', () => scrollToIndex(idx));
+        });
+      }
+      updateUI();
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollToIndex(currentIdx - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollToIndex(currentIdx + 1));
+
+    let scrollTimer = null;
+    trackEl.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          const items = getItems();
+          if (!items.length) return;
+          const scrollLeft = trackEl.scrollLeft;
+          let bestIdx = 0;
+          let bestDist = Infinity;
+          items.forEach((item, idx) => {
+            const dist = Math.abs(item.offsetLeft - trackEl.offsetLeft - scrollLeft);
+            if (dist < bestDist) {
+              bestDist = dist;
+              bestIdx = idx;
+            }
+          });
+          currentIdx = bestIdx;
+          updateUI();
+        }, 60);
+      },
+      { passive: true }
+    );
+
+    rebuild();
+    return rebuild;
+  }
+
+  const syncPkgCarousel = createHorizontalCarousel({
+    trackEl: document.getElementById('packagesGrid'),
+    prevBtn: document.getElementById('pkgPrev'),
+    nextBtn: document.getElementById('pkgNext'),
+    dotsEl: document.getElementById('pkgDots'),
+    counterEl: document.getElementById('pkgCounter'),
+    labelPrefix: 'Ver paquete'
+  });
+
+  var syncSenapiFeatCarousel = createHorizontalCarousel({
+    trackEl: senapiFeaturedGrid,
+    prevBtn: document.getElementById('senapiFeatPrev'),
+    nextBtn: document.getElementById('senapiFeatNext'),
+    dotsEl: document.getElementById('senapiFeatDots'),
+    counterEl: document.getElementById('senapiFeatCounter'),
+    labelPrefix: 'Ver trámite'
+  });
+
+  const hubTabs = Array.from(document.querySelectorAll('.hub-tab[data-hub-tab]'));
+  const hubPanels = Array.from(document.querySelectorAll('.hub-panel[data-hub-panel]'));
+  const senapiSubTabs = Array.from(document.querySelectorAll('.senapi-subtab[data-senapi-sub]'));
+  const senapiSubPanels = Array.from(document.querySelectorAll('.senapi-subpanel[data-senapi-panel]'));
+
+  function setSenapiSubTab(subKey) {
+    senapiSubTabs.forEach((btn) => {
+      const act = btn.dataset.senapiSub === subKey;
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+    senapiSubPanels.forEach((panel) => {
+      const act = panel.dataset.senapiPanel === subKey;
+      panel.classList.toggle('is-active', act);
+      panel.hidden = !act;
+    });
+    if (subKey === 'featured' && typeof syncSenapiFeatCarousel === 'function') {
+      requestAnimationFrame(() => syncSenapiFeatCarousel());
+    }
+  }
+
+  function openHubTab(tabKey, opts = {}) {
+    const targetPanel = tabKey === 'music' || tabKey === 'ar' ? 'carousel' : tabKey;
+
+    hubTabs.forEach((btn) => {
+      const act = btn.dataset.hubTab === tabKey;
+      btn.classList.toggle('is-active', act);
+      btn.setAttribute('aria-selected', String(act));
+    });
+
+    hubPanels.forEach((panel) => {
+      const act = panel.dataset.hubPanel === targetPanel;
+      panel.classList.toggle('is-active', act);
+      panel.hidden = !act;
+    });
+
+    if (tabKey === 'music') {
+      applyFilter('div-1');
+    } else if (tabKey === 'ar') {
+      applyFilter('div-3-4');
+    } else if (tabKey === 'carousel') {
+      applyFilter(opts.filter || 'all');
+    } else if (tabKey === 'packages') {
+      requestAnimationFrame(() => syncPkgCarousel());
+    } else if (tabKey === 'senapi') {
+      setSenapiSubTab(opts.senapiSub || 'featured');
+    }
+
+    if (opts.scrollToHub) {
+      const hubEl = document.getElementById('servicios');
+      if (hubEl) hubEl.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  hubTabs.forEach((btn) => {
+    btn.addEventListener('click', () => openHubTab(btn.dataset.hubTab || 'carousel'));
+  });
+
+  senapiSubTabs.forEach((btn) => {
+    btn.addEventListener('click', () => setSenapiSubTab(btn.dataset.senapiSub || 'featured'));
+  });
+
+  document.querySelectorAll('[data-open-hub]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const tabKey = link.getAttribute('data-open-hub');
+      const senapiSub = link.getAttribute('data-open-senapi-sub') || 'featured';
+      const filterKey = link.getAttribute('data-jump-filter') || undefined;
+      if (tabKey) {
+        e.preventDefault();
+        openHubTab(tabKey, { senapiSub, filter: filterKey, scrollToHub: true });
+      }
+    });
+  });
 
   allCards.forEach((card) => {
     card.addEventListener('click', (e) => {
@@ -1371,14 +1558,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   catTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      applyFilter(tab.dataset.filter || 'all');
-    });
-  });
-
-  document.querySelectorAll('[data-jump-filter]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const divKey = link.getAttribute('data-jump-filter');
-      if (divKey) applyFilter(divKey);
+      const fk = tab.dataset.filter || 'all';
+      const mappedHub = fk === 'div-1' ? 'music' : fk === 'div-3' || fk === 'div-4' ? 'ar' : 'carousel';
+      hubTabs.forEach((hb) => {
+        const act = hb.dataset.hubTab === mappedHub;
+        hb.classList.toggle('is-active', act);
+        hb.setAttribute('aria-selected', String(act));
+      });
+      applyFilter(fk);
     });
   });
 

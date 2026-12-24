@@ -73,9 +73,10 @@
         <nav class="hero__nav" aria-label="Navegación principal">
           <a href="#pilares">PILARES</a>
           <a href="#redes">SELLO &amp; REDES</a>
-          <a href="#paquetes">PAQUETES</a>
-          <a href="#servicios">SERVICIOS (13)</a>
-          <a href="#tarifario-senapi">SENAPI (37)</a>
+          <a href="#servicios" data-open-hub="packages">PAQUETES</a>
+          <a href="#servicios" data-open-hub="carousel">SERVICIOS (13)</a>
+          <a href="#servicios" data-open-hub="senapi">SENAPI (37)</a>
+          <a href="#servicios" data-open-hub="senapi" data-open-senapi-sub="private">CONTRATOS</a>
           <a href="#cotizador">COTIZADOR</a>
           <a
             href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20vengo%20de%20tu%20portafolio%20oficial%20y%20quiero%20iniciar%20una%20consulta."
@@ -199,7 +200,7 @@
           <span>DIVISIONES INSIGNIA</span>
           <i class="star" aria-hidden="true">&#10022;</i>
         </div>
-        <a href="#paquetes" class="frame-link">
+        <a href="#servicios" class="frame-link" data-open-hub="packages">
           <span>VER PAQUETES &amp; TARIFAS BS</span>
           <span aria-hidden="true">&longrightarrow;</span>
         </a>
@@ -215,7 +216,7 @@
             </div>
           </div>
 
-          <a href="#servicios" class="trio-card__preview" data-jump-filter="div-1">
+          <a href="#servicios" class="trio-card__preview" data-open-hub="music" data-jump-filter="div-1">
             <img
               src="assets/divisions/card-01.webp"
               alt="Producción de beats urbanos, consola de estudio y micrófono de condensador"
@@ -245,7 +246,7 @@
             </div>
           </div>
 
-          <a href="#servicios" class="trio-card__preview" data-jump-filter="div-2">
+          <a href="#servicios" class="trio-card__preview" data-open-hub="senapi">
             <img
               src="assets/divisions/card-02.webp"
               alt="Vinilo dubplate maestro dorado y contratos de la industria musical"
@@ -275,7 +276,7 @@
             </div>
           </div>
 
-          <a href="#servicios" class="trio-card__preview" data-jump-filter="div-3">
+          <a href="#servicios" class="trio-card__preview" data-open-hub="ar" data-jump-filter="div-3-4">
             <img
               src="assets/divisions/card-03.webp"
               alt="Discos de oro y platino A&R junto a distribución y booking"
@@ -410,26 +411,138 @@
       </section>
 
       <!-- ====================================================================
-           2A. BLOQUE A: PAQUETES ESTRATÉGICOS "LLAVE EN MANO" (TODO INCLUIDO)
+           2. HUB UNIFICADO POR PESTAÑAS & CARRUSELES (CERO SCROLL INFINITO)
            ==================================================================== -->
-      <section class="packages-section reveal-block" id="paquetes">
-        <div class="section-band-head">
-          <div>
+      <section class="services-hub reveal-block" id="servicios" aria-label="Catálogo unificado de servicios por pestañas">
+        <div class="hub-master-bar">
+          <div class="hub-master-bar__head">
             <div class="frame-title">
-              <span>PAQUETES ESTRATÉGICOS &ldquo;LLAVE EN MANO&rdquo; (TARIFA ÚNICA TODO INCLUIDO)</span>
+              <span>EXPLORA POR TIPO DE SERVICIO (VISTA CARRUSEL INTERACTIVA)</span>
               <i class="star" aria-hidden="true">&#10022;</i>
             </div>
-            <p class="section-subcopy">
-              Soluciones cerradas sin desgloses ni costos ocultos: cada tarifa cubre integralmente producción, trámites legales, gestión y entregables finales en Bolivianos (<code>Bs</code>).
-            </p>
+            <span class="hub-compact-badge">CERO SCROLL INFINITO &bull; TODO INCLUIDO EN BS</span>
           </div>
-          <a href="#cotizador" class="frame-link">
-            <span>ARMAR COTIZACIÓN PERSONALIZADA</span>
-            <span aria-hidden="true">&longrightarrow;</span>
-          </a>
+
+          <div class="hub-tabs" id="hubTabs" role="tablist" aria-label="Secciones principales de servicios">
+            <button type="button" class="hub-tab is-active" data-hub-tab="carousel" role="tab" aria-selected="true">
+              <span class="hub-tab__icon" aria-hidden="true">&#10022;</span>
+              <span>TODOS EN CARRUSEL (13)</span>
+            </button>
+            <button type="button" class="hub-tab" data-hub-tab="packages" role="tab" aria-selected="false">
+              <span class="hub-tab__icon" aria-hidden="true">&#9670;</span>
+              <span>PAQUETES LLAVE EN MANO (4)</span>
+            </button>
+            <button type="button" class="hub-tab" data-hub-tab="music" role="tab" aria-selected="false">
+              <span class="hub-tab__icon" aria-hidden="true">&#9835;</span>
+              <span>PRODUCCIÓN &amp; BEATS (4)</span>
+            </button>
+            <button type="button" class="hub-tab" data-hub-tab="senapi" role="tab" aria-selected="false">
+              <span class="hub-tab__icon" aria-hidden="true">&#9878;</span>
+              <span>SENAPI (37) &amp; CONTRATOS</span>
+            </button>
+            <button type="button" class="hub-tab" data-hub-tab="ar" role="tab" aria-selected="false">
+              <span class="hub-tab__icon" aria-hidden="true">&#9672;</span>
+              <span>A&amp;R, BOOKING &amp; EPK (5)</span>
+            </button>
+          </div>
         </div>
 
-        <div class="packages-grid" id="packagesGrid">
+        <!-- PANEL 1: CARRUSEL 3D DE SERVICIOS (TODOS / MÚSICA / A&R & EPK) -->
+        <div class="hub-panel is-active" id="hubPanelCarousel" data-hub-panel="carousel" role="tabpanel">
+          <div class="cflow-section">
+            <div class="catalog-header">
+              <div class="catalog-header__top">
+                <div class="frame-title">
+                  <span>ARQUITECTURA VISUAL 3D (04 DIVISIONES &bull; 13 LÍNEAS)</span>
+                  <i class="star" aria-hidden="true">&#10022;</i>
+                </div>
+                <div class="cflow-header-meta">
+                  <span class="cflow-hint-pill">TOCA O DESLIZA &bull; VER FICHA Y PRECIO &#8635;</span>
+                  <div class="cflow-counter">
+                    <code id="cflowCounter">01 / 13</code>
+                  </div>
+                </div>
+              </div>
+
+              <div class="catalog-tabs" role="tablist" aria-label="Filtrar servicios por división">
+                <button type="button" class="cat-tab glow-btn is-active" data-filter="all" role="tab" aria-selected="true">TODOS (13)</button>
+                <button type="button" class="cat-tab glow-btn" data-filter="div-1" role="tab" aria-selected="false">01. PRODUCCIÓN &amp; BEATS (4)</button>
+                <button type="button" class="cat-tab glow-btn" data-filter="div-2" role="tab" aria-selected="false">02. SENAPI &amp; CONTRATOS (4)</button>
+                <button type="button" class="cat-tab glow-btn" data-filter="div-3" role="tab" aria-selected="false">03. A&amp;R &amp; DISTRIBUCIÓN (3)</button>
+                <button type="button" class="cat-tab glow-btn" data-filter="div-4" role="tab" aria-selected="false">04. MARCA &amp; EPK WEB (2)</button>
+              </div>
+            </div>
+
+            <div class="cflow-stage" id="cflowStage">
+              <button type="button" class="cflow-arrow cflow-arrow--prev glow-btn" id="cflowPrev" aria-label="Servicio anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+
+              <div class="cflow-track" id="cflowTrack" role="region" aria-label="Carrusel 3D interactivo de los 13 servicios"></div>
+
+              <button type="button" class="cflow-arrow cflow-arrow--next glow-btn" id="cflowNext" aria-label="Siguiente servicio">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+
+              <div class="cflow-dots" id="cflowDots" aria-label="Selector rápido de servicio"></div>
+            </div>
+
+            <div class="cflow-dock" id="cflowDock">
+              <div class="cflow-dock__copy">
+                <code id="cflowDockBadge">SERVICIO 01 // DIVISIÓN I</code>
+                <h3 id="cflowDockTitle">Creación de Beats e Instrumentales</h3>
+                <p id="cflowDockDesc">Producción de instrumentales originales a medida (custom beats) por género y concepto sonoro, bajo modalidad de cesión total (full buyout) o coautoría editorial (splits).</p>
+              </div>
+              <div class="cflow-dock__actions">
+                <span class="dock-price-chip" id="cflowDockPrice">Bs 800 – 3.500</span>
+                <label class="quote-toggle" id="cflowDockQuoteWrap">
+                  <input type="checkbox" class="quote-check" id="cflowDockCheck" data-quote-id="srv-01" />
+                  <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
+                </label>
+                <button type="button" class="oval-pill glow-btn" id="cflowFlipBtn">
+                  <span>VER FICHA (QUÉ ES &bull; POR QUÉ)</span>
+                  <i class="star" aria-hidden="true">&#8635;</i>
+                </button>
+                <a
+                  href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20me%20interesa%20consultar%20Creaci%C3%B3n%20de%20Beats%20e%20Instrumentales."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="oval-pill oval-pill--luminous glow-btn"
+                  id="cflowDockWa"
+                >
+                  <span>WHATSAPP DIRECTO</span>
+                  <i class="star" aria-hidden="true">&#10022;</i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PANEL 2: PAQUETES ESTRATÉGICOS EN CARRUSEL CON IMÁGENES -->
+        <div class="hub-panel" id="hubPanelPackages" data-hub-panel="packages" role="tabpanel" hidden>
+          <section class="packages-section" id="paquetes">
+            <div class="section-band-head">
+              <div>
+                <div class="frame-title">
+                  <span>PAQUETES ESTRATÉGICOS &ldquo;LLAVE EN MANO&rdquo; (TARIFA ÚNICA TODO INCLUIDO)</span>
+                  <i class="star" aria-hidden="true">&#10022;</i>
+                </div>
+                <p class="section-subcopy">
+                  Soluciones cerradas en formato carrusel sin desgloses ocultos: producción fonográfica, registro SENAPI y entregables finales en <code>Bs</code>.
+                </p>
+              </div>
+              <div class="mini-carousel-controls">
+                <code class="mini-carousel-counter" id="pkgCounter">01 / 04</code>
+                <button type="button" class="mini-nav-btn" id="pkgPrev" aria-label="Paquete anterior">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <button type="button" class="mini-nav-btn" id="pkgNext" aria-label="Siguiente paquete">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="packages-grid pkg-carousel-track" id="packagesGrid">
           <!-- Renderizado en DOM para acceso inmediato SEO & rendimiento -->
           <article class="pkg-card" data-quote-id="pkg-lanzamiento">
             <div class="pkg-card__media">
@@ -585,188 +698,144 @@
               </div>
             </div>
           </article>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           2B. ARQUITECTURA VISUAL 3D (CARRUSEL 04 DIVISIONES • 13 LÍNEAS)
-           ==================================================================== -->
-      <section class="cflow-section reveal-block" id="servicios">
-        <div class="catalog-header">
-          <div class="catalog-header__top">
-            <div class="frame-title">
-              <span>ARQUITECTURA COMPLETA DE SERVICIOS (04 DIVISIONES &bull; 13 LÍNEAS)</span>
-              <i class="star" aria-hidden="true">&#10022;</i>
             </div>
-            <div class="cflow-header-meta">
-              <span class="cflow-hint-pill">TOCA O DESLIZA &bull; VER FICHA Y PRECIO &#8635;</span>
-              <div class="cflow-counter">
-                <code id="cflowCounter">01 / 13</code>
+            <div class="mini-carousel-dots" id="pkgDots" aria-label="Ir al paquete"></div>
+          </section>
+        </div>
+
+        <!-- PANEL 3: PROPIEDAD INTELECTUAL SENAPI (37) + CONTRATOS PRIVADOS CON SUB-PESTAÑAS Y CARRUSEL -->
+        <div class="hub-panel" id="hubPanelSenapi" data-hub-panel="senapi" role="tabpanel" hidden>
+          <section class="senapi-hub" id="tarifario-senapi">
+            <div class="senapi-hub__head">
+              <div class="senapi-hub__title-wrap">
+                <div class="frame-title">
+                  <span>PROPIEDAD INTELECTUAL &amp; TRÁMITES SENAPI (37 SERVICIOS TODO INCLUIDO)</span>
+                  <i class="star" aria-hidden="true">&#10022;</i>
+                </div>
+                <p class="section-subcopy">
+                  Cambia de pestaña entre los destacados en carrusel con imágenes, el buscador de los 37 trámites o contratos privados.
+                </p>
+              </div>
+
+              <div class="senapi-regime-switch-wrap">
+                <span class="regime-caption">RÉGIMEN DE TARIFA APLICABLE</span>
+                <div class="regime-switch" role="tablist" aria-label="Switch principal de tarifa Nacional o Extranjero">
+                  <button type="button" class="regime-switch__btn is-active" data-regime="national" role="tab" aria-selected="true">
+                    <span aria-hidden="true">&#127463;&#127476;</span> Tarifa Nacional (Bolivia)
+                  </button>
+                  <button type="button" class="regime-switch__btn" data-regime="foreign" role="tab" aria-selected="false">
+                    <span aria-hidden="true">&#127758;</span> Tarifa Extranjero
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="catalog-tabs" role="tablist" aria-label="Filtrar servicios por división">
-            <button type="button" class="cat-tab glow-btn is-active" data-filter="all" role="tab" aria-selected="true">TODOS (13)</button>
-            <button type="button" class="cat-tab glow-btn" data-filter="div-1" role="tab" aria-selected="false">01. PRODUCCIÓN &amp; BEATS (4)</button>
-            <button type="button" class="cat-tab glow-btn" data-filter="div-2" role="tab" aria-selected="false">02. SENAPI &amp; CONTRATOS (4)</button>
-            <button type="button" class="cat-tab glow-btn" data-filter="div-3" role="tab" aria-selected="false">03. A&amp;R &amp; DISTRIBUCIÓN (3)</button>
-            <button type="button" class="cat-tab glow-btn" data-filter="div-4" role="tab" aria-selected="false">04. MARCA &amp; EPK WEB (2)</button>
-          </div>
-        </div>
-
-        <div class="cflow-stage" id="cflowStage">
-          <button type="button" class="cflow-arrow cflow-arrow--prev glow-btn" id="cflowPrev" aria-label="Servicio anterior">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
-          </button>
-
-          <div class="cflow-track" id="cflowTrack" role="region" aria-label="Carrusel 3D interactivo de los 13 servicios"></div>
-
-          <button type="button" class="cflow-arrow cflow-arrow--next glow-btn" id="cflowNext" aria-label="Siguiente servicio">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
-          </button>
-
-          <div class="cflow-dots" id="cflowDots" aria-label="Selector rápido de servicio"></div>
-        </div>
-
-        <div class="cflow-dock" id="cflowDock">
-          <div class="cflow-dock__copy">
-            <code id="cflowDockBadge">SERVICIO 01 // DIVISIÓN I</code>
-            <h3 id="cflowDockTitle">Creación de Beats e Instrumentales</h3>
-            <p id="cflowDockDesc">Producción de instrumentales originales a medida (custom beats) por género y concepto sonoro, bajo modalidad de cesión total (full buyout) o coautoría editorial (splits).</p>
-          </div>
-          <div class="cflow-dock__actions">
-            <span class="dock-price-chip" id="cflowDockPrice">Bs 800 – 3.500</span>
-            <label class="quote-toggle" id="cflowDockQuoteWrap">
-              <input type="checkbox" class="quote-check" id="cflowDockCheck" data-quote-id="srv-01" />
-              <span class="quote-toggle__txt">+ Agregar a mi cotización</span>
-            </label>
-            <button type="button" class="oval-pill glow-btn" id="cflowFlipBtn">
-              <span>VER FICHA (QUÉ ES &bull; POR QUÉ)</span>
-              <i class="star" aria-hidden="true">&#8635;</i>
-            </button>
-            <a
-              href="https://wa.me/59176264631?text=Hola%20Rodrigo%2C%20me%20interesa%20consultar%20Creaci%C3%B3n%20de%20Beats%20e%20Instrumentales."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="oval-pill oval-pill--luminous glow-btn"
-              id="cflowDockWa"
-            >
-              <span>WHATSAPP DIRECTO</span>
-              <i class="star" aria-hidden="true">&#10022;</i>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ====================================================================
-           2C. PROPIEDAD INTELECTUAL & TRÁMITES SENAPI (37 SERVICIOS TODO INCLUIDO)
-           ==================================================================== -->
-      <section class="senapi-hub reveal-block" id="tarifario-senapi">
-        <div class="senapi-hub__head">
-          <div class="senapi-hub__title-wrap">
-            <div class="frame-title">
-              <span>PROPIEDAD INTELECTUAL &amp; TRÁMITES SENAPI (37 SERVICIOS TODO INCLUIDO)</span>
-              <i class="star" aria-hidden="true">&#10022;</i>
-            </div>
-            <p class="section-subcopy">
-              Catálogo integral unificado para Derecho de Autor, Marcas, Propiedad Industrial, Patentes, Indicaciones Geográficas e Infracciones ante SENAPI en Bolivia.
-            </p>
-          </div>
-
-          <div class="senapi-regime-switch-wrap">
-            <span class="regime-caption">RÉGIMEN DE TARIFA APLICABLE</span>
-            <div class="regime-switch" role="tablist" aria-label="Switch principal de tarifa Nacional o Extranjero">
-              <button type="button" class="regime-switch__btn is-active" data-regime="national" role="tab" aria-selected="true">
-                <span aria-hidden="true">&#127463;&#127476;</span> Tarifa Nacional (Bolivia)
-              </button>
-              <button type="button" class="regime-switch__btn" data-regime="foreign" role="tab" aria-selected="false">
-                <span aria-hidden="true">&#127758;</span> Tarifa Extranjero
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Banner LLave en Mano con Escudo Dorado -->
-        <div class="turnkey-banner" role="note">
-          <span class="turnkey-banner__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path d="M12 2.5l7.5 3v5.8c0 5.1-3.2 9.1-7.5 10.7-4.3-1.6-7.5-5.6-7.5-10.7V5.5l7.5-3z" />
-              <path d="M9 12.2l2.1 2.1L15.4 10" />
-            </svg>
-          </span>
-          <p>
-            <strong>Tarifas Finales Todo Incluido (Llave en Mano):</strong> Todos los precios ya incluyen tasas oficiales de SENAPI, publicación en la Gaceta Oficial de Bolivia (cuando corresponde), armado documental y gestión legal integral hasta la conclusión del trámite. Sin cobros ocultos ni pagos extra.
-          </p>
-        </div>
-
-        <!-- Bloque Destacado: Los 6 Trámites Más Solicitados -->
-        <div class="senapi-featured-block">
-          <div class="senapi-subhead">
-            <h3>LOS 6 TRÁMITES MÁS SOLICITADOS</h3>
-            <code id="senapiRegimeTag">RÉGIMEN ACTIVO: NACIONAL (BOLIVIA)</code>
-          </div>
-          <div class="senapi-featured-grid" id="senapiFeaturedGrid">
-            <!-- Renderizado dinámicamente desde SENAPI_DATA (Single Source of Truth) -->
-          </div>
-        </div>
-
-        <!-- Catálogo Completo Desplegable: 37 Trámites por Categoría + Buscador -->
-        <div class="senapi-catalog-block" id="catalogo-senapi-37">
-          <div class="senapi-catalog-bar">
-            <div>
-              <h3>VER LOS 37 TRÁMITES SENAPI POR CATEGORÍA</h3>
-              <p>Explora las 6 categorías o filtra al instante sin distinción de tildes.</p>
-            </div>
-
-            <div class="senapi-search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-3.5-3.5" />
-              </svg>
-              <input
-                type="search"
-                id="senapiSearchInput"
-                placeholder="Buscar trámite: marca, música, software, patente, oposición..."
-                aria-label="Buscar trámite SENAPI"
-              />
-              <button type="button" class="senapi-search-clear" id="senapiSearchClear" aria-label="Limpiar búsqueda" hidden>&times;</button>
-            </div>
-          </div>
-
-          <div class="senapi-cat-pills" id="senapiCatPills" role="tablist" aria-label="Acceso rápido por categoría SENAPI">
-            <!-- Pestañas rápidas por categoría -->
-          </div>
-
-          <div class="senapi-accordions" id="senapiAccordions">
-            <!-- 6 acordeones desplegables renderizados desde SENAPI_DATA -->
-          </div>
-        </div>
-
-        <!-- Sub-bloque al pie: Asesoría y Contratos Privados (No registrales) -->
-        <div class="private-legal-block" id="asesoria-privada">
-          <div class="private-legal-head">
-            <div>
-              <span class="private-kicker">SUB-BLOQUE COMPLEMENTARIO // NO REGISTRAL</span>
-              <h3>Asesoría y Contratos Privados (No registrales)</h3>
+            <div class="turnkey-banner" role="note">
+              <span class="turnkey-banner__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                  <path d="M12 2.5l7.5 3v5.8c0 5.1-3.2 9.1-7.5 10.7-4.3-1.6-7.5-5.6-7.5-10.7V5.5l7.5-3z" />
+                  <path d="M9 12.2l2.1 2.1L15.4 10" />
+                </svg>
+              </span>
               <p>
-                Diferenciados de la inscripción registral ante SENAPI (<code>Bs 650 / Bs 1.200</code>): redacción jurídica privada, revisión contractual y estrategia A&amp;R.
+                <strong>Tarifas Finales Todo Incluido (Llave en Mano):</strong> Todos los precios ya incluyen tasas oficiales de SENAPI, publicación en la Gaceta Oficial de Bolivia (cuando corresponde), armado documental y gestión legal integral. Sin cobros ocultos.
               </p>
             </div>
 
-            <div class="profile-switch" role="tablist" aria-label="Perfil para Asesoría y Contratos Privados">
-              <button type="button" class="profile-switch__btn is-active" data-priv-profile="artist" role="tab" aria-selected="true">
-                Artistas &amp; Creadores
+            <!-- Sub-pestañas internas dentro de SENAPI para mantener la altura compacta -->
+            <div class="senapi-subtabs" id="senapiSubTabs" role="tablist" aria-label="Secciones dentro de Propiedad Intelectual">
+              <button type="button" class="senapi-subtab is-active" data-senapi-sub="featured" role="tab" aria-selected="true">
+                CARRUSEL DESTACADOS (6)
               </button>
-              <button type="button" class="profile-switch__btn" data-priv-profile="company" role="tab" aria-selected="false">
-                Empresas / Sellos
+              <button type="button" class="senapi-subtab" data-senapi-sub="catalog37" role="tab" aria-selected="false">
+                BUSCADOR 37 TRÁMITES
+              </button>
+              <button type="button" class="senapi-subtab" data-senapi-sub="private" role="tab" aria-selected="false">
+                CONTRATOS PRIVADOS (2)
               </button>
             </div>
-          </div>
 
-          <div class="private-legal-grid" id="privateLegalGrid">
-            <!-- Renderizado dinámicamente desde SENAPI_DATA.privateLegal -->
-          </div>
+            <!-- Sub-panel A: Carrusel Destacados SENAPI (6 con imágenes) -->
+            <div class="senapi-subpanel is-active" data-senapi-panel="featured">
+              <div class="senapi-featured-block">
+                <div class="senapi-subhead">
+                  <div>
+                    <h3>LOS 6 TRÁMITES MÁS SOLICITADOS (CARRUSEL)</h3>
+                    <code id="senapiRegimeTag">RÉGIMEN ACTIVO: NACIONAL (BOLIVIA)</code>
+                  </div>
+                  <div class="mini-carousel-controls">
+                    <code class="mini-carousel-counter" id="senapiFeatCounter">01 / 06</code>
+                    <button type="button" class="mini-nav-btn" id="senapiFeatPrev" aria-label="Trámite anterior">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+                    </button>
+                    <button type="button" class="mini-nav-btn" id="senapiFeatNext" aria-label="Siguiente trámite">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+                    </button>
+                  </div>
+                </div>
+                <div class="senapi-featured-grid senapi-carousel-track" id="senapiFeaturedGrid">
+                  <!-- Renderizado dinámicamente desde SENAPI_DATA en carrusel con imágenes -->
+                </div>
+                <div class="mini-carousel-dots" id="senapiFeatDots" aria-label="Ir al trámite destacado"></div>
+              </div>
+            </div>
+
+            <!-- Sub-panel B: Catálogo 37 Trámites (Buscador + Lista scrolleable contenida) -->
+            <div class="senapi-subpanel" data-senapi-panel="catalog37" hidden>
+              <div class="senapi-catalog-block" id="catalogo-senapi-37">
+                <div class="senapi-catalog-bar">
+                  <div>
+                    <h3>CATÁLOGO COMPLETO DE 37 TRÁMITES SENAPI</h3>
+                    <p>Explora las 6 categorías o filtra al instante sin distinción de tildes.</p>
+                  </div>
+
+                  <div class="senapi-search-box">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20l-3.5-3.5" />
+                    </svg>
+                    <input
+                      type="search"
+                      id="senapiSearchInput"
+                      placeholder="Buscar trámite: marca, música, software, patente, oposición..."
+                      aria-label="Buscar trámite SENAPI"
+                    />
+                    <button type="button" class="senapi-search-clear" id="senapiSearchClear" aria-label="Limpiar búsqueda" hidden>&times;</button>
+                  </div>
+                </div>
+
+                <div class="senapi-cat-pills" id="senapiCatPills" role="tablist" aria-label="Acceso rápido por categoría SENAPI"></div>
+
+                <div class="senapi-accordions senapi-accordions--contained" id="senapiAccordions"></div>
+              </div>
+            </div>
+
+            <!-- Sub-panel C: Asesoría y Contratos Privados (No registrales) -->
+            <div class="senapi-subpanel" data-senapi-panel="private" hidden>
+              <div class="private-legal-block" id="asesoria-privada">
+                <div class="private-legal-head">
+                  <div>
+                    <span class="private-kicker">SUB-BLOQUE COMPLEMENTARIO // NO REGISTRAL</span>
+                    <h3>Asesoría y Contratos Privados (No registrales)</h3>
+                    <p>
+                      Diferenciados de la inscripción registral ante SENAPI (<code>Bs 650 / Bs 1.200</code>): redacción jurídica privada, revisión contractual y estrategia A&amp;R.
+                    </p>
+                  </div>
+
+                  <div class="profile-switch" role="tablist" aria-label="Perfil para Asesoría y Contratos Privados">
+                    <button type="button" class="profile-switch__btn is-active" data-priv-profile="artist" role="tab" aria-selected="true">
+                      Artistas &amp; Creadores
+                    </button>
+                    <button type="button" class="profile-switch__btn" data-priv-profile="company" role="tab" aria-selected="false">
+                      Empresas / Sellos
+                    </button>
+                  </div>
+                </div>
+
+                <div class="private-legal-grid" id="privateLegalGrid"></div>
+              </div>
+            </div>
+          </section>
         </div>
       </section>
 

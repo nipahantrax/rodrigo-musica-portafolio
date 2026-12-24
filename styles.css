@@ -252,16 +252,13 @@ code {
   color: #f2c94c;
 }
 
-/* Defer offscreen layout/paint for lower sections */
-.packages-section,
-.cflow-section,
-.senapi-hub,
+/* Defer offscreen layout/paint only on un-tabbed lower sections */
 .quote-builder-section,
 .split-matrix,
 .endorsements,
 .closing-footer {
   content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
+  contain-intrinsic-size: auto 540px;
 }
 .closing-footer {
   content-visibility: auto;
@@ -3854,6 +3851,387 @@ body.has-quote-dock .scroll-top-btn {
   .brand-showcase__logos,
   .brand-social-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   SERVICES HUB: MASTER SECTION TABS + HORIZONTAL SNAP CAROUSELS (NO INFINITE SCROLL)
+   ========================================================================== */
+.services-hub {
+  border-bottom: 1px solid var(--line);
+  background: #09090B;
+}
+
+.hub-master-bar {
+  padding: 1.45rem 1.75rem 1.15rem;
+  border-bottom: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse 65% 110% at 50% 0%, rgba(212, 175, 55, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #121216 0%, #0b0b0f 100%);
+}
+
+.hub-master-bar__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.95rem;
+}
+
+.hub-compact-badge {
+  font-family: var(--font-mono);
+  font-size: 0.61rem;
+  letter-spacing: 0.1em;
+  color: #f6df87;
+  padding: 0.28rem 0.72rem;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: rgba(212, 175, 55, 0.08);
+  border-radius: 999px;
+}
+
+.hub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.hub-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid rgba(168, 168, 179, 0.22);
+  background: linear-gradient(155deg, #18181f 0%, #101014 100%);
+  color: var(--text-soft);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 180ms var(--ease-out), background 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.hub-tab__icon {
+  color: #d4af37;
+  font-size: 0.85rem;
+  line-height: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hub-tab:hover {
+    border-color: rgba(242, 201, 76, 0.55);
+    color: var(--text-main);
+  }
+}
+
+.hub-tab.is-active,
+.hub-tab[aria-selected="true"] {
+  background: linear-gradient(135deg, #f6df87 0%, #d4af37 100%);
+  border-color: #f6df87;
+  color: #09090B !important;
+  font-weight: 700 !important;
+  box-shadow: 0 10px 26px -10px rgba(212, 175, 55, 0.5);
+}
+
+.hub-tab.is-active .hub-tab__icon,
+.hub-tab[aria-selected="true"] .hub-tab__icon {
+  color: #09090B !important;
+}
+
+.hub-panel[hidden],
+.senapi-subpanel[hidden] {
+  display: none !important;
+}
+
+.hub-panel .packages-section,
+.hub-panel .cflow-section,
+.hub-panel .senapi-hub {
+  border-bottom: 0;
+}
+
+/* Shared Mini Carousel Controls (Arrows, Counter, Dots) */
+.mini-carousel-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.mini-carousel-counter {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: #f6df87;
+  padding: 0.34rem 0.72rem;
+  background: #141418;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 999px;
+}
+
+.mini-nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 190, 78, 0.42);
+  background: #16161c;
+  color: #f6df87;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), transform 130ms var(--ease-out);
+}
+
+.mini-nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mini-nav-btn:hover {
+    background: #d4af37;
+    color: #09090B;
+    border-color: #f6df87;
+  }
+}
+
+.mini-nav-btn:active {
+  transform: scale(0.95);
+}
+
+.mini-carousel-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.mini-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(168, 168, 179, 0.32);
+  cursor: pointer;
+  transition: width 200ms var(--ease-out), background-color 200ms var(--ease-out);
+}
+
+.mini-dot.is-active {
+  width: 24px;
+  background: #f2c94c;
+}
+
+/* Packages Horizontal Carousel Track */
+.packages-grid.pkg-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1.15rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 0.35rem;
+}
+
+.packages-grid.pkg-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.packages-grid.pkg-carousel-track .pkg-card {
+  flex: 0 0 calc(50% - 0.58rem);
+  scroll-snap-align: start;
+}
+
+/* SENAPI Sub-tabs & Image Featured Carousel */
+.senapi-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.senapi-subtab {
+  min-height: 40px;
+  padding: 0.48rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid #242429;
+  background: #121216;
+  color: #A1A1AA;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.senapi-subtab.is-active,
+.senapi-subtab[aria-selected="true"] {
+  background: #F8F8F6;
+  border-color: #D4AF37;
+  color: #09090B !important;
+  font-weight: 700 !important;
+}
+
+.senapi-featured-grid.senapi-carousel-track {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 0.35rem;
+}
+
+.senapi-featured-grid.senapi-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.senapi-featured-grid.senapi-carousel-track .senapi-feat-card {
+  flex: 0 0 calc(33.333% - 0.67rem);
+  scroll-snap-align: start;
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+
+.senapi-feat-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid #242429;
+  background: #101014;
+}
+
+.senapi-feat-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .senapi-feat-card:hover .senapi-feat-card__media img {
+    transform: scale(1.04);
+  }
+}
+
+.senapi-feat-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 9, 12, 0.25) 0%, rgba(9, 9, 12, 0.84) 100%);
+  pointer-events: none;
+}
+
+.senapi-feat-card__media .senapi-num-pill {
+  position: absolute;
+  top: 0.65rem;
+  left: 0.72rem;
+  z-index: 2;
+  background: rgba(12, 12, 16, 0.88);
+}
+
+.senapi-media-price {
+  position: absolute;
+  bottom: 0.65rem;
+  right: 0.72rem;
+  z-index: 2;
+  padding: 0.26rem 0.65rem;
+  background: rgba(12, 12, 16, 0.92);
+  border: 1px solid #D4AF37;
+  color: #f6df87;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+}
+
+.senapi-feat-card__body {
+  padding: 0.95rem 1.05rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.senapi-feat-card__body h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.24;
+  color: #F8F8F6;
+}
+
+.senapi-feat-card__body p {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #A1A1AA;
+}
+
+.senapi-feat-card .senapi-card-actions {
+  padding: 0.75rem 1.05rem 1rem;
+  margin-top: auto;
+}
+
+/* Keep 37 SENAPI accordions cleanly bounded instead of endless page scroll */
+.senapi-accordions--contained {
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 175, 55, 0.45) #121216;
+}
+
+@media (max-width: 1060px) {
+  .senapi-featured-grid.senapi-carousel-track .senapi-feat-card {
+    flex: 0 0 calc(50% - 0.5rem);
+  }
+}
+
+@media (max-width: 740px) {
+  .hub-master-bar {
+    padding: 1.15rem 1rem 0.95rem;
+  }
+
+  .hub-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+
+  .hub-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hub-tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .packages-grid.pkg-carousel-track .pkg-card {
+    flex: 0 0 87%;
+  }
+
+  .senapi-featured-grid.senapi-carousel-track .senapi-feat-card {
+    flex: 0 0 85%;
+  }
+
+  .senapi-accordions--contained {
+    max-height: 460px;
   }
 }
 
