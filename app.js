@@ -1623,4 +1623,204 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   applyFilter(activeFilter);
+
+  /* ==========================================================================
+     8. RECORD LABEL NAVBAR, ROSTER CAROUSEL, WEB AUDIO PREVIEWS & QUICK PITCH
+     ========================================================================== */
+  const topNavbar = document.getElementById('topNavbar');
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+
+  if (topNavbar) {
+    const syncNavScroll = () => {
+      topNavbar.classList.toggle('is-scrolled', window.scrollY > 30);
+    };
+    window.addEventListener('scroll', syncNavScroll, { passive: true });
+    syncNavScroll();
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const willOpen = mobileDrawer.hidden;
+      mobileDrawer.hidden = !willOpen;
+      mobileMenuBtn.setAttribute('aria-expanded', String(willOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => {
+        mobileDrawer.hidden = true;
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  const navSectionLinks = Array.from(document.querySelectorAll('.ln-nav__link[data-nav-section]'));
+  if ('IntersectionObserver' in window && navSectionLinks.length) {
+    const secMap = new Map();
+    navSectionLinks.forEach((link) => {
+      const id = link.getAttribute('data-nav-section');
+      const sec = id ? document.getElementById(id) : null;
+      if (sec) secMap.set(sec, id);
+    });
+    const navObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const activeId = secMap.get(entry.target);
+            if (!activeId) return;
+            navSectionLinks.forEach((lnk) => {
+              lnk.classList.toggle('is-active', lnk.getAttribute('data-nav-section') === activeId);
+            });
+          }
+        });
+      },
+      { rootMargin: '-32% 0px -55% 0px', threshold: 0 }
+    );
+    secMap.forEach((_, sec) => navObs.observe(sec));
+  }
+
+  // Roster Carousel Arrows (scrolls horizontally on tablet/mobile or cycles active highlight)
+  const artistsTrack = document.getElementById('artistsTrack');
+  const artistPrev = document.getElementById('artistPrev');
+  const artistNext = document.getElementById('artistNext');
+  if (artistsTrack && artistPrev && artistNext) {
+    const scrollArtists = (dir) => {
+      const card = artistsTrack.querySelector('.ln-artist-card');
+      const step = card ? card.getBoundingClientRect().width + 20 : 300;
+      if (artistsTrack.scrollWidth > artistsTrack.clientWidth + 8) {
+        artistsTrack.scrollBy({ left: dir * step, behavior: prefersReduced ? 'auto' : 'smooth' });
+      } else {
+        artistsTrack.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'nearest' });
+      }
+    };
+    artistPrev.addEventListener('click', () => scrollArtists(-1));
+    artistNext.addEventListener('click', () => scrollArtists(1));
+  }
+
+  // Synthesized Studio Beat Preview Engine (Web Audio API — zero external audio latency)
+  let audioCtx = null;
+  let beatTimer = null;
+  let playingBeatId = null;
+
+  const BEAT_PRESETS = {
+    trap: { bpm: 140, root: 55, chord: [220, 261.63, 329.63], kickSteps: [0, 6, 10], hatMod: 2 },
+    rnb: { bpm: 100, root: 65.41, chord: [261.63, 311.13, 392.0], kickSteps: [0, 7, 10], hatMod: 2 },
+    afro: { bpm: 106, root: 58.27, chord: [233.08, 293.66, 349.23], kickSteps: [0, 3, 6, 10, 12], hatMod: 2 },
+    hiphop: { bpm: 92, root: 49.0, chord: [196.0, 233.08, 293.66], kickSteps: [0, 8, 10], hatMod: 2 }
+  };
+
+  function stopBeatPreview() {
+    if (beatTimer) {
+      clearInterval(beatTimer);
+      beatTimer = null;
+    }
+    playingBeatId = null;
+    document.querySelectorAll('.ln-artist-card.is-playing').forEach((c) => c.classList.remove('is-playing'));
+  }
+
+  function triggerKick(ctx, time, freq) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq * 2.4, time);
+    osc.frequency.exponentialRampToValueAtTime(freq, time + 0.09);
+    gain.gain.setValueAtTime(0.34, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.34);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(time);
+    osc.stop(time + 0.35);
+  }
+
+  function triggerHat(ctx, time, accent) {
+    const bufSize = Math.floor(ctx.sampleRate * 0.04);
+    const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource();
+    src.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 6800;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(accent ? 0.09 : 0.045, time);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + 0.04);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(time);
+  }
+
+  function triggerChord(ctx, time, freqs) {
+    freqs.forEach((f) => {
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(f, time);
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1350, time);
+      gain.gain.setValueAtTime(0.045, time);
+      gain.gain.exponentialRampToValueAtTime(0.001, time + 0.65);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(time);
+      osc.stop(time + 0.68);
+    });
+  }
+
+  function toggleBeatPreview(beatId) {
+    if (playingBeatId === beatId) {
+      stopBeatPreview();
+      return;
+    }
+    stopBeatPreview();
+    const preset = BEAT_PRESETS[beatId] || BEAT_PRESETS.trap;
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return;
+    if (!audioCtx) audioCtx = new AudioCtor();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    playingBeatId = beatId;
+    const card = document.querySelector(`.ln-artist-card[data-beat-id="${beatId}"]`);
+    if (card) card.classList.add('is-playing');
+
+    let step = 0;
+    const stepMs = (60 / preset.bpm / 4) * 1000;
+    const tick = () => {
+      if (!audioCtx || playingBeatId !== beatId) return;
+      const now = audioCtx.currentTime;
+      const s = step % 16;
+      if (preset.kickSteps.includes(s)) triggerKick(audioCtx, now, preset.root);
+      if (s === 4 || s === 12) triggerHat(audioCtx, now, true);
+      else if (s % preset.hatMod === 0) triggerHat(audioCtx, now, false);
+      if (s === 0 || s === 8) triggerChord(audioCtx, now, preset.chord);
+      step++;
+      if (step >= 64) stopBeatPreview();
+    };
+    tick();
+    beatTimer = setInterval(tick, stepMs);
+  }
+
+  document.querySelectorAll('[data-play-beat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const beatId = btn.getAttribute('data-play-beat');
+      if (beatId) toggleBeatPreview(beatId);
+    });
+  });
+
+  // Quick Demo / Inquiry Pitch Form -> Direct WhatsApp
+  const quickPitchForm = document.getElementById('quickPitchForm');
+  const quickPitchInput = document.getElementById('quickPitchInput');
+  if (quickPitchForm) {
+    quickPitchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = quickPitchInput && quickPitchInput.value.trim()
+        ? quickPitchInput.value.trim()
+        : 'Quiero información para producir, distribuir o registrar mi proyecto musical en Lextech Music.';
+      const msg = `Hola Rodrigo, te escribo desde el portal del sello Lextech Music:\n\n"${val}"\n\nQuedo atento para conversar.`;
+      window.open(buildWhatsAppUrl(msg), '_blank', 'noopener,noreferrer');
+    });
+  }
 });
