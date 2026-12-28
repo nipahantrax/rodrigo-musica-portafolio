@@ -2554,29 +2554,31 @@ h4 {
 .ln-social-cards {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.9rem;
 }
 
 .ln-social-card {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  padding: 0.9rem 1.1rem;
-  border-radius: 1rem;
+  gap: 1.05rem;
+  padding: 1.15rem 1.3rem;
+  border-radius: 1.1rem;
   background: var(--ln-charcoal);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 180ms var(--ease-out);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  transition: border-color 180ms var(--ease-out), transform 180ms var(--ease-out), background-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
 }
 
 .ln-social-card--primary {
   border-color: rgba(242, 223, 0, 0.45);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 .ln-social-card__icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background: rgba(242, 223, 0, 0.14);
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgba(242, 223, 0, 0.15);
+  border: 1px solid rgba(242, 223, 0, 0.32);
   color: var(--ln-yellow);
   display: grid;
   place-items: center;

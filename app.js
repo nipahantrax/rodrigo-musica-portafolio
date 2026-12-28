@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return `
           <article class="senapi-feat-card ${isAdded ? 'is-selected' : ''}" data-quote-id="${s.id}">
             <div class="senapi-feat-card__media">
-              <img src="${imgSrc}" alt="${s.shortTitle}" width="480" height="270" loading="lazy" decoding="async" />
+              <img src="${imgSrc}" alt="${s.shortTitle}" width="960" height="540" loading="lazy" decoding="async" />
               <span class="senapi-num-pill">TRÁMITE #${String(s.num).padStart(2, '0')}</span>
               <span class="senapi-media-price">${rate.label}</span>
             </div>
@@ -1132,7 +1132,7 @@ document.addEventListener('DOMContentLoaded', () => {
     card.innerHTML = `
       <div class="cflow-card__inner">
         <div class="cflow-card__face cflow-card__face--front">
-          <img src="${s.img}" alt="${s.title}" width="380" height="214" loading="${loadingAttr}" decoding="async" />
+          <img src="${s.img}" alt="${s.title}" width="800" height="600" loading="${loadingAttr}" decoding="async" />
           <div class="cflow-card__shade"></div>
           <span class="cflow-card__tag">#${s.num} &bull; ${s.priceTag}</span>
           <div class="cflow-card__content">
