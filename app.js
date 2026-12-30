@@ -267,12 +267,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const SENAPI_FEAT_IMAGES = {
-    'senapi-01': 'assets/services/s05.webp',
-    'senapi-13': 'assets/services/s06.webp',
-    'senapi-12': 'assets/services/s08.webp',
-    'senapi-14': 'assets/packages/pkg-02.webp',
-    'senapi-07': 'assets/services/s07.webp',
-    'senapi-22': 'assets/divisions/card-02.webp'
+    'senapi-01': 'assets/services/srv-05-hd.webp',
+    'senapi-13': 'assets/services/srv-06-hd.webp',
+    'senapi-12': 'assets/services/srv-08-hd.webp',
+    'senapi-14': 'assets/packages/pkg-02-hd.webp',
+    'senapi-07': 'assets/services/srv-07-hd.webp',
+    'senapi-22': 'assets/divisions/card-02-hd.webp'
   };
 
   function renderSenapiFeatured() {
@@ -288,7 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
       .map((s) => {
         const rate = getSenapiDisplayRate(s, activeRegime);
         const isAdded = selectedMap.has(s.id);
-        const imgSrc = SENAPI_FEAT_IMAGES[s.id] || 'assets/divisions/card-02.webp';
+        const imgSrc = SENAPI_FEAT_IMAGES[s.id] || 'assets/divisions/card-02-hd.webp';
         const waHref = buildServiceWaHref(s.shortTitle, rate.label, `Régimen ${regimeText} • Todo Incluido`);
         return `
           <article class="senapi-feat-card ${isAdded ? 'is-selected' : ''}" data-quote-id="${s.id}">
@@ -917,7 +917,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-01',
       badge: 'SERVICIO 01 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
       priceTag: 'Bs 800 – 3.500',
-      img: 'assets/services/s01.webp',
+      img: 'assets/services/srv-01-hd.webp',
       title: 'Creación de Beats e Instrumentales',
       summary: 'Custom beats originales por género y referencia sonora, en full buyout o splits.',
       queEs: 'Producción de instrumentales originales a medida (custom beats) creados según tu género urbano o comercial y referencia sonora.',
@@ -932,7 +932,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-02',
       badge: 'SERVICIO 02 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
       priceTag: 'Bs 700 – 1.400',
-      img: 'assets/services/s02.webp',
+      img: 'assets/services/srv-02-hd.webp',
       title: 'Composición Musical y Arreglos',
       summary: 'Melodías, estructuras armónicas, hooks comerciales y arreglos de exportación.',
       queEs: 'Diseño de melodías principales, progresiones armónicas, ganchos comerciales (hooks) y arreglos vocales o instrumentales.',
@@ -947,7 +947,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-03',
       badge: 'SERVICIO 03 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
       priceTag: 'Bs 600 – 1.200',
-      img: 'assets/services/s03.webp',
+      img: 'assets/services/srv-03-hd.webp',
       title: 'Venta y Cesión de Letras (Songwriting)',
       summary: 'Letras inéditas por encargo entregadas con su Split Sheet lista para registro.',
       queEs: 'Venta de letras inéditas y composición por encargo adaptada al timbre, métrica y estilo del intérprete.',
@@ -962,7 +962,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-04',
       badge: 'SERVICIO 04 // DIVISIÓN I — CREACIÓN MUSICAL, PRODUCCIÓN Y CATÁLOGO',
       priceTag: 'Bs 3.000 (Todo incluido)',
-      img: 'assets/services/s04.webp',
+      img: 'assets/services/srv-04-hd.webp',
       title: 'Producción Fonográfica "Llave en Mano"',
       summary: 'Beat, grabación vocal, afinación, edición, mezcla y máster en WAV 24-bit y MP3 320 kbps.',
       queEs: 'Producción integral: creación o provisión de beat, grabación vocal profesional, afinación, edición, mezcla y masterización.',
@@ -977,7 +977,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'senapi-01',
       badge: 'SERVICIO 05 // DIVISIÓN II — SENAPI & CONTRATOS',
       priceTag: 'Bs 800 (Nacional) / Bs 1.500 (Extranjero)',
-      img: 'assets/services/s05.webp',
+      img: 'assets/services/srv-05-hd.webp',
       title: 'Registro de Obras y Fonogramas ante SENAPI',
       summary: 'Inscripción oficial de hasta 15 canciones en un solo trámite (Todo Incluido).',
       queEs: 'Protección formal de obra musical (hasta 15 canciones) y fonograma ante SENAPI, incluyendo Gaceta Oficial y certificado.',
@@ -992,7 +992,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'senapi-13',
       badge: 'SERVICIO 06 // DIVISIÓN II — SENAPI & CONTRATOS',
       priceTag: 'Bs 2.800 por signo (Nacional) / Bs 4.900 (Extranjero)',
-      img: 'assets/services/s06.webp',
+      img: 'assets/services/srv-06-hd.webp',
       title: 'Registro de Marca Artística',
       summary: 'Registro completo de nombre artístico o logotipo ante SENAPI y Gaceta hasta título.',
       queEs: 'Registro completo de nombre artístico, agrupación, sello o logotipo ante SENAPI hasta emisión de título oficial.',
@@ -1007,7 +1007,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'priv-contrato',
       badge: 'SERVICIO 07 // DIVISIÓN II — CONTRATOS PRIVADOS (NO REGISTRAL)',
       priceTag: 'Bs 900 – 1.500 (Artistas) / Bs 1.800 – 3.000 (Sellos)',
-      img: 'assets/services/s07.webp',
+      img: 'assets/services/srv-07-hd.webp',
       title: 'Contratos de la Industria Musical',
       summary: 'Redacción y revisión jurídica privada (diferenciada de la inscripción registral en SENAPI Bs 650 / Bs 1.200).',
       queEs: 'Redacción o revisión jurídica privada de acuerdos 360º, featuring, productores, cesiones y licencias de sincronización.',
@@ -1022,7 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-08',
       badge: 'SERVICIO 08 // DIVISIÓN II — SENAPI & CONTRATOS',
       priceTag: 'Bs 750 – 1.200',
-      img: 'assets/services/s08.webp',
+      img: 'assets/services/srv-08-hd.webp',
       title: 'Estructura de Regalías y Gestión Colectiva',
       summary: 'Split Sheets, códigos ISRC e ISWC y recaudación ante SOBODAYCOM, ABAIEM y ASINPRO.',
       queEs: 'Elaboración de Split Sheets, asignación técnica de códigos ISRC/ISWC y guía de afiliación ante sociedades de gestión colectiva.',
@@ -1037,7 +1037,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-09',
       badge: 'SERVICIO 09 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
       priceTag: 'Bs 450 Sesión / Bs 1.200 mes',
-      img: 'assets/services/s09.webp',
+      img: 'assets/services/srv-09-hd.webp',
       title: 'Dirección Artística y Estrategia A&R',
       summary: 'Desarrollo de talento, identidad sonora, curaduría de repertorio y hoja de ruta.',
       queEs: 'Dirección ejecutiva A&R en sesión estratégica o acompañamiento mensual para identidad sonora, curaduría y hoja de ruta.',
@@ -1052,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-10',
       badge: 'SERVICIO 10 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
       priceTag: 'Bs 350 Single / Bs 850 EP (o Alianza %)',
-      img: 'assets/services/s10.webp',
+      img: 'assets/services/srv-10-hd.webp',
       title: 'Distribución Digital Global',
       summary: 'Metadatos y monetización en Spotify, Apple Music, YouTube Content ID y TikTok.',
       queEs: 'Carga técnica de lanzamientos, administración exacta de metadatos y activación de monetización en DSPs globales.',
@@ -1067,7 +1067,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-11',
       badge: 'SERVICIO 11 // DIVISIÓN III — DIRECCIÓN A&R, DISTRIBUCIÓN Y MANAGEMENT 360º',
       priceTag: '20% Comisión / Override sobre cierre',
-      img: 'assets/services/s11.webp',
+      img: 'assets/services/srv-11-hd.webp',
       title: 'Booking y Negociación con Sellos',
       summary: 'Shows en vivo, conexión con DJs/productores y representación ante distribuidoras o sellos.',
       queEs: 'Gestión comercial de presentaciones en vivo, conexión con DJs y productores para featurings y negociación discográfica.',
@@ -1082,7 +1082,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-12',
       badge: 'SERVICIO 12 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
       priceTag: 'Bs 1.400 – 2.200',
-      img: 'assets/services/s12.webp',
+      img: 'assets/services/srv-12-hd.webp',
       title: 'Construcción de Marca Personal Artística',
       summary: 'Identidad visual, estética de lanzamientos, narrativa artística y press kit comercial.',
       queEs: 'Definición de identidad visual, estética de portada/lanzamientos, narrativa artística y press kit comercial para promotores.',
@@ -1097,7 +1097,7 @@ document.addEventListener('DOMContentLoaded', () => {
       quoteId: 'srv-13',
       badge: 'SERVICIO 13 // DIVISIÓN IV — MARCA PERSONAL Y PORTAFOLIOS ARTÍSTICOS (EPK)',
       priceTag: 'Bs 1.800 – 3.200',
-      img: 'assets/services/s13.webp',
+      img: 'assets/services/srv-13-hd.webp',
       title: 'Portafolios Web Artísticos (EPK Digital)',
       summary: 'Web oficial con biografía, Spotify/YouTube, agenda de shows y botón directo de booking.',
       queEs: 'Diseño y desarrollo de tu perfil web oficial (EPK) con biografía, reproductor de lanzamientos, redes y agenda de eventos.',
@@ -1128,17 +1128,21 @@ document.addEventListener('DOMContentLoaded', () => {
     card.dataset.div = s.div;
     card.dataset.idx = String(idx);
     card.dataset.wa = waUrl;
-    const loadingAttr = idx <= 2 || idx >= services.length - 2 ? 'eager' : 'lazy';
     card.innerHTML = `
       <div class="cflow-card__inner">
         <div class="cflow-card__face cflow-card__face--front">
-          <img src="${s.img}" alt="${s.title}" width="800" height="600" loading="${loadingAttr}" decoding="async" />
-          <div class="cflow-card__shade"></div>
-          <span class="cflow-card__tag">#${s.num} &bull; ${s.priceTag}</span>
+          <div class="cflow-card__media">
+            <img src="${s.img}" alt="${s.title}" width="1080" height="720" loading="eager" decoding="async" />
+            <span class="cflow-card__num">#${s.num}</span>
+            <span class="cflow-card__tag">${s.priceTag}</span>
+          </div>
           <div class="cflow-card__content">
-            <h3>${s.title.toUpperCase()}</h3>
-            <span class="cflow-card__line"></span>
-            <p>${s.summary}</p>
+            <div class="cflow-card__head">
+              <code class="cflow-card__div">${s.divShort}</code>
+              <h3>${s.title}</h3>
+              <span class="cflow-card__line"></span>
+              <p>${s.summary}</p>
+            </div>
             <span class="cflow-card__flip-cue">VER QUÉ ES &bull; POR QUÉ &bull; PRECIO &#8635;</span>
           </div>
         </div>
@@ -1172,9 +1176,8 @@ document.addEventListener('DOMContentLoaded', () => {
               <span>INVERSIÓN / PRECIO</span>
               <strong>${s.priceTag}</strong>
             </div>
-            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="oval-pill oval-pill--luminous glow-btn dossier-wa">
+            <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="ln-btn ln-btn--yellow dossier-wa">
               <span>COTIZAR POR WHATSAPP</span>
-              <i class="star" aria-hidden="true">&#10022;</i>
             </a>
           </div>
         </div>
@@ -1241,7 +1244,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activePos < 0) activePos = total - 1;
 
     const w = window.innerWidth;
-    const stepX = w <= 400 ? 114 : w <= 640 ? 134 : w <= 900 ? 172 : w <= 1080 ? 196 : 220;
+    const stepX = w <= 400 ? 122 : w <= 640 ? 148 : w <= 900 ? 186 : w <= 1080 ? 214 : 244;
 
     allCards.forEach((card) => {
       if (!visibleCards.includes(card)) {
@@ -1265,21 +1268,25 @@ document.addEventListener('DOMContentLoaded', () => {
         card.style.visibility = 'hidden';
         card.style.zIndex = '0';
         const sign = offset > 0 ? 1 : -1;
-        card.style.transform = `translate3d(${sign * stepX * 2.4}px, 0, -240px) scale(0.58)`;
+        card.style.transform = `translate3d(${Math.round(sign * stepX * 2.4)}px, 0, -240px) scale(0.58)`;
         return;
       }
 
       card.style.visibility = 'visible';
-      const tx = offset * stepX;
-      const tz = offset === 0 ? 20 : -absOff * 110;
-      const scale = offset === 0 ? 1.04 : absOff === 1 ? 0.8 : 0.64;
-      const rotY = offset === 0 ? 0 : offset > 0 ? -16 : 16;
-      const opacity = offset === 0 ? 1 : absOff === 1 ? 0.62 : 0.34;
-
-      card.style.opacity = String(opacity);
+      const tx = Math.round(offset * stepX);
+      card.style.opacity = offset === 0 ? '1' : absOff === 1 ? '0.68' : '0.38';
       card.style.pointerEvents = 'auto';
       card.style.zIndex = String(10 - absOff);
-      card.style.transform = `translate3d(${tx}px, 0, ${tz}px) scale(${scale}) rotateY(${rotY}deg)`;
+
+      if (offset === 0) {
+        // Snap center card to exact 1:1 device pixels (eliminates 3D GPU texture magnification blur)
+        card.style.transform = 'translate3d(0px, 0px, 0px) scale(1) rotateY(0deg)';
+      } else {
+        const tz = -absOff * 105;
+        const scale = absOff === 1 ? 0.82 : 0.66;
+        const rotY = offset > 0 ? -15 : 15;
+        card.style.transform = `translate3d(${tx}px, 0px, ${tz}px) scale(${scale}) rotateY(${rotY}deg)`;
+      }
     });
 
     const centerCard = visibleCards[activePos];
