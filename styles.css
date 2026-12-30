@@ -705,8 +705,10 @@ h4 {
 
 .ln-artists-track {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.35rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.55rem;
+  max-width: 1080px;
+  margin-inline: auto;
 }
 
 .ln-artist-card {
